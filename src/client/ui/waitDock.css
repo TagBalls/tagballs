@@ -1,0 +1,92 @@
+/* The waiting room wherever you are (ui/waitDock.tsx): the nav pill, the game-ready pop-up and the heads-up. */
+
+/* the pill: green like the waiting room's counts; its hover card holds Leave line */
+.nav-wait { position: relative; display: inline-flex; flex: none; }
+.nav-wait-pill {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 10px; white-space: nowrap;
+  border: 1px solid rgba(79, 214, 138, .32); background: rgba(79, 214, 138, .07); color: var(--ink2); font: 700 13px/1 var(--body);
+}
+.nav-wait-pill svg { color: var(--green); animation: nav-wait-pulse 2s ease-in-out infinite; }
+.nav-wait-pill b { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+.nav-wait-pill:hover, .nav-wait.on .nav-wait-pill { color: var(--ink); border-color: rgba(79, 214, 138, .6); background: rgba(79, 214, 138, .13); }
+@keyframes nav-wait-pulse { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .nav-wait-pill svg { animation: none; } }
+
+.nav-wait-pop {
+  position: absolute; top: calc(100% + 6px); left: 50%; z-index: 50; min-width: 170px; padding: 12px; border-radius: 14px;
+  display: flex; flex-direction: column; gap: 4px; background: var(--card2); border: 1px solid var(--line); box-shadow: 0 14px 40px rgba(0, 0, 0, .45);
+  opacity: 0; visibility: hidden; transform: translate(-50%, -4px); transition: opacity .15s, transform .15s, visibility .15s;
+}
+/* a bridge over the gap, so moving down to the card keeps it open */
+.nav-wait-pop::before { content: ''; position: absolute; left: 0; right: 0; top: -8px; height: 8px; }
+.nav-wait:hover .nav-wait-pop, .nav-wait:focus-within .nav-wait-pop { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.nav-wait-k { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.nav-wait-n { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.nav-wait-pop .btn { width: 100%; justify-content: center; }
+@media (hover: none) { .nav-wait-pop { display: none; } }
+
+/* tighter bars drop "In line", then the mode: the clock and the count are left */
+.nav:is([data-fit='1'], [data-fit='2']) .nav-wait-word { display: none; }
+.nav:is([data-fit='3'], [data-fit='4'], [data-fit='5'], [data-fit='6']) :is(.nav-wait-word, .nav-wait-mode) { display: none; }
+.nav[data-fit='6'] .nav-wait-pill { padding: 0 8px; gap: 4px; }
+@media (max-width: 640px) {
+  .nav-wait-word, .nav-wait-mode { display: none; }
+  .nav-wait-pill { padding: 0 8px; gap: 4px; }
+}
+
+/* the game-ready pop-up: bottom middle, over everything but not blocking the page */
+.wd-ready {
+  position: fixed; left: 50%; bottom: calc(20px + var(--tabbar-h)); z-index: 90; transform: translateX(-50%); width: min(420px, calc(100vw - 32px));
+  display: flex; align-items: center; gap: 14px; padding: 14px 14px 16px 18px; border-radius: 18px; overflow: hidden;
+  background: var(--card2); border: 1px solid rgba(79, 214, 138, .45); box-shadow: 0 22px 60px -12px rgba(0, 0, 0, .75), 0 0 0 4px rgba(79, 214, 138, .08);
+  animation: wd-in .28s var(--ease);
+}
+.wd-ready-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.wd-ready-text b { font: 700 18px/1.15 var(--display); color: var(--ink); }
+.wd-ready-text span { font-size: 14px; color: var(--ink2); }
+.wd-ready-text em { font-style: normal; font-weight: 800; color: var(--green); font-variant-numeric: tabular-nums; }
+.wd-ready-actions { display: flex; gap: 8px; flex: none; }
+.wd-ready-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--green); transform-origin: left; transition: transform .25s linear; }
+/* in a game: top middle, clear of the controls and chat at the bottom */
+.wd-ready.in-game { bottom: auto; top: 64px; }
+
+.wd-heads {
+  position: fixed; left: 50%; bottom: calc(20px + var(--tabbar-h)); z-index: 89; transform: translateX(-50%); max-width: calc(100vw - 32px);
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; white-space: nowrap;
+  background: var(--card2); border: 1px solid rgba(79, 214, 138, .4); box-shadow: 0 14px 40px rgba(0, 0, 0, .5);
+  color: var(--ink); font: 700 14px/1.2 var(--body); animation: wd-in .25s var(--ease);
+}
+.wd-heads svg { color: var(--green); flex: none; }
+.wd-heads.in-game { bottom: auto; top: 64px; }
+@keyframes wd-in { from { opacity: 0; transform: translate(-50%, 10px); } }
+
+@media (max-width: 480px) {
+  .wd-ready { flex-direction: column; align-items: stretch; gap: 12px; }
+  .wd-ready-actions > .btn { flex: 1; justify-content: center; }
+  .wd-heads { white-space: normal; }
+}
+
+/* "Rejoin your ranked game": a seat held for you (waitDock.tsx RejoinBanner), gold like the ranked badge, top middle */
+.wd-rejoin {
+  position: fixed; left: 50%; top: 68px; z-index: 88; transform: translateX(-50%); width: min(440px, calc(100vw - 32px));
+  display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 18px; border-radius: 16px;
+  background: var(--card2); border: 1px solid rgba(255, 210, 63, .5); box-shadow: 0 18px 50px -10px rgba(0, 0, 0, .7), 0 0 0 4px rgba(255, 210, 63, .08);
+  animation: wd-in .28s var(--ease);
+}
+.wd-rejoin .wd-ready-text em { color: var(--yellow); }
+@media (max-width: 480px) {
+  .wd-rejoin { flex-direction: column; align-items: stretch; gap: 10px; }
+  .wd-rejoin .wd-ready-actions > .btn { flex: 1; justify-content: center; }
+}
+
+/* "Your game started" (waitDock.tsx GameStartedBanner): a slim line across the top, under the top bar, gone by itself
+   in a few seconds */
+.wd-started {
+  position: fixed; left: 0; right: 0; top: var(--nav-h); z-index: 95; height: 34px; display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: rgba(79, 214, 138, .16); border-bottom: 1px solid rgba(79, 214, 138, .45); color: var(--ink); font: 700 13.5px/1 var(--body);
+  backdrop-filter: blur(6px); animation: wd-started-in .2s ease-out;
+}
+.wd-started-x { position: absolute; right: 8px; width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: var(--ink2); cursor: pointer; }
+.wd-started-x:hover { color: var(--ink); background: rgba(255, 255, 255, .08); }
+@keyframes wd-started-in { from { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .wd-started { animation: none; } }

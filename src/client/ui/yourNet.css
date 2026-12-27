@@ -1,0 +1,4 @@
+.yournet-tag { display: inline-flex; align-items: center; height: 17px; padding: 0 6px; border-radius: 999px; background: rgba(79, 214, 138, 0.12); color: var(--green); font-size: 10.5px; font-weight: 800; letter-spacing: .02em; white-space: nowrap; flex: none; }
+.yournet-count { color: var(--ink2); font-size: 12px; white-space: nowrap; }
+/* the icon only, in a tight row (the game lobby's) */
+.yournet-tag.yn-icon { width: 17px; padding: 0; justify-content: center; }

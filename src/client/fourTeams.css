@@ -1,0 +1,96 @@
+/* 4-team games (shared/fourTeams.ts): green (t3) and gold (t4) wherever red (t1) and blue (t2) have a team color.
+   Bluish green and amber gold, picked to read apart from red, blue and the neutral yellow with colour blindness. */
+:root {
+  --team3: #19c48a;
+  --team3-ink: #5fe0b0;
+  --team3-deep: #0b8a5f;
+  --team4: #f5b400;
+  --team4-ink: #ffcf4d;
+  --team4-deep: #b07d00;
+}
+.team-dot.t3 { background: var(--team3); }
+.team-dot.t4 { background: var(--team4); }
+.games-people-list .t3 { color: var(--team3-ink); }
+.games-people-list .t4 { color: var(--team4-ink); }
+.clap-line b.t3, .clap-chip-name.t3 { color: var(--team3-ink); }
+.clap-line b.t4, .clap-chip-name.t4 { color: var(--team4-ink); }
+.qc-team.team.t3, .qc-where.team.t3 { --qc: var(--team3-ink); --qc-bg: rgba(25, 196, 138, .14); --qc-line: rgba(25, 196, 138, .36); }
+.qc-team.team.t4, .qc-where.team.t4 { --qc: var(--team4-ink); --qc-bg: rgba(245, 180, 0, .14); --qc-line: rgba(245, 180, 0, .36); }
+.st-name.t3, .st-name.t3 a, .mt-winner.t3 { color: var(--team3-ink); }
+.st-name.t4, .st-name.t4 a, .mt-winner.t4 { color: var(--team4-ink); }
+.mt-chart .line.t3 { stroke: var(--team3); }
+.mt-chart .line.t4 { stroke: var(--team4); }
+.mt-chart .dot.t3, .mt-tip .k i.t3, .mt-legend i.t3, .mt-feed .ico.t3 { fill: var(--team3); background: var(--team3); }
+.mt-chart .dot.t4, .mt-tip .k i.t4, .mt-legend i.t4, .mt-feed .ico.t4 { fill: var(--team4); background: var(--team4); }
+.mt-feed .who.t3 { color: var(--team3-ink); font-weight: 700; }
+.mt-feed .who.t4 { color: var(--team4-ink); font-weight: 700; }
+.rv-player.t3 { box-shadow: inset 3px 0 0 var(--team3); }
+.rv-player.t4 { box-shadow: inset 3px 0 0 var(--team4); }
+.rv-mark.pop.t3, .rv-mark.cap.t3 { background: var(--team3); }
+.rv-mark.pop.t4, .rv-mark.cap.t4 { background: var(--team4); }
+.toast.t3 .toast-ico { background: var(--team3); }
+.toast.t4 .toast-ico { background: var(--team4); }
+.chat-name.t3, .chat-line.team.t3 .chat-text, .chat-mode.t3 { color: var(--team3-ink); }
+.chat-name.t4, .chat-line.team.t4 .chat-text, .chat-mode.t4 { color: var(--team4-ink); }
+.lobby-team.t3 .lobby-team-head, .sb-team.t3 .sb-head, .end-team.t3 .end-team-head { border-color: var(--team3); color: var(--team3-ink); }
+.lobby-team.t4 .lobby-team-head, .sb-team.t4 .sb-head, .end-team.t4 .end-team-head { border-color: var(--team4); color: var(--team4-ink); }
+.end-mini .v.t3, .watch-who b.t3, .end-award-text .t3, .sb-score .t3, .room-count-name.t3, .nf-who.t3 { color: var(--team3-ink); }
+.end-mini .v.t4, .watch-who b.t4, .end-award-text .t4, .sb-score .t4, .room-count-name.t4, .nf-who.t4 { color: var(--team4-ink); }
+.end-award-text .t3, .end-award-text .t4 { font-weight: 700; }
+.stats tr.t3 td:first-child { box-shadow: inset 3px 0 var(--team3); }
+.stats tr.t4 td:first-child { box-shadow: inset 3px 0 var(--team4); }
+.callout.t3 span { background: #109a6c; box-shadow: 0 6px 18px rgba(16, 154, 108, .45); }
+.callout.t3 b { text-shadow: 0 3px 0 rgba(0, 0, 0, .55), 0 0 26px rgba(25, 196, 138, .6); }
+.callout.t4 span { background: #c78f00; box-shadow: 0 6px 18px rgba(199, 143, 0, .45); }
+.callout.t4 b { text-shadow: 0 3px 0 rgba(0, 0, 0, .55), 0 0 26px rgba(245, 180, 0, .6); }
+.one-table tr.t3 .sb-name:not(.reserved), .one-table .sb-total.t3 td:first-child { color: var(--team3-ink); }
+.one-table tr.t4 .sb-name:not(.reserved), .one-table .sb-total.t4 td:first-child { color: var(--team4-ink); }
+.team-dots.t3 b, .team-dots.t3 i.bot { color: var(--team3); }
+.team-dots.t4 b, .team-dots.t4 i.bot { color: var(--team4); }
+.team-dots.t3 i { background: var(--team3); }
+.team-dots.t4 i { background: var(--team4); }
+.trails-team.t3 { background: rgba(25, 196, 138, 0.22); color: #b4f1da; }
+.trails-team.t3 b, .trails-state b.t3 { color: #5fe0b0; }
+.trails-team.t4 { background: rgba(245, 180, 0, 0.22); color: #ffe7a6; }
+.trails-team.t4 b, .trails-state b.t4 { color: #ffcf4d; }
+.trails-win.t3 { box-shadow: inset 3px 0 0 var(--team3); }
+.trails-win.t4 { box-shadow: inset 3px 0 0 var(--team4); }
+.sb-person.t3 { border-color: rgba(25, 196, 138, 0.45); }
+.sb-person.t4 { border-color: rgba(245, 180, 0, 0.45); }
+.learn-bar-fill.t3 { background: linear-gradient(90deg, var(--team3-deep), var(--team3)); }
+.learn-bar-fill.t4 { background: linear-gradient(90deg, var(--team4-deep), var(--team4)); }
+/* the scoreboard's score with 3 or 4 teams: smaller, best first */
+.sb-score.sb-score-n { gap: 12px; font-size: 13px; }
+.sb-score.sb-score-n b { font-size: 22px; }
+/* the lobby's team columns */
+.lb-col.t-green { box-shadow: inset 0 3px 0 var(--team3); }
+.lb-col.t-gold { box-shadow: inset 0 3px 0 var(--team4); }
+.t-green .lb-col-name { color: var(--team3-ink); }
+.t-gold .lb-col-name { color: var(--team4-ink); }
+/* the end screen with 3 or 4 teams (game/fourTeamsUi.tsx) */
+.end-score.end-score-n { gap: 8px; }
+.end-score-n .t1 { color: var(--red-ink); }
+.end-score-n .t2 { color: var(--blue-ink); }
+.end-score-n .t3 { color: var(--team3-ink); }
+.end-score-n .t4 { color: var(--team4-ink); }
+.end-score-n .dash { font-style: normal; color: var(--muted); margin-right: 8px; }
+.team-ranks { display: flex; flex-direction: column; gap: 4px; margin: 0 0 12px; }
+.team-rank { display: grid; grid-template-columns: 34px 58px 30px minmax(0, 1fr); align-items: center; gap: 8px; padding: 5px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); box-shadow: inset 3px 0 0 var(--muted); font-size: 13px; }
+.team-rank.t1 { box-shadow: inset 3px 0 0 var(--red); }
+.team-rank.t2 { box-shadow: inset 3px 0 0 var(--blue); }
+.team-rank.t3 { box-shadow: inset 3px 0 0 var(--team3); }
+.team-rank.t4 { box-shadow: inset 3px 0 0 var(--team4); }
+.team-rank.won { background: rgba(255, 255, 255, 0.08); }
+.team-rank.mine .tr-name::after { content: ' · you'; color: var(--muted); font-weight: 500; }
+.tr-place { color: var(--muted); font-weight: 700; }
+.tr-name { font-weight: 700; white-space: nowrap; }
+.team-rank.t1 .tr-name { color: var(--red-ink); }
+.team-rank.t2 .tr-name { color: var(--blue-ink); }
+.team-rank.t3 .tr-name { color: var(--team3-ink); }
+.team-rank.t4 .tr-name { color: var(--team4-ink); }
+.tr-score { font: 700 18px var(--display); text-align: right; }
+.tr-players { display: flex; flex-wrap: wrap; gap: 2px 10px; color: var(--ink2); min-width: 0; }
+.tr-players span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
+.tr-players .me { color: var(--ink); font-weight: 700; }
+/* a mini-game's team table with 3 or 4 teams: a column each */
+.mini-teams:has(.mini-side:nth-of-type(3)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }

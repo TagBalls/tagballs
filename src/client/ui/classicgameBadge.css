@@ -1,0 +1,4 @@
+.tp-badge { flex: none; }
+.tp-badge svg { flex: none; }
+.tp-badge-wrap { position: relative; display: inline-flex; }
+.tp-badge-pop { position: absolute; left: 0; top: calc(100% + 6px); z-index: 60; width: max-content; max-width: 240px; padding: 8px 10px; border-radius: 10px; background: var(--card3); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0, 0, 0, .4); color: var(--ink); font-size: 12.5px; font-weight: 600; line-height: 1.4; white-space: normal; }

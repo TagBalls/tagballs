@@ -1,0 +1,17 @@
+/* The account line under the nav (accountAsk.tsx: deletion's undo),
+   the friend code (Friends.tsx) and Account's data section (Account.tsx) */
+.account-ask { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 12px; margin: 12px auto 0; width: fit-content; max-width: calc(100% - 32px); padding: 8px 10px 8px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--panel-border); font-weight: 600; font-size: 14px; }
+.account-ask .form-err { flex-basis: 100%; text-align: center; }
+.your-data { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; width: 100%; }
+.your-data .muted { font-size: 13px; }
+.friend-code { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.friend-code .code { font: 700 17px/1 var(--display); letter-spacing: .12em; padding: 8px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--panel-border); }
+.friend-code form { display: flex; gap: 8px; }
+.friend-code input { width: 150px; height: 34px; text-transform: uppercase; letter-spacing: .08em; }
+@media (max-width: 640px) {
+  .account-ask { padding: 10px 12px; }
+}
+/* the signed-out Account page after "Delete account": above the sign-in panel */
+.auth.deleting { flex-direction: column; gap: 16px; }
+.auth.deleting > .account-ask { margin: 0; }
+.friend-code input::placeholder { text-transform: none; letter-spacing: normal; }

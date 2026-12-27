@@ -1,0 +1,66 @@
+/* Waiting (loadWait.tsx): two balls chasing round a faint ring, the step under it, dots for the steps, then "Still
+   working". Fades in over 150 ms so a quick wait barely flickers. */
+.load-wait {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
+  padding: 28px 20px; color: var(--ink2); animation: lw-in .15s ease-out both;
+}
+.load-wait.lw-full { position: fixed; inset: 0; z-index: 50; background: var(--bg); }
+.load-wait.lw-over { position: absolute; inset: 0; z-index: 3; }
+.load-wait.lw-inline { min-height: 320px; }
+@keyframes lw-in { from { opacity: 0; } }
+
+.lw-orbit { position: relative; width: 56px; height: 56px; margin-bottom: 6px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(140, 165, 220, 0.12); }
+.lw-ball {
+  position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+  transform: rotate(0deg) translateX(20px);
+}
+.lw-red { background: radial-gradient(circle at 35% 32%, #ffb3c0 0 12%, var(--red) 45%, var(--red-deep) 100%); box-shadow: 0 0 12px -2px rgba(255, 77, 109, 0.8); animation: lw-chase 1.3s cubic-bezier(.55, 0, .45, 1) infinite; }
+.lw-blue { background: radial-gradient(circle at 35% 32%, #c4e4ff 0 12%, var(--blue) 45%, var(--blue-deep) 100%); box-shadow: 0 0 12px -2px rgba(63, 167, 255, 0.8); animation: lw-run 1.3s linear infinite; }
+/* blue runs steadily a quarter turn ahead; red speeds up and almost tags it each lap */
+@keyframes lw-run { from { transform: rotate(90deg) translateX(20px); } to { transform: rotate(450deg) translateX(20px); } }
+@keyframes lw-chase { from { transform: rotate(0deg) translateX(20px); } to { transform: rotate(360deg) translateX(20px); } }
+
+.lw-step { font: 700 21px/1.2 var(--display); letter-spacing: -0.01em; color: var(--ink); animation: lw-in .2s ease-out both; }
+.lw-msg { margin: 0; max-width: 420px; font-size: 14.5px; color: var(--ink2); }
+.lw-dots { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.lw-dots li { width: 7px; height: 7px; border-radius: 50%; background: rgba(140, 165, 220, 0.2); transition: background .2s, transform .2s; }
+.lw-dots li.done { background: var(--blue-ink); }
+.lw-dots li.on { background: var(--ink); transform: scale(1.25); animation: lw-blink 1s ease-in-out infinite; }
+@keyframes lw-blink { 50% { opacity: .45; } }
+
+.lw-slow { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 8px; font-size: 13.5px; color: var(--muted); animation: lw-in .3s ease-out both; }
+.lw-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+.lw-err .lw-x {
+  display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 4px; border-radius: 50%;
+  background: rgba(255, 77, 109, 0.12); box-shadow: inset 0 0 0 2px rgba(255, 77, 109, 0.45); color: var(--red-ink); font: 800 22px/1 var(--display);
+}
+.lw-err .lw-actions { margin-top: 6px; }
+
+/* a busy button's ring */
+.lw-spin {
+  display: inline-block; flex: none; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent;
+  opacity: .85; animation: lw-turn .7s linear infinite; vertical-align: -2px;
+}
+@keyframes lw-turn { to { transform: rotate(360deg); } }
+
+/* a page's code loading inside the site (App.tsx): a small ring after a moment, nothing for a quick one */
+.page-loading[aria-busy]::after {
+  content: ''; position: absolute; left: 50%; top: 38vh; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%;
+  border: 2.5px solid var(--blue-ink); border-right-color: transparent; opacity: 0; animation: lw-turn .7s linear infinite, lw-late .2s ease-out .35s forwards;
+}
+.page-loading[aria-busy] { position: relative; }
+.page-loading.full[aria-busy] { position: fixed; }
+@keyframes lw-late { to { opacity: .8; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lw-red, .lw-blue { animation-duration: 3s; }
+  .lw-dots li.on { animation: none; }
+}
+
+/* one line: a ring and what's happening ("Setting up the room"), under the button that started it */
+.lw-line { display: inline-flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 14px; font-weight: 600; color: var(--ink2); animation: lw-in .15s ease-out both; }
+.lw-line .lw-spin { color: var(--blue-ink); }
+
+/* a game before its map (Play.tsx no-map): no score or clock yet, only the wait (the corner buttons stay: leave, mute) */
+.play.no-map .hud-top { visibility: hidden; }

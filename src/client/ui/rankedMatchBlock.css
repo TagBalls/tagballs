@@ -1,0 +1,26 @@
+/* the ranked block on a match page (rankedMatchBlock.tsx): both teams facing each other, tier marks, changes */
+.mrk { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+.mrk-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.mrk-title { font: 700 15px var(--display); color: var(--ink2); }
+.mrk-title a { color: var(--gold); text-decoration: none; }
+.mrk-title a:hover { text-decoration: underline; }
+.mrk-edge { font: 700 14px var(--display); color: var(--ink2); }
+.mrk-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.mrk-side { list-style: none; margin: 0; padding: 0 0 0 12px; display: flex; flex-direction: column; gap: 6px; border-left: 3px solid var(--red); }
+.mrk-side.blue { border-left-color: var(--blue); }
+.mrk-p { display: flex; align-items: center; gap: 10px; min-height: 30px; }
+.mrk-nomark { width: 22px; height: 22px; flex: none; }
+.mrk-name { display: flex; flex-direction: column; min-width: 0; margin-right: auto; line-height: 1.15; }
+.mrk-name a { color: var(--ink); font-weight: 700; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mrk-name a:hover { text-decoration: underline; }
+.mrk-came, .mrk-up { font-size: 11px; font-weight: 700; color: var(--muted); }
+.mrk-up { color: var(--tier, var(--gold)); }
+.mrk-num { display: inline-flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 14px; }
+.mrk-before { color: var(--tier, var(--ink2)); font-weight: 700; }
+.mrk .rk-up { color: var(--green, #49d17c); }
+.mrk .rk-down { color: var(--red-ink, #ff6b6b); }
+.mrk-mine { margin: 0; font-size: 14px; color: var(--ink2); }
+@media (max-width: 640px) {
+  .mrk { padding: 12px 14px; }
+  .mrk-sides { grid-template-columns: 1fr; gap: 10px; }
+}

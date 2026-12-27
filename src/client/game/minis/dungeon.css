@@ -1,0 +1,46 @@
+/* Dungeon and Boss fight on the game page (game/minis/dungeonHud.tsx). */
+.dg-hud {
+  position: fixed; right: 12px; top: 54px; z-index: 5; pointer-events: none; width: 260px;
+  display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 14px;
+  background: rgba(10, 14, 24, 0.78); color: #eef2fa; font-size: 13px; font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.dg-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dg-small { font-size: 12px; }
+.dg-tiny { font-size: 11px; color: #a9b6cc; justify-content: flex-start; gap: 10px; }
+.dg-tiny .dg-keys { margin-left: auto; color: #7f8ba3; }
+.dg-room { color: #ffd65a; }
+.dg-lives { color: #ff5d73; letter-spacing: 2px; font-size: 15px; }
+.dg-lost { color: rgba(255, 255, 255, 0.18); }
+.dg-hp { position: relative; height: 18px; border-radius: 9px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.dg-hp-fill { position: absolute; inset: 0 auto 0 0; transition: width 0.15s; }
+.dg-hp-sh { position: absolute; inset: 0 0 0 auto; background: rgba(120, 200, 255, 0.55); }
+.dg-hp span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; text-shadow: 0 1px 2px #000; font-variant-numeric: tabular-nums; }
+.dg-lv { color: #8fe3ff; white-space: nowrap; }
+.dg-xp { flex: 1; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.dg-xp div { height: 100%; background: linear-gradient(90deg, #4fb6ff, #8fe3ff); transition: width 0.2s; }
+.dg-gold { color: #ffd23f; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dg-boss {
+  position: fixed; left: 50%; top: 64px; transform: translateX(-50%); z-index: 5; pointer-events: none;
+  width: min(560px, calc(100vw - 32px)); text-align: center; color: #f4f6fb;
+}
+.dg-boss-name { font-size: 15px; font-weight: 800; letter-spacing: 0.04em; text-shadow: 0 2px 4px #000; margin-bottom: 4px; }
+.dg-dazed { color: #ffd23f; }
+.dg-boss-bar { position: relative; height: 14px; border-radius: 7px; background: rgba(10, 10, 16, 0.75); border: 1px solid rgba(255, 255, 255, 0.25); overflow: hidden; }
+.dg-boss-fill { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #ff3b3b, #ff8a3d); transition: width 0.2s; }
+.dg-boss-bar i { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(0, 0, 0, 0.55); }
+/* Space: Strike (in the page's powerup bar); its rest drains across it */
+.pu-chip.dg-strike { --pu: #ffd65a; position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 5px; border-color: var(--pu); color: var(--pu); transition: background .08s, color .08s; }
+.dg-strike svg { width: 14px; height: 14px; flex: none; }
+.dg-strike .pu-space { margin-right: 1px; }
+.dg-strike-cd { position: absolute; inset: 0; background: rgba(255, 214, 90, .38); transform-origin: left; transform: scaleX(var(--cd, 0)); pointer-events: none; }
+.pu-chip.dg-strike.on { background: rgba(255, 214, 90, .3); color: #fffaf0; box-shadow: 0 0 0 1px var(--pu) inset, 0 0 14px rgba(255, 214, 90, .55); }
+.pu-chip.dg-strike.rest { color: #c9ad5c; }
+.pu-chip.dg-strike.down { opacity: .45; }
+/* end screen */
+.dg-end > b { display: block; font-size: 22px; margin-bottom: 8px; }
+.dg-won { color: #ffd65a; }
+.dg-lost-h { color: #ff8f8f; }
+.dg-end-stats { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 10px; }
+.dg-end-stats span { display: flex; flex-direction: column; font-size: 12px; color: #9aa6bd; }
+.dg-end-stats em { font-style: normal; font-size: 20px; font-weight: 800; color: #f2f5fb; font-variant-numeric: tabular-nums; }

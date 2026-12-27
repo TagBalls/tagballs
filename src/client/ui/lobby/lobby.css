@@ -1,0 +1,408 @@
+.lb { --lb-gap: 16px; --lb-set-w: clamp(360px, 30vw, 440px); --lb-row-line: rgba(255, 255, 255, .05); display: flex; flex-direction: column; gap: var(--lb-gap); width: 100%; max-width: 1320px; margin: 0 auto; }
+
+/* head: what it is, its name, one short line of facts; then invite and leave or close */
+.lb .lb-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; min-height: 44px; }
+.lb-head-text { display: flex; align-items: baseline; gap: 6px 12px; min-width: 0; flex-wrap: wrap; }
+.lb-kind.eyebrow { font-size: 11px; align-self: center; }
+.lb-title { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+.lb-title h1, .lb-title h2 { margin: 0; font-size: 26px; line-height: 1.15; letter-spacing: -.02em; }
+.lb-title .gs-rename { width: 30px; height: 30px; }
+.lb-title .gs-title-form { margin: 0; }
+.lb-title .gs-title-form input { height: 36px; font-size: 18px; }
+.lb-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.lb-meta > * + *::before { content: '·'; margin-right: 8px; color: var(--line2); }
+.lb-meta > .grp-admin::before { margin-right: 0; }
+.lb-meta .game-rules-line { margin: 0; }
+.lb-role { display: inline-flex; align-items: center; gap: 4px; color: var(--ink2); font-weight: 600; }
+.lb-head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+/* invite, in the head: code, link, copy, friends */
+.lb-invite-inline { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.lb-invite-inline input { width: 210px; height: 34px; font-size: 13px; padding: 0 10px; color: var(--ink2); }
+.lb-invite-inline .lb-code { height: 34px; }
+.lb-invite-inline .btn, .lb-invite-inline .invite-friends .btn { height: 34px; padding: 0 12px; font-size: 13.5px; }
+.lb-head-actions .lb-leave { height: 34px; }
+.lb-head-actions .btn svg { margin-right: 2px; }
+.lb[data-kind=party] .lb-kind { color: var(--gold); }
+/* (the round icon buttons, styled here too: game.css isn't on the group page) */
+.lb .icon-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .1); background: rgba(10, 14, 26, .7); color: var(--ink2); cursor: pointer; font-size: 14px; }
+.lb .icon-btn:hover { background: rgba(30, 38, 58, .9); color: var(--ink); }
+
+/* the two halves: people take the width, the settings one column on the right */
+.lb-main { display: grid; grid-template-columns: minmax(0, 1fr) var(--lb-set-w); gap: var(--lb-gap); align-items: start; }
+.lb-left { display: flex; flex-direction: column; gap: var(--lb-gap); min-width: 0; }
+/* the settings column is one panel: the settings, then Start at its foot */
+.lb-right { display: flex; flex-direction: column; min-width: 0; background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius-lg); }
+.lb-card { background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius-lg); padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.lb-right > .lb-card { background: none; border: 0; border-radius: 0; padding: 16px 18px; }
+.lb-right > .panel { margin: 0; border: 0; background: none; box-shadow: none; }
+
+.lb-sec { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.lb-sec + .lb-sec { padding-top: 14px; border-top: 1px solid var(--line); }
+.lb-sec-head { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+.lb-sec-head h3 { margin: 0; font: 700 12px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); }
+.lb-sec-head > :last-child:not(h3) { margin-left: auto; }
+.lb-sec-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.lb-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+.lb-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--ink2); min-width: 0; }
+.lb-form label.check { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 8px; font-size: 13px; }
+.lb-form label.check input { width: auto; accent-color: var(--green); }
+.lb-form .lb-span, .lb-form > .adv, .lb-form > p { grid-column: 1 / -1; margin: 0; }
+.lb-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lb-note { margin: 0; font-size: 13px; color: var(--muted); }
+/* a row with a name and a control that isn't a label's (a password form, a choice of two) */
+.lbm-row { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.lbm-row > form, .lbm-row > .seg { display: flex; align-items: center; gap: 6px; min-width: 0; margin: 0; }
+.lbm-row > form input { width: auto; flex: 1; min-width: 0; height: 34px; padding-top: 0; padding-bottom: 0; }
+
+/* ---------- the settings (ui/lobby/setupForm.tsx) ---------- */
+.lb-setup { display: flex; flex-direction: column; gap: 14px; min-width: 0; container: lbsetup / inline-size; }
+.lb-ess { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.lb-who { font-size: 13px; }
+.lb-setup .gs-lab { display: inline-flex; align-items: center; gap: 6px; }
+
+/* the map: its picture beside its name and facts, then Change map and Pick for me, then rating it */
+.lb-mapcard { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'art text' 'acts acts' 'rate rate'; gap: 12px 14px; align-items: center; min-width: 0; }
+.lb-mapcard-art { grid-area: art; display: grid; place-items: center; width: 150px; height: 84px; padding: 0; border: 0; background: rgba(0, 0, 0, .25); border-radius: 12px; line-height: 0; overflow: hidden; }
+button.lb-mapcard-art { cursor: pointer; }
+.lb-mapcard-art canvas { display: block; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+button.lb-mapcard-art:hover, button.lb-mapcard-art:focus-visible { outline: 2px solid rgba(140, 165, 220, .7); outline-offset: 2px; }
+.lb-mapcard-text { grid-area: text; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.lb-mapcard-name { font: 700 18px/1.2 var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-mapcard-facts { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-mapcard-desc { margin: 2px 0 0; font-size: 13px; line-height: 1.4; color: var(--ink2); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.lb-mapcard .map-pu-line { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-mapcard-bare { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'text' 'acts'; }
+.lb-map-acts { grid-area: acts; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.lb-map-acts .btn { height: 36px; font-size: 13.5px; }
+.lb-map-acts .btn:first-child { flex: 1; justify-content: center; }
+.lb-map-acts .lb-forme { flex: 1; justify-content: center; }
+.lb-mapcard .rate-row { grid-area: rate; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin: 0; font-size: 12.5px; }
+.lb-mapcard .rate-row .btn { height: 28px; padding: 0 7px; font-size: 12.5px; gap: 4px; }
+
+/* a setting a row: its name on the left, its control on the right */
+.lb-rows { display: flex; flex-direction: column; min-width: 0; border-top: 1px solid var(--line); }
+.lb-rows > label { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, 64%); align-items: center; gap: 12px; min-height: 44px; padding: 4px 0; border-bottom: 1px solid var(--lb-row-line); font-size: 15px; font-weight: 600; color: var(--ink); min-width: 0; }
+.lb-rows > label > select, .lb-rows > label > .btn { width: 100%; min-width: 0; height: 36px; font-size: 14px; }
+.lb-rows > label > select { padding-top: 0; padding-bottom: 0; text-overflow: ellipsis; }
+.lb-rows > label.check { grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
+.lb-rows > label.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--green); }
+.lb-lab-row { display: flex; align-items: baseline; gap: 10px; min-width: 0; flex-wrap: wrap; }
+.lb-lab-link.link { font-size: 12.5px; font-weight: 600; }
+/* everyone else: the same rows, each value as plain text */
+.lb-ro .lb-rows > label > select:disabled { appearance: none; -webkit-appearance: none; background: none; border-color: transparent; padding-right: 0; text-align: right; text-align-last: right; color: var(--ink); opacity: 1; cursor: default; font-weight: 600; }
+.lb-ro .lb-rows > label > .btn:disabled { opacity: 1; justify-content: flex-end; border-color: transparent; background: none; }
+.lb-ro .lb-rows > label.check input:disabled { opacity: .9; }
+/* a change the host just made, lit for a moment */
+.lb-lit { animation: lb-lit 2.4s ease-out; }
+@keyframes lb-lit { 0%, 30% { background: rgba(255, 201, 60, .16); box-shadow: inset 3px 0 0 var(--gold); } 100% { background: transparent; box-shadow: inset 3px 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .lb-lit { animation: none; } }
+
+/* More settings: what differs from a normal game, then the dialog */
+.lb-more-btn {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px 12px 8px 14px; border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--line2); background: rgba(255, 255, 255, .025); color: var(--ink); font: 600 15px var(--body); text-align: left;
+}
+.lb-more-k { flex: none; }
+.lb-more-sum { flex: 1; min-width: 0; font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-more-btn.changed .lb-more-sum { color: var(--gold); }
+.lb-more-btn > svg { flex: none; color: var(--muted); }
+.lb-more-btn:hover { background: rgba(255, 255, 255, .05); border-color: var(--ink2); }
+.lb-more-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* what to play (a group): Quick Play together or a custom game */
+.lb-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(6, 9, 18, .5); border: 1px solid var(--line); }
+.lb-pick button { display: flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 10px; border-radius: 9px; border: 0; background: transparent; color: var(--ink2); cursor: pointer; font: 600 14px var(--body); min-width: 0; }
+.lb-pick button:hover:not(:disabled) { color: var(--ink); background: rgba(255, 255, 255, .04); }
+.lb-pick button.on { background: rgba(255, 255, 255, .1); color: var(--ink); box-shadow: inset 0 -2px 0 var(--gold); }
+.lb-pick button:disabled { cursor: default; opacity: .55; }
+.lb-pick button.on:disabled { opacity: 1; }
+.lb-pick b { font: 700 14px/1.15 var(--body); white-space: nowrap; }
+.lb-pick small { display: none; }
+.lb-pick button > span { display: flex; min-width: 0; }
+/* where it runs (pages/GroupLobby.tsx): a row of its own */
+.lb-where-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+
+/* invite: the link, the code, friends (a card, where there's no head for it) */
+.lb-invite { gap: 10px; }
+.lb-link { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.lb-link input { flex: 1 1 200px; min-width: 0; height: 36px; font-size: 13px; padding: 0 10px; }
+.lb-code { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line2); background: rgba(6, 9, 18, .5); color: var(--ink2); cursor: pointer; font: 600 12px/1 var(--body); }
+.lb-code b { font: 700 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; color: var(--ink); }
+.lb-code:hover { border-color: var(--ink2); }
+
+/* ---------- people: Red and Blue side by side, the watchers (and a group's Just here) in strips under them ---------- */
+.lb-people.lb-card { padding: 0; background: none; border: 0; border-radius: 0; gap: 12px; }
+.lb-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.lb-col { container: lbcol / inline-size; background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius); padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; transition: border-color .12s, background .12s; min-width: 0; }
+.lb-col.t-red { box-shadow: inset 0 3px 0 var(--red); }
+.lb-col.t-blue { box-shadow: inset 0 3px 0 var(--blue); }
+.lb-col.over { border-color: var(--ink2); background: rgba(255, 255, 255, .05); }
+.lb-col.over-no { border-color: rgba(255, 77, 109, .5); background: rgba(255, 77, 109, .05); }
+/* Watching and Just here: a strip across the width, people side by side */
+.lb-col.minor { grid-column: 1 / -1; padding: 8px 12px 10px; gap: 6px; }
+/* (a group's Watching and Just here: side by side, a half each) */
+.lb-board:has(.lb-col.minor + .lb-col.minor) .lb-col.minor { grid-column: auto; }
+.lb-col.minor .lb-col-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 6px; }
+.lb-col.minor .lb-col-empty:empty { display: none; }
+.lb-col.minor .lb-col-empty { display: none; }
+.lb-col-head { display: flex; align-items: center; gap: 8px; min-height: 36px; flex-wrap: nowrap; white-space: nowrap; }
+.lb-col-name { font: 700 16px/1 var(--display); }
+.lb-col.minor .lb-col-name { font-size: 14px; color: var(--ink2); }
+.t-red .lb-col-name { color: var(--red-ink); }
+.t-blue .lb-col-name { color: var(--blue-ink); }
+.t-here .lb-col-name { color: var(--gold); }
+.lb-col-n { font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lb-col-join.btn.sm { margin-left: auto; height: 30px; padding: 0 12px; font-size: 13px; border-radius: 9px; }
+.lb-col-head .bot-ctl { margin-left: auto; }
+.lb-col-head .bot-ctl + .lb-col-join.btn.sm { margin-left: 0; }
+/* the host's bots (RoomLobby.tsx): "Bots", minus, the count, plus; the header's one height (30 px) as Join; off at 0
+   bots and at a full team. Your own team says so quietly instead of Join. */
+.lb-col-head .lb-stepper { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 13px; }
+.lb-stepper-k { margin-right: 2px; font-weight: 600; }
+.lb-step { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border-radius: 9px; border: 1px solid var(--line2); background: var(--card2); color: var(--ink); cursor: pointer; }
+.lb-step:hover:not(:disabled) { border-color: var(--ink2); }
+.lb-step:disabled { opacity: .35; cursor: default; }
+.lb-step:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.lb-stepper-n { min-width: 18px; text-align: center; color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.lb-here { margin-left: auto; color: var(--muted); font-size: 13px; font-weight: 600; }
+.lb-col-head .lb-stepper + .lb-here { margin-left: 4px; }
+/* (a narrow team column: the stepper without its word, its buttons say what they do) */
+@container lbcol (max-width: 300px) { .lb-stepper-k { display: none; } }
+.lb-col-list { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+.lb-col-empty { flex: 1; display: grid; place-items: center; border: 1px dashed var(--line2); border-radius: 12px; min-height: 46px; color: var(--muted); font-size: 13px; padding: 4px 8px; text-align: center; }
+/* an open seat: as tall as a player, dashed, quiet */
+.lb-seat { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px dashed rgba(140, 165, 220, .2); color: var(--muted); font-size: 13.5px; }
+.lb-seat::before { content: ''; width: 20px; height: 20px; border-radius: 50%; border: 1.5px dashed rgba(140, 165, 220, .3); flex: none; }
+
+.lb-person { position: relative; display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 4px 8px 4px 12px; border-radius: 12px; background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .06); user-select: none; min-width: 0; box-sizing: border-box; }
+.lb-person:not(:has(> .lb-more)) { padding-right: 46px; }
+.lb-person.you { border-color: rgba(140, 165, 220, .35); background: rgba(255, 255, 255, .07); }
+.lb-person.bot { background: rgba(255, 255, 255, .02); }
+.lb-person.movable { cursor: grab; touch-action: none; }
+/* (a picture never starts the browser's own image drag: a card picked up by its ball picture didn't move) */
+.lb-person img { -webkit-user-drag: none; user-select: none; pointer-events: none; }
+.lb-person.lifted { opacity: .35; }
+.lb-ghost { position: fixed; z-index: 90; pointer-events: none; width: 240px; transform: translate(-50%, -60%) rotate(-2deg); box-shadow: var(--shadow); border-color: var(--ink2); background: var(--card2); }
+.lb-board.dragging, .lb-board.dragging * { cursor: grabbing; }
+.lb-more { border: 0; background: transparent; color: var(--muted); font-size: 18px; line-height: 1; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; flex: none; margin-left: auto; }
+.lb-more:hover, .lb-more[aria-expanded=true] { background: rgba(255, 255, 255, .07); color: var(--ink); }
+.lb-menu { position: absolute; right: 6px; top: calc(100% + 4px); z-index: 40; min-width: 180px; display: flex; flex-direction: column; padding: 5px; border-radius: 12px; background: var(--card2); border: 1px solid var(--line2); box-shadow: var(--shadow); }
+.lb-menu button { text-align: left; border: 0; background: transparent; color: var(--ink); padding: 9px 10px; border-radius: 8px; font: 600 13.5px/1.2 var(--body); cursor: pointer; }
+.lb-menu button:hover, .lb-menu button:focus-visible { background: rgba(255, 255, 255, .07); }
+.lb-menu button.danger { color: var(--red-ink); }
+.lb-menu .lb-menu-friend.btn { justify-content: flex-start; height: auto; padding: 9px 10px; border: 0; border-radius: 8px; background: transparent; box-shadow: none; color: var(--ink); font: 600 13.5px/1.2 var(--body); }
+.lb-menu .lb-menu-friend.btn svg { display: none; }
+.lb-menu .lb-menu-friend.btn:disabled { color: var(--muted); }
+/* a room player's line (ui/lobby/RoomLobby.tsx, Play.tsx PlayerRow compact): the name takes the room, on one line */
+.lb-person .sb-row { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; font-size: 15px; padding: 0; }
+.lb-person .sb-row > * { flex: none; }
+.lb-person .sb-row .sb-name-col { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+.lb-person .sb-row .sb-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; font-weight: 600; }
+.lb-person .sb-row.compact { gap: 8px; white-space: nowrap; }
+.lb-person .sb-row.compact .sb-name-col { flex: 1 1 auto; min-width: 9ch; }
+.lb-person .sb-row.compact .sb-name { max-width: none; }
+.lb-person .sb-row .lvl { font-size: 13px; color: var(--muted); font-weight: 600; }
+.lb-person .sb-row .host-tag { font-size: 11px; padding: 2px 7px; border-radius: 6px; }
+/* a group member's line (pages/Group.tsx MemberLine): the picture, the name, then the marks */
+.lb-person .grp-who { flex: 1; flex-direction: row; align-items: center; gap: 10px; min-width: 0; }
+.lb-person .grp-name { flex: 0 1 auto; font-size: 15px; font-weight: 600; }
+.lb-person .grp-status { flex: none; margin-left: auto; font-size: 12.5px; }
+.lb-person .grp-status.w-page .grp-status-t { display: none; }
+.lb-person .grp-av { width: 30px; height: 30px; }
+.lb-person .grp-ready { padding: 3px 7px; border-radius: 6px; background: rgba(79, 214, 138, .12); }
+
+/* the bar: Ready or a note, then Start (at the foot of the settings column) */
+.lb-bar { position: sticky; bottom: calc(12px + var(--tabbar-h)); z-index: 15; }
+.lb-right > .lb-bar { position: static; border-top: 1px solid var(--line); }
+.lb-bar-in { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 14px 18px; }
+.lb-bar-fill { flex: 1; }
+.lb-bar-note { order: -1; flex-basis: 100%; text-align: left; font-size: 13px; line-height: 1.3; }
+.lb-bar-note:empty { display: none; }
+.btn.primary.lb-start { height: 48px; min-width: 170px; padding: 0 28px; font-size: 17px; border-radius: 14px; }
+.btn.primary.lb-start svg { margin-right: 4px; }
+.lb-ready.btn { height: 44px; min-width: 120px; }
+.lb-ready.btn.on { border-color: rgba(79, 214, 138, .6); color: var(--green); background: rgba(79, 214, 138, .08); }
+.lb-ready-n { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* a game on (the group's), above the halves */
+.lb-banner { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--radius); border: 1px solid rgba(79, 214, 138, .35); background: var(--panel); flex-wrap: wrap; }
+.lb-banner-tag { font: 800 11px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; padding: 6px 9px; border-radius: 8px; background: rgba(79, 214, 138, .14); color: var(--green); }
+.lb-banner-what { font-weight: 700; flex: 1; min-width: 0; }
+.lb-banner-go { display: flex; gap: 8px; }
+
+/* the group page's extra cards: the same card look and spacing as the lobby's own */
+.lb-left > .panel { margin: 0; border-radius: var(--radius-lg); }
+/* (in the Settings dialog, setupForm's .lb-sheet: the group's saved setups and the champion challenge, headed by the dialog already) */
+.lb-sheet .adv-part-body .gx-setups { padding-top: 0; border-top: 0; }
+.lb-sheet .adv-part-body .gx-setups .gx-head { display: none; }
+.lb-sheet .adv-part-body .mapq { margin: 0; }
+.lb-sheet .adv-part-body .grp-challenge { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 10px 12px; margin: 0; gap: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, .02); border: 1px solid var(--line); box-shadow: none; }
+.lb .grp-challenge .grp-row { flex-wrap: nowrap; justify-content: flex-start; }
+.lb .grp-challenge select { width: 150px; height: 36px; }
+.lb .grp-challenge .btn { height: 36px; }
+
+/* the group's chat, under the people (with its Past games tab) */
+.lb-left .grp-chat { position: static; height: 360px; padding: 12px 14px; margin: 0; border-radius: var(--radius-lg); }
+.lb-left .grp-chat .gs-chat-head { min-height: 32px; }
+.lb-left .grp-chat .gs-chat-head h2 { font-size: 15px; }
+.lb-tabs { display: flex; align-items: center; gap: 4px; min-width: 0; flex-wrap: wrap; }
+.lb-tabs [role=tab] { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 10px; cursor: pointer; font: 700 13.5px var(--body); color: var(--muted); }
+.lb-tabs [role=tab]:hover { color: var(--ink); background: rgba(255, 255, 255, .04); }
+.lb-tabs [role=tab].on { color: var(--ink); background: rgba(255, 255, 255, .08); box-shadow: inset 0 -2px 0 var(--gold); }
+.lb-tabs [role=tab]:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.lb-tab-n { min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; display: inline-grid; place-items: center; font: 800 11px/1 var(--body); color: var(--ink2); background: rgba(255, 255, 255, .1); }
+.lb-past .gx-past.bare { padding: 0; }
+.lb-past .gx-past-row { grid-template-columns: minmax(0, 1fr) 60px auto; }
+.lb-past .gx-past-who { display: none; }
+
+/* the group page on a desktop screen: exactly one screen tall, the columns scroll inside (no page scroll, no
+   footer; Start sits at the settings' foot, never over the chat) */
+@media (min-width: 981px) and (min-height: 600px) {
+  .shell-main:has(.lb-fit-page) ~ .foot { display: none; }
+  .page.lb-fit-page { max-width: 1520px; flex: none; height: calc(100vh - 64px); min-height: 0; padding: 14px 24px 16px; display: flex; flex-direction: column; }
+  /* (the site's banner over the top bar, a sale or a notice: one screen still, its height off; lib/siteBanner.ts) */
+  html.sb-on:not(.sb-in-game) .page.lb-fit-page { height: calc(100vh - 64px - var(--sb-h, 30px)); }
+  .lb.lb-fit { --lb-gap: 14px; flex: 1; min-height: 0; max-width: none; }
+  .lb-fit .lb-main { flex: 1; min-height: 0; align-items: stretch; grid-template-rows: minmax(0, 1fr); }
+  .lb-fit .lb-left, .lb-fit .lb-right { min-height: 0; }
+  .lb-fit .lb-people { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+  .lb-fit .lb-left .grp-chat { flex: 1 0 180px; height: auto; min-height: 180px; }
+  .lb-fit .lb-sets { flex: 1; min-height: 0; overflow-y: auto; }
+  .lb-fit .lb-bar { flex: none; }
+  /* (the site's chat bubble sits bottom right, playFrame.tsx SiteChatBubble: the bar stops short of it where the page
+     reaches it) */
+  @media (max-width: 1720px) { .site-bubble .lb-fit .lb-bar-in { padding-right: calc(18px + var(--dock-game-right, 70px) - var(--dock-right, 16px)); } }
+  .lb-fit .lb-bar-in > :not(.lb-bar-note):not(.lb-bar-fill) { flex: none; }
+  .lb-fit .lb-where .where-pick { flex-wrap: nowrap; min-width: 0; }
+  .lb-fit .lb-where .where-pick > * { flex: none; }
+  .lb-fit .lb-where .where-pick > .where-pref { flex: 0 1 auto; min-width: 0; margin-left: auto; }
+  .lb-fit .lb-where .where-pick { column-gap: 8px; }
+  /* (a narrower column: the two choices say where without the word, and Host: Auto keeps its words) */
+  @media (max-width: 1500px) { .lb-fit .lb-where .where-label { display: none; } }
+  .lb-fit .lb-where .where-pick .seg button { padding-left: 9px; padding-right: 9px; }
+  .lb-fit .lb-where .where-pref select { max-width: 100%; height: 30px; padding: 0 22px 0 8px; background-position: right 6px center; text-overflow: ellipsis; }
+  .lb-fit .lb-where .where-pick > .where-note, .lb-fit .lb-where .where-pick > .where-notes { flex: 0 1 auto; min-width: 0; }
+  .lb-fit .lb-where .where-notes { display: flex; flex-direction: column; line-height: 1.3; }
+  .lb-fit .lb-where .where-note { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lb-fit .btn.primary.lb-start { min-width: 150px; padding: 0 22px; }
+}
+/* a tall desktop screen (1920 x 1080): the map's picture larger, its description on up to two lines */
+@media (min-width: 981px) and (min-height: 1000px) {
+  .lb-mapcard-art { width: 176px; height: 99px; }
+  .lb-mapcard-desc { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+}
+/* a desktop screen up to 1440 x 900: the rows a little tighter, so the settings fit without scrolling */
+@media (min-width: 981px) and (max-height: 920px) {
+  .lb-rows > label { min-height: 38px; padding: 2px 0; }
+  .lb-rows > label > select, .lb-rows > label > .btn { height: 34px; }
+  .lb-setup { gap: 10px; }
+  .lb-mapcard { row-gap: 10px; }
+  .lb-right > .lb-card { padding-top: 14px; padding-bottom: 12px; gap: 10px; }
+  .lb-pick button { height: 34px; }
+  .lb-bar-in { padding-top: 10px; padding-bottom: 10px; }
+  .lb-person, .lb-seat { min-height: 42px; }
+}
+
+/* a desktop screen up to 820 px tall (1366 x 768): Time and Win at, Team size and Bots, two to a row, so every
+   setting, More settings and Start are in view without scrolling */
+@media (min-width: 981px) and (max-height: 820px) {
+  .lb-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .lb-rows > label { grid-column: 1 / -1; min-height: 36px; }
+  .lb-rows > label:has(> select[data-game=timeLimitMin]):has(+ label > select[data-game=capLimit]),
+  .lb-rows > label:has(> select[data-game=timeLimitMin]) + label:has(> select[data-game=capLimit]),
+  .lb-rows > label:has(> select[data-game=teamSize]):has(+ label > select[data-game=botLevel]),
+  .lb-rows > label:has(> select[data-game=teamSize]) + label:has(> select[data-game=botLevel]) {
+    /* (each half: its name, then a control of one width, so the two columns' controls line up) */
+    grid-column: auto; grid-template-columns: minmax(max-content, 1fr) minmax(0, 94px); gap: 8px;
+  }
+  .lb-rows > label:is(:has(+ label > select[data-game=capLimit]), :has(+ label > select[data-game=botLevel])) > select,
+  .lb-rows > label > select:is([data-game=capLimit], [data-game=botLevel]) { padding-left: 10px; padding-right: 26px; background-position: right 9px center; }
+  .lb-setup { gap: 8px; }
+  .lb-mapcard { row-gap: 8px; }
+  .lb-right > .lb-card { padding-top: 12px; padding-bottom: 10px; }
+}
+/* the settings column's foot on a desktop: Ready, then the count over the note (XP, not ranked; who starts), then Start,
+   one row */
+@media (min-width: 981px) {
+  .lb-right > .lb-bar .lb-bar-in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; }
+  .lb-right > .lb-bar .lb-bar-fill { display: none; }
+  .lb-right > .lb-bar .lb-ready { grid-area: 1 / 1 / 3 / 2; }
+  .lb-right > .lb-bar .lb-ready-n { grid-area: 1 / 2; align-self: end; }
+  .lb-right > .lb-bar .lb-bar-note { grid-area: 1 / 2 / 3 / 3; order: 0; flex-basis: auto; }
+  .lb-right > .lb-bar .lb-ready-n ~ .lb-bar-note { grid-area: 2 / 2; align-self: start; }
+  .lb-right > .lb-bar .lb-bar-in:not(:has(> .lb-ready)) > :is(.lb-ready-n, .lb-bar-note) { grid-column: 1 / 3; }
+  .lb-right > .lb-bar .lb-start { grid-area: 1 / 3 / 3 / 4; }
+}
+
+/* a group's game waiting for everyone (ui/lobby/RoomLobby.tsx GroupRoomWait) */
+.lb-wait { position: absolute; top: 70px; left: 50%; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 16px; border-radius: 999px; background: rgba(9, 12, 22, .92); border: 1px solid var(--line2); box-shadow: 0 14px 34px rgba(0, 0, 0, .45); font-weight: 700; font-size: 14px; white-space: nowrap; }
+.lb-wait-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); animation: lb-pulse 1.2s ease-in-out infinite; }
+@keyframes lb-pulse { 50% { opacity: .3; } }
+
+/* in the room, over the game while it warms up: the same lobby in a panel */
+.lb.lb-overlay {
+  /* (over game.css's old .lobby panel rules) */
+  display: flex; flex-direction: column; align-items: stretch; gap: var(--lb-gap); right: auto; grid-template-columns: none;
+  position: absolute; top: 66px; left: 50%; transform: translateX(-50%); z-index: 6; width: min(1320px, calc(100vw - 32px)); max-width: none;
+  max-height: calc(100vh - 140px); overflow-y: auto; overflow-x: hidden; padding: 18px 22px 22px; border-radius: 22px;
+  background: rgba(9, 12, 22, .96); border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, .55); backdrop-filter: none;
+}
+.lb-overlay .lb-title h2 { font-size: 26px; margin: 0; }
+/* (the panel's parts keep their height when it scrolls: its head wrapped under the teams on a phone) */
+.lb.lb-overlay > * { flex-shrink: 0; }
+/* (narrower than the two halves need, they stack, people first) */
+.lb.lb-overlay { container: lbover / inline-size; }
+@container lbover (max-width: 980px) { .lb-overlay .lb-main { grid-template-columns: minmax(0, 1fr); } }
+.lb-overlay .lb-person .sb-row { padding: 0; }
+/* a desktop: the panel at most the window's height less the score bar, the settings scrolling inside it with More
+   settings and Start always in view (1366 x 768); narrower, the halves stack and the panel scrolls */
+@media (min-width: 1013px) and (min-height: 560px) {
+  .lb.lb-overlay { overflow: hidden; }
+  .lb-overlay .lb-main { flex: 1 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+  .lb-overlay .lb-left { min-height: 0; overflow-y: auto; }
+  .lb-overlay .lb-right { min-height: 0; }
+  .lb-overlay .lb-sets { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+}
+/* (a desktop screen too short for every setting, the group's page and the room's panel: only the setting rows scroll,
+   the map above them and More settings under them stay in view; the panel itself scrolls only below two rows) */
+@media (min-width: 981px) and (min-height: 560px) {
+  :is(.lb-fit, .lb-overlay) .lb-sets > .lb-setup { flex: 1 1 auto; min-height: 0; }
+  :is(.lb-fit, .lb-overlay) .lb-sets > .lb-setup > * { flex-shrink: 0; }
+  :is(.lb-fit, .lb-overlay) .lb-sets > .lb-setup > .lb-rows { flex: 0 1 auto; min-height: 76px; overflow-y: auto; overscroll-behavior: contain; margin-inline: -3px; padding-inline: 3px; }
+  /* (the rows keep their height inside it: shrunk to their min-height, a row whose words wrapped ran over the next one
+     and took its clicks; seen on Linux, where All modes wraps under Mode) */
+  :is(.lb-fit, .lb-overlay) .lb-sets > .lb-setup > .lb-rows > * { flex-shrink: 0; }
+}
+.lb-overlay .lb-col, .lb-overlay .lb-right { background: rgba(22, 30, 50, .72); }
+.lb-hide { margin-left: 4px; }
+
+@media (max-width: 980px) {
+  .lb-main { grid-template-columns: minmax(0, 1fr); }
+  .lb-invite-inline input { display: none; }
+}
+@media (max-width: 640px) {
+  /* (hosting on your computer needs the desktop app) */
+  .lb-where { display: none; }
+  /* a phone: one team under the other, names at full width */
+  .lb-board { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .lb-col.minor .lb-col-list { grid-template-columns: minmax(0, 1fr); }
+  .lb-title h1, .lb-title h2 { font-size: 22px; }
+  .lb .lb-head { align-items: flex-start; }
+  .lb-head-actions { width: 100%; }
+  .lb-card { padding: 12px; border-radius: var(--radius); }
+  .lb-right > .lb-card { padding: 14px; }
+  .lb-pick b { font-size: 13px; }
+  .btn.primary.lb-start { flex: 1; min-width: 0; }
+  .lb-bar-in { padding: 12px 14px; }
+  .lb-bar-note { text-align: left; flex-basis: 100%; order: -1; }
+  .lb.lb-overlay { top: 60px; transform: translateX(-50%); padding: 14px 12px 16px; width: calc(100vw - 16px); max-height: calc(100vh - 120px); }
+}
+/* the head's invite box opens leftward, under its button at the right edge (a name search fills it) */
+@media (min-width: 641px) { .lb-invite-inline .invite-pop { left: auto; right: 0; } }
+
+/* the settings while the maps load */
+.lb-loading { gap: 10px; }
+.lb-skel { border-radius: 12px; }
+.lb-skel-map { height: 92px; }
+.lb-skel-chips { height: 28px; width: 70%; }
+.lb-skel-row { height: 40px; }

@@ -1,0 +1,55 @@
+/* Shared replays (replayShare.tsx): the Share popover, the Shared list on the Replays page, the /r/<id> buttons */
+.rs-wrap { position: relative; display: inline-flex; flex-shrink: 0; }
+.rs-on { color: var(--green) !important; border-color: rgba(79, 214, 138, .35) !important; }
+.rv .chip.rs-chip { display: inline-flex; align-items: center; gap: 6px; }
+.rs-pop {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 20; width: min(360px, calc(100vw - 32px));
+  display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 14px; background: var(--card); box-shadow: var(--shadow); text-align: left;
+}
+.rs-in-viewer .rs-pop { position: fixed; top: 60px; left: 12px; right: auto; width: min(380px, calc(100vw - 24px)); }
+.rs-pop p { margin: 0; font-size: 14px; }
+.rs-pop .btn { align-self: flex-start; }
+.rs-link { display: flex; gap: 8px; }
+.rs-link input { flex: 1; min-width: 0; height: 36px; font-size: 13.5px; }
+.rs-link .btn { align-self: auto; flex-shrink: 0; }
+.rs-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.rs-pop .rs-foot .btn { align-self: auto; }
+.rs-err { color: var(--red-ink); }
+.rs-short { display: none; }
+
+/* the Replays page */
+.rs-shared { margin-top: 32px; }
+.rs-shared-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.rs-shared-head h2 { margin: 0; font: 700 20px var(--display); }
+.rs-list { display: flex; flex-direction: column; gap: 8px; }
+.rs-row { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 10px 12px 10px 16px; }
+.rs-name { min-width: 0; color: var(--ink); font: 600 15px var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rs-name:hover b { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, .35); }
+.rs-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rs-score { color: var(--ink2); font-weight: 700; }
+.rs-score .red { color: var(--red-ink); }
+.rs-score .blue { color: var(--blue-ink); }
+.rs-acts { display: flex; align-items: center; gap: 6px; }
+.rs-acts .icon-btn {
+  width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .03); color: var(--ink2);
+}
+.rs-acts .icon-btn.danger:hover { color: var(--red-ink); border-color: rgba(255, 77, 109, .35); }
+
+/* a shared replay's buttons in the viewer's top bar */
+.rs-cloud { display: flex; gap: 6px; flex-shrink: 0; }
+.rv .rs-cloud .chip:disabled { opacity: .55; cursor: default; }
+
+@media (max-width: 760px) {
+  .rs-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; padding: 10px 10px 10px 14px; }
+  .rs-meta { grid-column: 1; grid-row: 2; gap: 0 10px; font-size: 12px; }
+  .rs-acts { grid-column: 2; grid-row: 1 / 3; }
+  .rs-cloud .rs-long { display: none; }
+  .rs-cloud .rs-short { display: inline; }
+  .rv .rs-cloud .chip { padding: 0 10px; }
+  .rp-actions .rs-pop { width: min(360px, calc(100vw - 48px)); }
+}
+
+/* in a list row the popover lines up with the row's buttons, not the Share button */
+.rp-actions { position: relative; }
+.rp-actions .rs-wrap { position: static; }

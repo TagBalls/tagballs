@@ -1,0 +1,80 @@
+{
+    "info": {
+        "name": "Two Drops",
+        "author": "Anonymous"
+    },
+    "switches": {
+        "5,15": {
+            "toggle": [
+                {
+                    "pos": {
+                        "x": 16,
+                        "y": 17
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 17,
+                        "y": 17
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 18,
+                        "y": 17
+                    }
+                }
+            ]
+        },
+        "29,19": {
+            "toggle": [
+                {
+                    "pos": {
+                        "x": 16,
+                        "y": 17
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 17,
+                        "y": 17
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 18,
+                        "y": 17
+                    }
+                }
+            ]
+        }
+    },
+    "fields": {
+        "16,17": {
+            "defaultState": "off"
+        },
+        "17,17": {
+            "defaultState": "off"
+        },
+        "18,17": {
+            "defaultState": "off"
+        }
+    },
+    "portals": {},
+    "spawnPoints": {
+        "red": [
+            {
+                "x": 11,
+                "y": 26,
+                "radius": 2
+            }
+        ],
+        "blue": [
+            {
+                "x": 23,
+                "y": 8,
+                "radius": 2
+            }
+        ]
+    }
+}

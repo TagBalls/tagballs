@@ -1,0 +1,22 @@
+/* a group link's card in chat (ui/groupEmbed.tsx) */
+.gembed {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%; margin: 3px 0 1px; padding: 5px 6px 5px 9px; vertical-align: middle;
+  border-radius: 10px; border: 1px solid rgba(79, 214, 138, 0.35); background: rgba(79, 214, 138, 0.1); color: var(--ink);
+  font-style: normal; white-space: normal; pointer-events: auto;
+}
+.gembed > svg { flex: none; color: var(--green); }
+.gembed-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.gembed-text b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gembed-size, .gembed-note { font-size: 11.5px; color: var(--muted); }
+.gembed .btn.sm { height: 26px; padding: 0 10px; font-size: 12px; flex: none; }
+.gembed-err { font-size: 11.5px; color: var(--red-ink); }
+.gembed.loading, .gembed.gone { padding: 4px 9px; color: var(--muted); font-size: 12px; border-color: var(--line2); background: rgba(255, 255, 255, 0.04); }
+/* (in the game's chat the lines let clicks through; the card takes them) */
+.chat-line .gembed, .chat-line .gembed * { pointer-events: auto; }
+/* a custom game's and a map's card (the same card, their own colour) */
+.gembed.game { border-color: rgba(98, 160, 255, 0.4); background: rgba(98, 160, 255, 0.1); }
+.gembed.game > svg { color: var(--blue, #62a0ff); }
+.gembed.map { cursor: pointer; border-color: var(--line2); background: rgba(255, 255, 255, 0.05); padding: 4px 10px 4px 4px; }
+.gembed.map:hover { background: rgba(255, 255, 255, 0.09); }
+.gembed-pic { display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 44px; flex: none; overflow: hidden; border-radius: 6px; background: rgba(0, 0, 0, 0.25); }
+.gembed-pic canvas, .gembed-pic img { display: block; max-width: 72px; max-height: 44px; }

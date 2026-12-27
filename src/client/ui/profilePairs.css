@@ -1,0 +1,14 @@
+/* pair stats: the profile's "You and <name>" and Teammates and rivals, and /compare (ui/profilePairs.tsx, pages/Compare.tsx) */
+.pair-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pair-two > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pair-two b { font: 800 24px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.pair-k { font-size: 11px; color: var(--muted); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.pair-table td:first-child { max-width: 220px; }
+.compare-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 4px; }
+.compare-tiles { grid-template-columns: repeat(4, 1fr); margin-top: 10px; }
+.compare-page h1 a { color: inherit; }
+@media (max-width: 640px) {
+  .compare-tiles { grid-template-columns: repeat(2, 1fr); }
+  .compare-filters .seg { flex: 1 1 100%; display: flex; }
+  .compare-filters .seg button { flex: 1; }
+}

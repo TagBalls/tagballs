@@ -1,0 +1,45 @@
+/* The map viewer (ui/mapViewer.tsx): the whole map over the map page */
+.mvw-back { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 2vmin; background: rgba(3, 5, 10, 0.82); animation: mvw-in .15s ease-out; }
+@keyframes mvw-in { from { opacity: 0; } }
+.mvw-box { animation: rise .18s var(--ease); width: 100%; height: 100%; max-width: 1800px; display: flex; flex-direction: column; min-height: 0; border-radius: 14px; overflow: hidden; background: #05070e; border: 1px solid var(--panel-border); box-shadow: var(--shadow); }
+.mvw-box:focus { outline: none; }
+.mvw-top { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--line); }
+.mvw-name { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.mvw-name b { font: 700 16px var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.mvw-size { color: var(--muted); font-size: 13px; }
+.mvw-box button { font: inherit; color: var(--ink); cursor: pointer; }
+.mvw-x { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; border: 0; background: transparent; }
+.mvw-x:hover, .mvw-zoom button:hover { background: rgba(255, 255, 255, 0.08); }
+.mvw-box button:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 1px; }
+.mvw-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.mvw-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.mvw-canvas.mvw-hot { cursor: pointer; }
+.mvw-canvas.mvw-grab { cursor: grabbing; }
+.mvw-none { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--muted); }
+.mvw-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.mvw-zoom { display: flex; gap: 4px; }
+.mvw-zoom button { display: grid; place-items: center; min-width: 36px; height: 34px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line2); background: transparent; font-size: 18px; line-height: 1; }
+.mvw-zoom .mvw-fit { font-size: 13px; font-weight: 600; }
+.mvw-switch { display: inline-flex; align-items: center; gap: 9px; height: 34px; padding: 0 6px; border: 0; background: transparent; font-size: 14px; font-weight: 600; }
+.mvw-track { position: relative; width: 34px; height: 20px; border-radius: 10px; background: var(--line2); transition: background .15s; }
+.mvw-track > span { position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink2); transition: transform .15s, background .15s; }
+.mvw-switch.on .mvw-track { background: var(--blue-deep); }
+.mvw-switch.on .mvw-track > span { transform: translateX(14px); background: #fff; }
+.mvw-legend { position: absolute; left: 10px; bottom: 10px; margin: 0; padding: 8px 12px; list-style: none; display: flex; flex-direction: column; gap: 4px; border-radius: 10px; background: rgba(8, 11, 20, 0.86); border: 1px solid var(--line); font-size: 12.5px; color: var(--ink2); pointer-events: none; max-width: calc(100% - 20px); }
+.mvw-legend li { display: flex; align-items: center; gap: 8px; }
+.mvw-key { flex: none; position: relative; width: 22px; height: 10px; }
+/* a dashed line with a dot at each end (wires, portal pairs), an arrow (one-way, ways), a ring (spawns), a square (gates) */
+.mvw-key-wire, .mvw-key-pair, .mvw-key-trip, .mvw-key-track, .mvw-key-race { background: linear-gradient(90deg, currentColor 55%, transparent 0) 0 50% / 6px 2px repeat-x; }
+.mvw-key-wire::before, .mvw-key-wire::after, .mvw-key-pair::before, .mvw-key-pair::after { content: ''; position: absolute; top: 1px; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 1.5px rgba(8, 10, 20, 0.85); }
+.mvw-key-wire::before, .mvw-key-pair::before { left: -1px; }
+.mvw-key-wire::after, .mvw-key-pair::after { right: -1px; }
+.mvw-key-trip::after, .mvw-key-way::after { content: ''; position: absolute; right: 1px; top: 1.5px; width: 6px; height: 6px; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.mvw-key-way { background: linear-gradient(currentColor, currentColor) 0 50% / 100% 2px no-repeat; }
+.mvw-key-spawn { width: 12px; height: 12px; margin: 0 5px; border-radius: 50%; border: 2px solid currentColor; }
+.mvw-key-gate { width: 11px; height: 11px; margin: 0 5px; border: 2px solid currentColor; }
+.mvw-legend-none { color: var(--muted); }
+@media (max-width: 600px) {
+  .mvw-back { padding: 0; }
+  .mvw-box { border-radius: 0; border: 0; }
+  .mvw-size { display: none; }
+}

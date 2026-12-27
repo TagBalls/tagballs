@@ -1,0 +1,42 @@
+/* Map visibility: badge, picker, map page control (ui/visibility.tsx) */
+.vis-badge { gap: 4px; vertical-align: 2px; }
+.vis-badge .ico { flex: none; }
+/* a name with its badge beside it, in rows that stack their lines */
+.vis-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.vis-row > :first-child { min-width: 0; }
+.vis-row .vis-badge { flex: none; }
+.vis-badge.private { background: rgba(255, 210, 63, .12); color: var(--yellow); }
+
+.vis-pick { display: grid; gap: 6px; }
+.vis-opt {
+  display: grid; grid-template-columns: 32px 1fr; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, .02);
+  cursor: pointer; transition: border-color .15s var(--ease), background .15s var(--ease);
+}
+.vis-opt:hover { border-color: var(--line2); }
+.vis-opt.on { border-color: rgba(63, 167, 255, .55); background: rgba(63, 167, 255, .08); }
+.vis-opt.off { cursor: default; opacity: .7; }
+.vis-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.vis-opt:has(input:focus-visible) { outline: 2px solid var(--blue); outline-offset: 2px; }
+.vis-ico { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: rgba(154, 166, 187, .12); color: var(--ink2); }
+.vis-opt.on .vis-ico { background: rgba(63, 167, 255, .18); color: var(--blue-ink); }
+.vis-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.vis-text b { font-size: 14px; }
+.vis-text .small { line-height: 1.35; }
+
+.vis-control { margin-top: 12px; padding: 12px 14px; border-radius: 14px; display: grid; gap: 8px; }
+.vis-control h3 { margin: 0; font: 700 15px var(--display); }
+
+/* the editor's publish dialog */
+.tbe-publish { display: grid; gap: 12px; min-width: min(420px, 100%); }
+.tbe-publish h2 { margin: 0; }
+.tbe-publish p { margin: 0; }
+.tbe-publish-go { display: flex; justify-content: flex-end; gap: 8px; }
+.tbe-credit { display: grid; gap: 8px; min-width: 0; }
+.tbe-credit-on { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+.tbe-credit input:not([type]) { height: 34px; padding: 0 10px; min-width: 0; width: 100%; box-sizing: border-box; }
+.tbe-credit p, .tbe-credit-note { white-space: normal; max-width: 60ch; }
+
+/* the publish box: a clear first (server/mapClears.ts, MAP_PIN_ON) */
+.tbe-clear { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 4px 0 0; padding: 9px 12px; border-radius: 12px; background: rgba(255, 210, 63, .08); border: 1px solid rgba(255, 210, 63, .25); color: var(--yellow); }
+.tbe-clear.ok { justify-content: flex-start; gap: 6px; background: rgba(79, 214, 138, .08); border-color: rgba(79, 214, 138, .25); color: var(--green); }

@@ -1,0 +1,8 @@
+.add-list-btn.on { border-color: var(--ink); }
+.map-card .add-list-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.list-menu-rows { display: flex; flex-direction: column; gap: 2px; max-height: 220px; overflow-y: auto; }
+.list-menu-row:hover { background: rgba(255, 255, 255, 0.05); }
+.list-menu-row input { width: auto; accent-color: var(--green); }
+.list-menu-btn { width: 100%; border: 0; background: none; font: inherit; text-align: left; }
+.list-menu-btn:disabled { cursor: default; opacity: .7; }
+.list-menu-done { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--green); }

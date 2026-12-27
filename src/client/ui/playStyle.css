@@ -1,0 +1,26 @@
+/* The play style card on the profile (ui/playStyle.tsx) */
+.pstyle { padding: 16px 18px 14px; margin-top: 10px; }
+.pstyle-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.pstyle-head h3 { margin: 0; font: 700 18px var(--display); letter-spacing: -.01em; }
+.pstyle-body { display: flex; align-items: center; gap: 8px 28px; margin-top: 6px; }
+.pstyle-radar { flex: 0 1 380px; width: 100%; max-width: 380px; height: auto; display: block; overflow: visible; }
+.pstyle-ring { fill: none; stroke: var(--line); stroke-width: 1; }
+.pstyle-ring.outer { fill: rgba(6, 9, 18, .35); stroke: rgba(140, 165, 220, .28); }
+.pstyle-spoke { stroke: var(--line); stroke-width: 1; }
+.pstyle-shape { fill: rgba(63, 167, 255, .26); stroke: var(--blue-ink); stroke-width: 2; stroke-linejoin: round; }
+.pstyle-dot { fill: var(--blue-ink); }
+.pstyle-label { font: 700 12.5px var(--body); cursor: default; }
+.pstyle-label .k { fill: var(--ink2); }
+.pstyle-label .v { fill: var(--ink); font: 700 14px var(--display); font-variant-numeric: tabular-nums; }
+.pstyle-wait .pstyle-radar { opacity: .55; }
+.pstyle-side { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; flex: 1 1 200px; }
+.pstyle-type { font-size: 13px; padding: 5px 12px; }
+.pstyle-best { margin: 0; font-weight: 700; color: var(--ink); }
+.pstyle-note { margin: 0; max-width: 34ch; }
+@media (max-width: 640px) {
+  .pstyle { padding: 14px 12px 12px; }
+  .pstyle-body { flex-direction: column; align-items: stretch; }
+  .pstyle-radar { flex: none; max-width: 100%; margin: 0 auto; }
+  .pstyle-side { align-items: center; text-align: center; }
+  .pstyle-note { max-width: none; }
+}

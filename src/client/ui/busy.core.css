@@ -1,0 +1,10 @@
+/* Busy times (busy.tsx): one blue, thin bars, the current hour brighter, recessive axis; the weekday heatmap steps the
+   same blue from dark (few) to light (many). The site is dark only. */
+.busy {
+  --busy-bar: #3b74b6;
+  --busy-bar-on: #5a94d8;
+  --busy-now: var(--blue-ink);
+  --busy-grid: rgba(140, 165, 220, 0.14);
+  padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0;
+}
+.busy-hint .ico { color: var(--muted); flex: none; }

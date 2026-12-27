@@ -1,0 +1,129 @@
+
+/* the material picker (inspector.tsx MatPicker): a dot of each material's colour before its name */
+.tbe-mat-seg { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
+.tbe-mat-seg button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; padding: 0 4px; overflow: hidden; white-space: nowrap; }
+.tbe-mat-seg button i { flex: none; width: 8px; height: 8px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
+.tbe-insp-block h4 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.tbe-insp-block h4 .muted { font-weight: 600; }
+.tbe-insp-mat .tbe-insp-check { min-height: 24px; font-size: 12px; }
+
+/* ---------- fold buttons and folded tabs (panelFold.tsx) ---------- */
+.tbe-fold-btn { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer; }
+.tbe-fold-btn:hover { background: rgba(255, 255, 255, 0.08); color: var(--ink); }
+.cad-head { position: sticky; }
+.cad-head > .tbe-fold-btn { position: absolute; top: 6px; right: 6px; }
+.cad-head > b:first-of-type { padding-right: 30px; }
+.cad-titlebar { display: flex !important; align-items: center; justify-content: space-between; min-height: 26px; }
+.cad-titlebar > .tbe-fold-btn { position: static; }
+.tbe-insp-head .tbe-fold-btn.in-head { flex: none; }
+.tbe-fold-tab { position: absolute; right: 12px; z-index: 6; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 9px; border-radius: 10px; border: 1px solid var(--line2); background: rgba(11, 16, 32, 0.94); color: var(--ink); font: 700 12.5px var(--body); cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+.tbe-fold-tab:hover { border-color: rgba(255, 210, 63, 0.5); color: var(--yellow); }
+.tbe-fold-tab svg { color: var(--muted); }
+.tbe-fold-tab:hover svg { color: var(--yellow); }
+
+/* ---------- sliders in the editor: a slim track and a small thumb (the site's big one is for settings pages) ---------- */
+.tbe input[type=range], .cad-panel input[type=range] { height: 4px; background: rgba(255, 255, 255, 0.12); }
+.tbe input[type=range]::-webkit-slider-thumb, .cad-panel input[type=range]::-webkit-slider-thumb { width: 14px; height: 14px; border: 2px solid #0b1020; box-shadow: 0 0 0 1px rgba(255, 210, 63, 0.55); }
+.tbe input[type=range]::-moz-range-thumb, .cad-panel input[type=range]::-moz-range-thumb { width: 10px; height: 10px; border-width: 2px; }
+
+/* ---------- side panel: Map settings as label and value on one row (half the scrolling) ---------- */
+@media (min-width: 641px) {
+  .tbe-panel .tbe-sec > label:has(> select) { display: grid; grid-template-columns: minmax(78px, 0.8fr) minmax(0, 1.6fr); align-items: center; gap: 10px; margin-bottom: 8px; }
+  .tbe-panel .tbe-sec > label:has(> select) > select { height: 32px; min-width: 0; font-size: 12.5px; text-overflow: ellipsis; }
+  /* (a long choice, "Off (Space uses powerups)", ends in an ellipsis instead of cut mid-word; the list and the row's tip have it whole) */
+}
+.tbe-panel-body { padding: 12px 14px 24px; }
+.tbe-tabs button { font-size: 12.5px; }
+
+/* ---------- the inspector: more room before it scrolls, one control height ---------- */
+.tbe-insp.docked { max-height: 58%; }
+.tbe-insp-head b { font-size: 13.5px; }
+.tbe-insp-head .muted.small { font-size: 11.5px; }
+.tbe-insp-seg button { height: 26px; font-size: 12px; }
+.tbe-insp-block { padding: 9px 0 4px; }
+.tbe-insp-block h4, .tbe-insp-row > span:first-child { font-size: 12px; color: var(--ink2); }
+
+/* ---------- tool panels (Draw wall, Free objects, Contraptions, Tracks, Height, Mode pieces, Race, Map art) ---------- */
+.cad-panel { padding: 10px 12px 12px; gap: 10px; font-size: 12.5px; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.9); }
+.cad-head { margin: -10px -12px 0; padding: 12px 12px 10px; gap: 10px; }
+.cad-head > b:first-of-type, .cad-titlebar b { font-size: 14px; font-weight: 700; color: var(--ink); letter-spacing: -.005em; }
+.cad-hint { font-size: 12px; }
+.cad-sec { gap: 8px; padding-top: 10px; }
+.cad-sec-h b { font-size: 13px; }
+.cad-row .btn.sm, .cad-seg .btn.sm { height: 28px; }
+.tbe-tooldock .cad-panel { padding: 12px 14px 14px; }
+.tbe-tooldock .cad-head { padding: 0 0 10px; }
+.cad-panel.docked { padding: 12px 14px; }
+.cad-panel.docked .cad-titlebar { position: static; margin: -12px -14px 0; padding: 12px 14px 8px; background: transparent; }
+
+/* ---------- narrow palette (641 to 1100 px): materials two to a row, never cut off ---------- */
+@media (max-width: 1100px) and (min-width: 641px) {
+  .tbe-mats .tbe-insp-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tbe-mats .tbe-insp-seg button { min-width: 0; padding: 0 2px; font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 900px) and (min-width: 641px) {
+  .tbe-mats .tbe-insp-seg { grid-template-columns: 1fr; }
+}
+
+/* ---------- header: the six menus fold into one (⋯) before they can run under Undo and Test ---------- */
+@media (max-width: 980px) {
+  .tbe-menus > .tbe-menu-box:not(.tbe-menu-all) { display: none; }
+  .tbe-menu-all { display: block; }
+  .tbe-menus { flex: none; }
+  .tbe-menu-all .tbe-menu { position: fixed; left: 8px; right: 8px; max-height: min(70vh, 520px); }
+}
+@media (max-width: 980px) and (min-width: 641px) { .tbe-menu-all .tbe-menu { left: auto; right: auto; width: 300px; } }
+.tbe-title .beta-wrap { flex: none; margin-left: 0; }
+@media (min-width: 641px) {
+  .tbe-panel .tbe-sec > label:has(> select) > select { padding-top: 0; padding-bottom: 0; line-height: 30px; }
+}
+/* phones: the site header already says Beta; the map's name keeps the room */
+@media (max-width: 640px) { .tbe-title .beta-wrap { display: none; } }
+
+/* ---------- quick wall selections and bulk wall style (wallSelect.tsx) ---------- */
+.tbe-quicksel-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.tbe-quicksel-btns .btn.sm { justify-content: space-between; gap: 6px; height: 28px; padding: 0 9px; font-size: 12px; }
+.tbe-quicksel-btns .btn.sm em { font-style: normal; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.tbe-insp-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.tbe-insp-pair label { display: grid; gap: 3px; min-width: 0; }
+.tbe-insp-pair select { width: 100%; }
+
+/* ---------- palette: search and the section picker on one row; a family's choices in the header card ---------- */
+.tbe-palbar { display: flex; gap: 6px; margin: 0 0 8px; }
+.tbe-palbar .tbe-palsearch-box { flex: 1 1 auto; min-width: 0; margin: 0; }
+@media (min-width: 641px) {
+  .tbe-palbar .tbe-paltabs { display: none; }
+  .tbe-palbar .tbe-palselect { display: block; flex: 0 0 auto; width: auto; max-width: 46%; height: 34px; margin: 0; padding: 0 26px 0 10px; }
+  .tbe-palbar .tbe-palsearch-key { display: none; }
+  .tbe-palette .tbe-palbar .tbe-palsearch { padding-right: 8px; }
+}
+@media (max-width: 640px) { .tbe-palbar { flex-direction: column; gap: 0; } .tbe-palbar .tbe-palsearch-box { margin: 0 0 8px; } }
+.tbe-current { flex-wrap: wrap; row-gap: 8px; }
+.tbe-card-opt { flex: 1 1 100%; display: grid; gap: 4px; min-width: 0; }
+.tbe-card-opt > .muted.small { font-size: 11px; font-weight: 700; }
+.tbe-card-opt .tbe-insp-seg { flex-wrap: wrap; }
+.tbe-card-opt .tbe-insp-seg button { flex: 1 1 0; min-width: 26px; padding: 0 4px; }
+.tbe-card-opt.tbe-mats .tbe-insp-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tbe-card-opt[data-testid=card-variant] .tbe-insp-seg button { font-size: 13px; }
+.tbe-tile { position: relative; }
+.tbe-tut-alias { position: absolute; inset: 0; pointer-events: none; }
+@media (max-width: 640px) {
+  .tbe-palette .tbe-current:not(.tbe-eraser):has(.tbe-card-opt) { display: flex; margin-bottom: 8px; }
+  .tbe-palette .tbe-current:has(.tbe-card-opt) > :not(.tbe-card-opt) { display: none; }
+}
+@media (max-width: 900px) and (min-width: 641px) { .tbe-card-opt.tbe-mats .tbe-insp-seg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1101px) { .tbe-current > div:not(.tbe-card-opt) { flex: 1 1 0; min-width: 0; } }
+.tbe-card-opt .tbe-insp-seg { width: 100%; box-sizing: border-box; }
+@media (max-width: 1100px) and (min-width: 641px) {
+  .tbe-current { flex-wrap: nowrap; align-items: stretch; }
+  .tbe-current > div:not(.tbe-card-opt) { align-items: center; }
+  .tbe-card-opt { flex: none; }
+  .tbe-card-opt > .muted.small { display: block; text-align: left; }
+  .tbe-palbar { flex-direction: column; gap: 6px; }
+  .tbe-palbar .tbe-palselect { max-width: none; width: 100%; }
+}
+.tbe-card-opt[data-testid=card-variant] .tbe-insp-seg { flex-wrap: nowrap; }
+.tbe-card-opt[data-testid=card-variant] .tbe-insp-seg button { min-width: 0; }
+.tbe-card-opt[data-testid=card-variant] .tbe-insp-seg:has(> :nth-child(5)) { flex-wrap: wrap; }
+.tbe-card-opt[data-testid=card-variant] .tbe-insp-seg:has(> :nth-child(5)) button { flex: 1 1 22%; }
+@media (max-width: 900px) and (min-width: 641px) { .tbe-card-opt.tbe-mats .tbe-insp-seg button { font-size: 10.5px; padding: 0 1px; text-overflow: clip; } }

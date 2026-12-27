@@ -1,0 +1,44 @@
+[package]
+name = "room-wasm"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "The Rust room (server-rs, tb-rooms' own files) for WebAssembly: a room the page runs itself, behind a small boundary (src/lib.rs). W1 of the one engine: not used by the game yet."
+
+[lib]
+# (cdylib: the module; rlib: the native twin, src/bin/room-native.rs, calls the same boundary)
+crate-type = ["cdylib", "rlib"]
+path = "src/lib.rs"
+
+[[bin]]
+# the boundary's native twin: plays a call log the page's driver wrote (tools/replay.mjs), for the proof
+name = "room-native"
+path = "src/bin/room-native.rs"
+
+[dependencies]
+# (the same as tb-rooms': preserve_order keeps a map's records in its maker's order, as JavaScript does)
+serde_json = { version = "=1.0.140", features = ["float_roundtrip", "preserve_order"] }
+# (the room's tickets, as tb-rooms')
+sha1_smol = "=1.0.1"
+# (the Space, server-rs/src/space/: only with the `space` feature, as tb-room's; the same exact pin and
+# enhanced-determinism, so the page's Space hashes as Linux x86_64 and Mac arm64 do; no simd8, no parallel)
+rapier3d = { version = "=0.36.1", features = ["enhanced-determinism"], optional = true }
+
+[features]
+# the Space: off by default, so the shipped module is built without it
+space = ["dep:rapier3d"]
+# (since the switch, port M4, the module is the room on the floor solver alone whatever the features, build.rs cfg
+# floor_only: no Box2D in it. Kept so TB_ROOM_FLOOR_ONLY=1's command line still builds; it adds nothing)
+floor-only = []
+
+[build-dependencies]
+# (the native build only: the C as server-rs/build.rs builds it, by its native_c)
+cc = "=1.2.16"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+debug = false
+strip = true

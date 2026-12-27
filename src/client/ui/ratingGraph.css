@@ -1,0 +1,32 @@
+/* ranked on the profile (ui/ratingGraph.tsx) */
+.rg { position: relative; margin: 6px 0 0; }
+.rg-svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.rg-grid { stroke: var(--line); stroke-width: 1; }
+.rg-tier { stroke-width: 1; stroke-dasharray: 3 5; opacity: .45; }
+.rg-tier-label { font: 600 10px var(--body); fill: var(--muted); }
+.rg-tick { font: 500 10.5px var(--body); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.rg-line { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.rg-dot { fill: var(--blue); stroke: var(--card); stroke-width: 2; }
+.rg-cross { stroke: var(--ink2); stroke-width: 1; opacity: .5; }
+.rg-tip {
+  position: absolute; top: 0; transform: translate(-50%, -100%); pointer-events: none; white-space: nowrap;
+  display: flex; gap: 8px; align-items: baseline; padding: 5px 9px; border-radius: 10px;
+  background: var(--card2); border: 1px solid var(--line2); box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .6); font-size: 12px; color: var(--ink2);
+}
+.rg-tip b { color: var(--ink); font: 700 14px var(--display); font-variant-numeric: tabular-nums; }
+.rg-cap { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.rg-cap .up { color: var(--green); font-weight: 700; }
+.rg-cap .down { color: var(--red-ink); font-weight: 700; }
+.rs { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.rs-row { display: flex; gap: 3px; flex-wrap: wrap; }
+.rs-cell {
+  display: grid; place-items: center; width: 20px; height: 22px; border-radius: 5px; font: 800 10.5px var(--display);
+  color: var(--ink); background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line);
+}
+.rs-cell.w { background: rgba(79, 214, 138, 0.16); border-color: rgba(79, 214, 138, 0.45); color: var(--green); }
+.rs-cell.l { background: rgba(255, 77, 109, 0.12); border-color: rgba(255, 77, 109, 0.4); color: var(--red-ink); }
+.rs-sum { font: 700 13px var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.ranked-graphs { display: grid; gap: 14px; margin-top: 14px; }
+.ranked-graph { padding: 16px 18px; margin-top: 14px; }
+.ranked-graph-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ranked-graph-head h3 { margin: 0; font-size: 15px; }

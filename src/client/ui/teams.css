@@ -1,0 +1,146 @@
+/* Teams (ui/teams.tsx, pages/Team.tsx). Each team's color comes in as --tc. */
+.tm-tag {
+  --tc: #5c6b7a;
+  display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 34px; height: 20px; padding: 0 6px;
+  border-radius: 6px; font: 800 11px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: #fff;
+  background: color-mix(in srgb, var(--tc) 78%, #000); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 60%, #fff 10%), 0 1px 0 rgba(0, 0, 0, .35);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .35); white-space: nowrap;
+}
+.tm-tag.big { min-width: 84px; height: 84px; padding: 0 14px; border-radius: 22px; font-size: 26px; letter-spacing: .04em; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 0 18px 40px -16px var(--tc); background: linear-gradient(160deg, color-mix(in srgb, var(--tc) 92%, #fff 8%), color-mix(in srgb, var(--tc) 70%, #000)); }
+.tm-tag-link { display: inline-flex; }
+.tm-tag-link:hover .tm-tag { filter: brightness(1.15); }
+
+/* Friends page section */
+.tm-section .fr-panel-head .btn { margin-left: auto; gap: 6px; }
+.tm-row .tm-tag { min-width: 44px; height: 26px; font-size: 12px; border-radius: 8px; }
+.tm-row-link { color: inherit; }
+.tm-row-link:hover { color: inherit; }
+.tm-row-link:hover .fr-name b { text-decoration: underline; text-underline-offset: 2px; }
+.tm-row-end { display: flex; align-items: center; gap: 10px; }
+.tm-rec { font: 700 14px/1 var(--display); font-variant-numeric: tabular-nums; color: var(--ink2); }
+.tm-live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: var(--green); }
+.tm-live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(79, 214, 138, .18); animation: tm-pulse 1.6s ease-in-out infinite; }
+@keyframes tm-pulse { 50% { box-shadow: 0 0 0 6px rgba(79, 214, 138, 0); } }
+.tm-err { margin: 4px 10px 10px; }
+
+/* make a team, challenge */
+.tm-make-form, .tm-challenge { display: flex; flex-direction: column; gap: 14px; padding: 6px 10px 12px; }
+.tm-make-fields { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 12px; }
+.tm-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tm-field > span { font-size: 12.5px; font-weight: 700; color: var(--ink2); }
+.tm-field-tag input { text-transform: uppercase; font-weight: 700; letter-spacing: .06em; }
+.tm-colors { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.tm-swatch { width: 30px; height: 30px; border-radius: 10px; border: 0; cursor: pointer; background: var(--tc); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15); transition: transform .12s var(--ease), box-shadow .12s; }
+.tm-swatch:hover { transform: translateY(-1px); }
+.tm-swatch.on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); }
+.tm-preview { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; min-width: 0; padding: 6px 10px; border-radius: 12px; background: rgba(6, 9, 18, .5); border: 1px solid var(--line); }
+.tm-preview b { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 180px; }
+.tm-make-actions { display: flex; gap: 8px; }
+.tm-ch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.tm-ch-grid .seg { align-self: flex-start; }
+
+/* team page */
+.tm-page { --tc: #5c6b7a; }
+.tm-hero { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 22px; padding: 26px 26px; margin-bottom: 16px; overflow: hidden; }
+.tm-hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(600px 220px at 0% 0%, color-mix(in srgb, var(--tc) 30%, transparent), transparent 70%); }
+.tm-hero > * { position: relative; }
+.tm-hero h1 { margin: 8px 0 8px; font-size: clamp(30px, 3.4vw, 42px); overflow-wrap: anywhere; }
+.tm-hero-stats { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; color: var(--ink2); }
+.tm-hero-stats b { font: 700 18px/1 var(--display); color: var(--ink); margin-right: 4px; font-variant-numeric: tabular-nums; }
+.tm-hero-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 320px; }
+.tm-hero-actions .invite-friends > .btn { width: auto; gap: 6px; }
+.tm-hero-actions .invite-pop { left: auto; right: 0; }
+.tm-panel { padding: 8px; margin-bottom: 16px; }
+.tm-group-h { display: flex; align-items: center; gap: 8px; margin: 10px 10px 4px; font: 800 11.5px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.tm-group-h .muted { font-weight: 700; letter-spacing: 0; }
+.tm-member.you { background: rgba(255, 255, 255, .03); }
+.tm-role { flex: none; padding: 3px 7px; border-radius: 6px; font-size: 11px; font-weight: 800; color: var(--ink); background: color-mix(in srgb, var(--tc) 40%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 55%, transparent); }
+.tm-role.co { background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px var(--line2); color: var(--ink2); }
+.tm-scrim .tm-tag, .tm-match .tm-tag { min-width: 44px; height: 26px; font-size: 12px; border-radius: 8px; }
+.tm-scrim.live { background: rgba(79, 214, 138, .05); box-shadow: inset 0 0 0 1px rgba(79, 214, 138, .25); }
+.tm-match .fr-name .tm-tag { min-width: 36px; height: 20px; font-size: 10.5px; border-radius: 6px; }
+.tm-result { align-self: center; justify-self: start; width: 34px; height: 34px; padding: 0; max-width: none; border-radius: 10px; display: grid; place-items: center; font: 800 15px/1 var(--display); background: rgba(255, 255, 255, .06); color: var(--ink2); }
+.tm-result.won { background: rgba(79, 214, 138, .16); color: var(--green); }
+.tm-result.lost { background: rgba(255, 77, 109, .14); color: var(--red-ink); }
+.tm-score { font: 700 18px/1 var(--display); font-variant-numeric: tabular-nums; display: inline-flex; gap: 4px; }
+
+/* the lobby of a scrim (Play.tsx) */
+.lobby-team-head .tm-tag { margin-left: 6px; }
+.tm-lobby-note { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0; }
+.tm-lobby-count { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tm-lobby-note .btn { margin-left: auto; }
+.sb-who-in .tm-tag { min-width: 28px; height: 17px; padding: 0 4px; font-size: 9.5px; border-radius: 5px; }
+
+@media (max-width: 640px) {
+  .tm-hero { grid-template-columns: auto minmax(0, 1fr); gap: 16px; padding: 20px 18px; }
+  .tm-tag.big { min-width: 64px; height: 64px; font-size: 20px; border-radius: 18px; }
+  .tm-hero-actions { grid-column: 1 / -1; justify-content: flex-start; max-width: none; }
+  .tm-hero-actions .invite-pop { left: 0; right: auto; }
+  .tm-make-fields { grid-template-columns: minmax(0, 1fr) 96px; }
+  .tm-preview { margin-left: 0; }
+  .tm-scrim { grid-template-columns: auto minmax(0, 1fr); }
+  .tm-scrim .fr-actions { grid-column: 1 / -1; justify-content: flex-start; }
+  /* one line each: tag or avatar, who, and the record, score or menu at the end */
+  .tm-row-link, .tm-member, .tm-match { grid-template-columns: auto minmax(0, 1fr) auto; }
+}
+.fr-row > .tm-tag, .fr-row > .tm-tag-link { justify-self: start; }
+
+/* rating and tier in the hero (pages/Team.tsx) */
+.tm-rank { margin: 0 0 10px; font-size: 14px; }
+.tm-rank .rank-num { color: var(--ink); font: 700 15px/1 var(--display); }
+.tm-rank a.rank-place:hover { background: rgba(255, 255, 255, .14); color: var(--ink); }
+.tm-page .page-tabs { margin: 0 0 16px; }
+.tm-see-all { margin-left: auto; }
+
+/* message the captains */
+.tm-write-form { display: flex; gap: 8px; padding: 0 10px 10px; }
+.tm-write-form input { flex: 1; min-width: 0; height: 36px; }
+.tm-write-done { display: flex; align-items: center; gap: 12px; padding: 0 10px 10px; font-weight: 600; color: var(--green); }
+.tm-write-done .btn { margin-left: auto; }
+
+/* team chat (ui/teamChat.tsx; lines from chat.css) */
+.tc-panel { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.tc-list { border-top: 0; min-height: 260px; max-height: min(520px, calc(100dvh - 330px)); padding-top: 6px; }
+
+/* history */
+.tm-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.tm-total { display: flex; flex-direction: column; gap: 6px; padding: 14px 14px 12px; min-width: 0; }
+.tm-total-v { font: 700 24px/1 var(--display); font-variant-numeric: tabular-nums; color: var(--ink); }
+.tm-total-k { font-size: 12px; font-weight: 700; color: var(--ink2); }
+.tm-total-sub { font-size: 11.5px; }
+.tm-total.won .tm-total-v { color: var(--green); }
+.tm-total.lost .tm-total-v { color: var(--red-ink); }
+.tm-hist { align-items: start; }
+.tm-hist .tm-result { align-self: start; margin-top: 2px; }
+.tm-hist .fr-name { flex-wrap: wrap; row-gap: 4px; }
+.tm-hist-vs { color: var(--ink); min-width: 0; display: inline-flex; }
+.tm-hist-vs b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-hist-vs:hover b { text-decoration: underline; text-underline-offset: 2px; }
+.tm-ff { padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 800; color: var(--ink2); background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px var(--line2); }
+.tm-played { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 3px; }
+.tm-played-who { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px 2px 3px; border-radius: 999px; background: rgba(255, 255, 255, .04); color: var(--ink2); font-size: 12.5px; font-weight: 600; max-width: 100%; }
+.tm-played-who > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-played-who .fr-avatar { width: 20px; height: 20px; border-radius: 999px; }
+.tm-played-who .fr-initial { font-size: 10.5px; }
+.tm-played-who:hover { color: var(--ink); background: rgba(255, 255, 255, .08); }
+.tm-hist-end { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding-top: 4px; }
+.tm-delta { font-size: 12px; font-weight: 800; padding: 1px 7px; border-radius: 999px; font-variant-numeric: tabular-nums; color: var(--ink2); background: rgba(255, 255, 255, .08); }
+.tm-delta.up { color: #072b16; background: var(--green); }
+.tm-delta.down { color: #fff; background: #e0465f; }
+
+/* the Teams board (pages/Leaders.tsx) */
+.lb-team-spot .tm-tag { min-width: 48px; height: 26px; font-size: 12.5px; border-radius: 8px; }
+.podium-val:has(.tier-badge), .lb-val { display: inline-flex; align-items: center; justify-content: flex-end; gap: 7px; }
+.podium-val .tier-badge { flex: none; }
+.lb-team-name .tm-tag { min-width: 40px; }
+.lb-teams td.num, .lb-teams th.num { white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .tm-totals { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .tm-total { padding: 12px 10px 10px; }
+  .tm-total-v { font-size: 20px; }
+  .tm-hist { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .tm-write-form { flex-wrap: wrap; }
+  .tm-write-form input { flex-basis: 100%; }
+  .tc-list { max-height: calc(100dvh - 360px); }
+}

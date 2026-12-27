@@ -1,0 +1,22 @@
+/* "Game starting in 5" under the top bar (ui/gameReturnBanner.tsx) */
+.grb-bar {
+  position: fixed; top: 72px; left: 50%; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 10px;
+  max-width: calc(100vw - 24px); box-sizing: border-box; padding: 6px 6px 6px 14px; border-radius: 999px;
+  background: rgba(10, 14, 24, 0.96); border: 1px solid rgba(79, 214, 138, 0.45); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  color: var(--ink); font: 700 14px/1.2 var(--body); white-space: nowrap;
+}
+.grb-dot { width: 8px; height: 8px; border-radius: 50%; background: #4fd68a; flex: none; }
+.grb-text { font-variant-numeric: tabular-nums; }
+.grb-go { gap: 6px; }
+.grb-x { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.grb-x:hover, .grb-x:focus-visible { color: var(--ink); background: rgba(255, 255, 255, 0.08); outline: none; }
+.grb-stay { flex: none; }
+@media (max-width: 640px) {
+  .grb-bar { top: 64px; font-size: 13px; gap: 8px; }
+  /* Take me to my game on a phone: the words on one row, the two buttons under them; Stay here is the close */
+  .grb-bar.warn { flex-wrap: wrap; justify-content: center; row-gap: 8px; border-radius: 18px; padding: 8px 10px; }
+  .grb-bar.warn .grb-text { flex: 1 1 100%; text-align: center; }
+  .grb-bar.warn .grb-dot, .grb-bar.warn .grb-x { display: none; }
+}
+/* Settings > Controls > Between games: When my next game starts (pages/Settings.tsx; this file loads with the App's banner) */
+.set-return-row { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; padding-top: 10px; font-weight: 600; }

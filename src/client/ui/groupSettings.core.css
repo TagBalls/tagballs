@@ -1,0 +1,8 @@
+/* group settings' when-it-applies tags and the "changes next game" chip (ui/groupSettings.tsx) */
+.gs-lab { display: flex; align-items: center; gap: 6px; min-height: 18px; }
+label.check .gs-when { margin-left: 6px; }
+.gs-chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px;
+  font: 700 12px/1 var(--body); color: #1a1300; background: var(--gold); white-space: nowrap; cursor: default;
+}
+.gs-rules-note .gs-when { margin-left: 0; }

@@ -1,0 +1,138 @@
+/* The ranked line's corner (ui/rankedDock.tsx): just above the bottom-right row (lib/cornerDock.ts --dock-above), right
+   aligned with it; small, never over the middle of a game. Colours from the site's tokens: the Dark and Light packs
+   both. */
+.rk-dock {
+  position: fixed; z-index: 84; right: var(--dock-right, 16px); bottom: var(--dock-above, 66px); display: flex;
+  flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; max-width: calc(100vw - 32px);
+}
+.rk-dock > * { pointer-events: auto; }
+.rk-chip {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 6px 6px 6px 12px; border-radius: 999px;
+  background: var(--card2); border: 1px solid var(--line, rgba(127, 127, 127, .25)); color: var(--ink);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .25); font-size: 13.5px; line-height: 1.2; max-width: 100%;
+}
+.rk-chip b { font-weight: 700; }
+.rk-chip .rk-n, .rk-chip .rk-note { color: var(--ink2); }
+.rk-chip .rk-time { font-variant-numeric: tabular-nums; color: var(--ink2); min-width: 3.2em; }
+.rk-chip .rk-note { font-size: 12.5px; }
+.rk-notechip { padding: 6px 12px; font-size: 12.5px; color: var(--ink2); }
+.rk-chip.out { border-color: rgba(255, 128, 152, .45); padding-right: 12px; }
+.rk-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink2); flex: none; }
+.rk-dot.live { background: var(--green); }
+.rk-card {
+  position: relative; width: min(400px, calc(100vw - 32px)); display: flex; align-items: center; gap: 10px;
+  padding: 12px 12px 14px 16px; border-radius: 14px; overflow: hidden; background: var(--card2); color: var(--ink);
+  border: 1px solid rgba(79, 214, 138, .45); box-shadow: 0 14px 40px rgba(0, 0, 0, .45); animation: rk-in .2s var(--ease, ease-out);
+}
+.rk-card.result { border-color: var(--line, rgba(127, 127, 127, .3)); }
+.rk-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.rk-text b { font: 700 16px/1.2 var(--display, inherit); }
+.rk-text span { font-size: 13.5px; color: var(--ink2); }
+.rk-text .rk-count { font-variant-numeric: tabular-nums; }
+.rk-acts { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.rk-wait { font-size: 13px; color: var(--ink2); max-width: 140px; }
+.rk-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--green); transform-origin: left; transition: transform .25s linear; }
+.rk-up { color: var(--green); font-weight: 700; }
+.rk-down { color: var(--red, #ff8098); font-weight: 700; }
+@keyframes rk-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rk-card { animation: none; } }
+/* a ready check or seat offer (ui/rankedDock.tsx useCardSpot): on a page without a game in the middle over a soft shade
+   that takes no clicks; over a game in progress at the bottom middle, just over the score (--rk-found-b) or 112 px up;
+   on the end screen in the corner above. Bigger than the corner's other cards: title, what plays, seconds left. */
+.rk-found {
+  position: fixed; inset: 0; z-index: 86; display: flex; align-items: center; justify-content: center; padding: 16px;
+  pointer-events: none; background: radial-gradient(closest-side, rgba(0, 0, 0, .38), rgba(0, 0, 0, .18) 70%, transparent);
+}
+.rk-found > * { pointer-events: auto; }
+.rk-found[data-at=game] { align-items: flex-end; padding-bottom: var(--rk-found-b, 112px); background: none; }
+.rk-card.rk-offer {
+  width: min(420px, calc(100vw - 32px)); flex-direction: column; align-items: stretch; gap: 12px; padding: 16px 16px 18px;
+  border-width: 1.5px; box-shadow: 0 0 0 4px rgba(79, 214, 138, .12), 0 18px 48px rgba(0, 0, 0, .5);
+}
+.rk-offer .rk-head { display: flex; align-items: flex-start; gap: 12px; }
+.rk-offer .rk-text b { font-size: 20px; }
+.rk-offer .rk-text .rk-what { color: var(--ink); font-size: 15px; font-weight: 600; }
+.rk-offer .rk-left { flex: none; font: 700 34px/1 var(--display, inherit); font-variant-numeric: tabular-nums; color: var(--green); }
+.rk-offer .rk-left small { font-size: 15px; margin-left: 2px; color: var(--ink2); }
+.rk-offer .rk-foot { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.rk-offer .rk-acts { flex-direction: row; gap: 8px; }
+.rk-offer .rk-acts .btn { flex: 1; min-height: 42px; }
+.rk-offer .rk-acts .btn.primary { flex: 1.6; }
+.rk-wait-note { font-size: 14px; color: var(--ink2); }
+/* a ranked game's countdown (ui/rankedBadge.tsx RankedCountQuiet): the intro, the count and the score bar only; the
+   corner's own keys card, opened from its button, stays */
+html.rk-quiet .keys-intro:not(.hud-keys .keys-intro), html.rk-quiet .countdown-tip, html.rk-quiet .view-hint,
+html.rk-quiet .hud-tl .voice-hud, html.rk-quiet .mode-banner, html.rk-quiet .ls-note { display: none !important; }
+
+/* the Play page's button and the profile and board parts (ui/rankedPanel.tsx) */
+.rk-play { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
+.rk-play-btn { height: 46px; padding: 0 18px; }
+.rk-play-btn { display: inline-flex; align-items: center; gap: 8px; }
+.rk-play-btn .rk-sub { font-weight: 500; opacity: .8; font-size: 13px; }
+/* (a line still on its way: a quiet bar in the text's colour, in both themes; still with Reduce motion) */
+.rk-wait { display: inline-block; vertical-align: middle; width: 7em; max-width: 100%; height: .6em; border-radius: 999px; background: currentColor; opacity: .14; animation: rk-wait 1.2s ease-in-out infinite alternate; }
+.rk-st-wait { margin-left: .5em; }
+.rk-sub-wait .rk-wait { width: 5.5em; }
+.rk-home .rk-st .rk-wait { width: 8em; }
+@keyframes rk-wait { to { opacity: .26; } }
+@media (prefers-reduced-motion: reduce) { .rk-wait { animation: none; } }
+.rk-play .rk-err { color: var(--red, #ff8098); font-size: 13px; flex-basis: 100%; }
+/* the ranked games to wait for (Eggball or Duel on: ui/rankedPanel.tsx RankedGames); a row under the button */
+.rk-games { display: flex; flex-wrap: wrap; gap: 6px; flex: 0 0 auto; width: 100%; }
+.rk-game { display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: transparent; color: var(--text, #e8eefc); font: inherit; font-size: 12px; line-height: 1.3; cursor: pointer; white-space: nowrap; opacity: .7; }
+.rk-game.on { opacity: 1; border-color: var(--accent, #6fb3ff); background: color-mix(in srgb, var(--accent, #6fb3ff) 16%, transparent); }
+.rk-game .rk-st { font-size: 11px; opacity: .8; }
+/* (with the games row, Play's Ranked box and first row grow by it: games.css; Custom games keeps its own size under it) */
+.games-custom:is(.play-page .pl-bento:has(.rk-games) .pl-side *) { flex: 0 0 auto; }
+.rk-games:is(.pl-ranked *) { justify-content: center; }
+/* (Match sizes under the games row, in the same column: a full-height basis would wrap it into a clipped second one;
+   its basis is rankedSizes.css) */
+.rk-play:is(.pl-ranked:has(.rk-games) *) { flex-wrap: nowrap; }
+/* (with the games row the box keeps to the button and the row: the quiet note is left out, the status says quiet) */
+[data-testid=rk-play-quiet]:is(.pl-ranked:has(.rk-games) *) { display: none; }
+.rk-board-games { margin-bottom: 8px; }
+.rk-play .rk-how { font-size: 12.5px; color: var(--ink2); }
+.rk-spark { display: block; width: 100%; height: 28px; margin-top: 6px; }
+.rk-spark polyline { fill: none; stroke: var(--green); stroke-width: 1.6; }
+.rk-board { width: 100%; border-collapse: collapse; font-size: 14px; }
+.rk-board th, .rk-board td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line, rgba(127, 127, 127, .2)); }
+.rk-board td.n, .rk-board th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.rk-board tr.me td { background: rgba(79, 214, 138, .08); }
+@media (max-width: 520px) { .rk-board .hide-s { display: none; } }
+/* the Ranked badge (ui/rankedBadge.tsx): the rated badge's pill (ratedBadge.css) in the HUD's top-left row, and inline
+   after the end screen's result line */
+.ranked-badge.rk-badge { position: relative; top: auto; left: auto; pointer-events: none; }
+.rk-pill:is(.ranked-badge > *) {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 8px; border-radius: 999px;
+  font: 800 10.5px/1.5 var(--body); letter-spacing: .08em; text-transform: uppercase; color: #1a1302; background: var(--gold);
+}
+.ranked-badge.rk-badge.end { display: inline-block; margin-left: 10px; vertical-align: 1px; }
+.rk-past:is(.rated-tile *) { font-size: 12px; }
+.rk-season { margin-bottom: 8px; }
+/* the record under the rating (lib/rankedRecord.ts): figures line up; a past season's in the plain colour */
+.rk-rec:is(.rated-tile *) { font-variant-numeric: tabular-nums; }
+.rk-past-rec:is(.rated-tile *) { color: var(--ink2); white-space: nowrap; }
+/* (the result's move and record each wrap whole, never "this / season" or the change alone) */
+.rk-text .rk-recline { white-space: nowrap; }
+/* why the rating moved that much (the result card) */
+.rk-text .rk-why { color: var(--muted); font-size: 12px; }
+/* the line's panel (ui/rankedLinePanel.tsx, RANKED_PANEL_LIVE): readable at a glance, the site's tokens (Dark and
+   Light), no animation or blur of its own (reduced motion and Low cost nothing); in a game one line, on a phone in a
+   game only the count, the time and Leave */
+.rk-lp {
+  display: flex; flex-direction: column; gap: 6px; min-width: 216px; max-width: min(300px, calc(100vw - 32px));
+  padding: 10px 10px 10px 14px; border-radius: 12px; background: var(--card2); color: var(--ink);
+  border: 1px solid rgba(79, 214, 138, .45); box-shadow: 0 6px 18px rgba(0, 0, 0, .25); font-size: 14px; line-height: 1.25;
+}
+.rk-lp-row { display: flex; align-items: center; gap: 8px; }
+.rk-lp-t { font-weight: 700; flex: 1; }
+.rk-lp-n { flex: 1; color: var(--ink2); }
+.rk-lp-time { font-variant-numeric: tabular-nums; color: var(--ink2); }
+.rk-lp-hint { font-size: 12.5px; color: var(--ink2); }
+.rk-lp-line { flex-direction: row; align-items: center; min-width: 0; gap: 8px; padding: 4px 4px 4px 12px; border-radius: 999px; font-size: 13px; }
+/* (in a game the pill stays one short line: a 28 px Leave keeps it 38 px tall, under a phone's 40) */
+.rk-lp-line .rk-lp-leave.btn.sm { height: 28px; padding: 0 11px; border-radius: 999px; }
+.rk-lp-line .rk-lp-t, .rk-lp-line .rk-lp-n { flex: none; }
+.rk-lp-line .rk-lp-time { min-width: 2.8em; }
+.rk-lp-leave { flex: none; }
+@media (max-width: 640px) { .rk-lp-line .rk-lp-t { display: none; } .rk-lp-line { font-size: 12.5px; } }

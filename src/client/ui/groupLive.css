@@ -1,0 +1,22 @@
+/* the group's settings in a game (ui/groupLive.tsx); the host's panel (hostPanel.css) is on the right */
+.glp {
+  position: absolute; top: 70px; left: 14px; z-index: 8; width: min(560px, calc(100vw - 28px)); max-height: calc(100vh - 150px); overflow: auto;
+  padding: 14px 16px 14px; border-radius: 16px; background: rgba(10, 14, 24, 0.96); border: 1px solid var(--line);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; gap: 10px;
+}
+.glp-head { display: flex; align-items: center; gap: 10px; }
+.glp-head h3 { margin: 0; font-size: 16px; }
+.glp-head .icon-btn { margin-left: auto; }
+.glp-sub { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.glp-body .grp-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.glp-foot { display: flex; justify-content: flex-end; }
+@media (max-width: 520px) {
+  .glp-body .grp-form { grid-template-columns: 1fr; }
+}
+/* the gear beside the group chip in games (ui/groupChip.tsx) */
+.game-group:has(.game-group-gear) { display: flex; align-items: center; gap: 4px; }
+.game-group-gear {
+  display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(255, 201, 60, .3); background: rgba(8, 11, 19, .62); backdrop-filter: blur(4px); color: var(--gold);
+}
+.game-group-gear:hover { border-color: rgba(255, 201, 60, .6); background: rgba(8, 11, 19, .8); }

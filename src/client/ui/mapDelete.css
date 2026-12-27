@@ -1,0 +1,16 @@
+/* a card's ⋯ menu (ui/mapDelete.tsx): over the card's picture, top right; the popover stays inside the card */
+.mdm { position: absolute; z-index: 5; top: 8px; right: 8px; }
+.mdm-btn { width: 30px; height: 30px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line2); border-radius: 8px; background: rgba(8, 11, 20, .72); color: var(--ink); font: 700 16px/1 var(--body); cursor: pointer; opacity: 0; transition: opacity .15s; }
+.mdm-btn:is(.mc:hover *), .mdm-btn:focus-visible, .mdm-btn[aria-expanded="true"] { opacity: 1; }
+@media (hover: none) { .mdm-btn { opacity: 1; width: 36px; height: 36px; } }
+.mdm-btn:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 2px; }
+.mdm-menu { position: absolute; top: 36px; right: 0; min-width: 172px; display: flex; flex-direction: column; padding: 6px; border: 1px solid var(--line2); border-radius: 12px; background: var(--card2); box-shadow: var(--shadow); }
+.mdm-menu button { padding: 8px 10px; min-height: 34px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: 600 13.5px var(--body); text-align: left; cursor: pointer; white-space: nowrap; }
+.mdm-menu button:hover, .mdm-menu button:focus-visible { background: rgba(140, 165, 220, .14); outline: none; }
+.mdm-menu button.danger { color: var(--red, #ff6b81); }
+.mdm-note { position: absolute; top: 36px; right: 0; padding: 6px 10px; border-radius: 8px; background: var(--card2); color: var(--ink); font-size: 12.5px; white-space: nowrap; box-shadow: var(--shadow); }
+/* Undo: fixed, so the list keeps its place */
+.mdm-undo { position: fixed; z-index: 60; left: 50%; bottom: 20px; transform: translateX(-50%); max-width: calc(100vw - 32px); display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border: 1px solid var(--line2); border-radius: 12px; background: var(--card2); color: var(--ink); box-shadow: var(--shadow); font-size: 14px; }
+.mdm-undo > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mdm-undo .link { font-weight: 700; }
+.mdm-x { padding: 2px 6px; border: 0; background: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; }

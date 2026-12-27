@@ -1,0 +1,55 @@
+{
+  "name": "tagballs",
+  "version": "0.1.0",
+  "description": "Multiplayer capture the flag with rolling balls: page, servers, editor and bots.",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "play": "tsx scripts/play.ts",
+    "dev:server": "DB_FILE=data/dev.db PORT=8795 tsx watch src/server/index.ts",
+    "dev:client": "vite",
+    "dev:rust": "tsx scripts/dev-rust.ts",
+    "build": "node scripts/gen-feats.mjs --check && vite build && esbuild src/server/index.ts --bundle --platform=node --format=esm --target=node22 --packages=external --outfile=dist/server.js",
+    "start": "NODE_ENV=production node --no-warnings dist/server.js",
+    "build:botrs": "cd bot-rs && cargo build --release --target wasm32-unknown-unknown && cp ${CARGO_TARGET_DIR:-target}/wasm32-unknown-unknown/release/bot_rs.wasm ../src/server/bot_rs.wasm && node ../scripts/bot-rs-stamp.mjs write",
+    "build:brainrs": "node scripts/brain-rs-wasm.mjs ensure",
+    "build:roomrs": "node scripts/room-wasm.mjs ensure && node scripts/room-wasm.mjs ensure-space",
+    "typecheck": "tsc -p . && tsc -p tsconfig.worker.json"
+  },
+  "author": "tagballs contributors",
+  "license": "SEE LICENSE IN LICENSE",
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource-variable/space-grotesk": "5.3.0",
+    "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
+    "clipper-lib": "6.4.2",
+    "opentype.js": "1.3.4",
+    "quickjs-emscripten-core": "0.32.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.186.1",
+    "ws": "8.22.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261019.1",
+    "@types/node": "22.20.5",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@types/three": "0.186.0",
+    "@types/ws": "8.18.2",
+    "@vitejs/plugin-react": "6.1.2",
+    "acorn": "8.15.0",
+    "box2d3-wasm": "6.0.0",
+    "esbuild": "0.28.2",
+    "planck": "1.5.0",
+    "playwright-core": "1.64.1",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.3.4",
+    "wrangler": "4.147.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "private": true
+}

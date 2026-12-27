@@ -1,0 +1,17 @@
+/* Boost's meter (ui/boostHud.tsx): low in the middle, clear of the powerup bar and chat */
+.boost-hud {
+  position: absolute; left: 50%; bottom: 92px; transform: translateX(-50%); z-index: 5; pointer-events: none;
+  display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+  background: rgba(8, 11, 20, 0.72); border: 1px solid rgba(255, 178, 61, 0.35); color: #ffd9a0;
+  font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums;
+}
+.boost-hud-key { padding: 1px 6px; border-radius: 6px; background: rgba(255, 178, 61, 0.16); color: #ffb23d; font-size: 11px; }
+.boost-hud-bar { position: relative; width: 168px; height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.boost-hud-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #ff7a1a, #ffb23d 70%, #ffe7a3); transition: width 0.08s linear; }
+.boost-hud-num { min-width: 26px; text-align: right; }
+.boost-hud.bh-firing { border-color: rgba(255, 178, 61, 0.9); box-shadow: 0 0 14px rgba(255, 122, 26, 0.55); }
+.boost-hud.bh-empty .boost-hud-num { color: #8c93a6; }
+.boost-hud.bh-gain { animation: boost-gain 0.45s ease-out; }
+@keyframes boost-gain { 0% { box-shadow: 0 0 0 0 rgba(255, 178, 61, 0.9); } 100% { box-shadow: 0 0 0 12px rgba(255, 178, 61, 0); } }
+/* (with the score at the bottom it keeps above the score's stack: game.css .score-low .boost-hud) */
+@media (max-width: 640px) { .boost-hud { bottom: 150px; } .boost-hud-bar { width: 110px; } }

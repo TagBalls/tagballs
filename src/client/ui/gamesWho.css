@@ -1,0 +1,22 @@
+/* Who is in a live game (ui/gamesWho.tsx): the Games list's hover card; its own gw- names */
+.gw-card {
+  position: fixed; z-index: 88; max-width: calc(100vw - 16px); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line2);
+  background: rgba(20, 28, 48, 0.98); color: var(--ink); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5); font-size: 13.5px; pointer-events: auto;
+}
+.gw-card .gw-muted { color: var(--muted); margin: 0; font-size: 12.5px; }
+.gw-card .gw-friends { margin: 0 0 8px; font-weight: 700; color: var(--green); }
+.gw-card .gw-teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 16px; }
+.gw-card .gw-team-h { display: block; margin-bottom: 4px; font-size: 12.5px; }
+.gw-card .gw-green { color: #4fd68a; }
+.gw-card .gw-gold { color: #ffd23f; }
+.gw-card .gw-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.gw-card .gw-p { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.gw-card .gw-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gw-card .gw-friend .gw-name { font-weight: 700; }
+.gw-card .gw-anon .gw-name { color: var(--muted); }
+.gw-card .gw-tag { flex: none; padding: 0 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: var(--ink2); font-size: 11px; font-weight: 700; line-height: 17px; }
+.gw-card .gw-tag-friend { background: rgba(79, 214, 138, 0.16); color: var(--green); }
+.gw-card .gw-specs { margin-top: 8px; }
+/* the row's player count: a button for a tap on touch, looking as before */
+button.gw-count { all: unset; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+button.gw-count:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }

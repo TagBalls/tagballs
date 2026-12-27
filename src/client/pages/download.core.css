@@ -1,0 +1,12 @@
+.dl-perk .flair { flex: none; }
+.dl-alt:hover { color: var(--ink); }
+.dl-alt .muted { font-weight: 600; }
+.dl-how { margin: 0; color: var(--ink2); font-size: 13px; }
+
+.get-desktop { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--ink2); }
+.get-desktop:hover { color: var(--ink); }
+
+/* phones can't play, so no desktop nudge there */
+@media (pointer: coarse) and (not (pointer: fine)) {
+  .get-desktop { display: none; }
+}

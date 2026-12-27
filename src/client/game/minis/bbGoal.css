@@ -1,0 +1,71 @@
+/* Boostball's goal (bbGoalFx.ts): the shake, the flash and the banner over the game's canvases */
+.bb-shake > .game-canvas, .bb-shake > .fv-under, .bb-shake > .fv-feather {
+  animation: bb-shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+@keyframes bb-shake {
+  0%, 100% { transform: translate(0, 0); }
+  12% { transform: translate(-9px, 5px); }
+  25% { transform: translate(8px, -6px); }
+  38% { transform: translate(-6px, -4px); }
+  52% { transform: translate(5px, 4px); }
+  66% { transform: translate(-3px, 2px); }
+  82% { transform: translate(2px, -1px); }
+}
+.bb-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--bb-team) 30%, #ffffff 40%) 0%, color-mix(in srgb, var(--bb-team) 45%, transparent) 55%, transparent 100%);
+  animation: bb-flash 0.65s ease-out forwards;
+}
+@keyframes bb-flash {
+  0% { opacity: 0.75; }
+  100% { opacity: 0; }
+}
+.bb-goal {
+  position: absolute;
+  left: 50%;
+  top: 24%;
+  transform: translate(-50%, 0);
+  z-index: 7;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  white-space: nowrap;
+  animation: bb-goal-in 0.42s cubic-bezier(0.2, 1.5, 0.4, 1) both, bb-goal-out 0.5s ease-in 2.15s forwards;
+}
+.bb-goal b {
+  font: 800 clamp(34px, 6.2vw, 76px) / 1 'Inter Variable', system-ui, sans-serif;
+  color: #fff;
+  letter-spacing: -0.01em;
+  padding: 10px 28px 12px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bb-team) 92%, #fff 8%), color-mix(in srgb, var(--bb-team) 70%, #000 30%));
+  box-shadow: 0 10px 40px color-mix(in srgb, var(--bb-team) 55%, transparent), 0 0 0 3px rgba(255, 255, 255, 0.85);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+.bb-goal span {
+  font: 700 clamp(15px, 1.8vw, 22px) / 1.2 'Inter Variable', system-ui, sans-serif;
+  color: #fff;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(8, 12, 22, 0.72);
+}
+.bb-goal.still {
+  animation: bb-goal-out 0.01s linear 2.5s forwards;
+}
+@keyframes bb-goal-in {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.4); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+@keyframes bb-goal-out {
+  to { opacity: 0; transform: translate(-50%, -12px) scale(0.96); }
+}
+@media (max-width: 600px) {
+  .bb-goal { top: 18%; }
+  .bb-goal b { padding: 8px 18px 10px; }
+}

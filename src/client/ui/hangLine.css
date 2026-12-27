@@ -1,0 +1,20 @@
+/* The Hangout chip (ui/hangLine.tsx): in a place it is the HUD's small pill (game.css .hud-tl-row > .empty-tip); on the
+   Hangouts page a quiet pill on the meta line */
+.hang-line { display: inline-flex; align-items: center; gap: 6px; flex-wrap: nowrap; white-space: nowrap; }
+.hang-line > svg { flex: none; opacity: .75; }
+.hang-line .btn.sm { height: 24px; padding: 0 10px; font-size: 12.5px; border-radius: 999px; }
+.hang-line .hl-seg { display: inline-flex; align-items: center; gap: 2px; height: 24px; padding: 0 2px 0 10px; border-radius: 999px; background: rgba(79, 214, 138, .16); color: var(--ink); font-variant-numeric: tabular-nums; font-size: 12.5px; }
+.hang-line .hl-seg.found { padding-right: 10px; background: rgba(79, 214, 138, .3); font-weight: 700; }
+.hang-line .hl-x { width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink2); font: 700 15px/1 var(--body); cursor: pointer; }
+.hang-line .hl-x:hover { color: var(--ink); background: rgba(255, 255, 255, .1); }
+.hang-line .hl-x:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.hang-line .hl-err { max-width: 22ch; overflow: hidden; text-overflow: ellipsis; color: #ff8a9c; font-size: 12px; padding-right: 6px; }
+.hang-line.on-page { padding: 2px 4px 2px 10px; border-radius: 999px; background: var(--panel); border: 1px solid var(--panel-border); color: var(--ink2); }
+.hg-bar-end { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.hg-bar-end .hg-mode { margin-left: 0; }
+.esc-play { display: grid; gap: 6px; margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, .04); }
+.esc-play h3 { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink2); }
+.esc-play-row { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+.esc-play-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.esc-play-text.err { color: #ff8a9c; }
+.esc-play-note { margin: 0; color: var(--ink2); font-size: 13px; }

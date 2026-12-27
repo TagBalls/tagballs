@@ -1,0 +1,60 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noImplicitOverride": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "incremental": true,
+    "tsBuildInfoFile": ".tsbuildinfo/client.tsbuildinfo",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "node"
+    ],
+    "paths": {
+      "tb-admin-docs": ["./src/server/adminDocsNone.ts"]
+    }
+  },
+  "include": [
+    "src",
+    "scripts",
+    "tools",
+    "vite.config.ts"
+  ],
+  "exclude": [
+    "src/server/worker.ts",
+    "src/server/worldVoice.ts",
+    "src/server/worldCapacity.ts",
+    "src/server/worldLocks.ts",
+    "src/server/worldSeats.ts",
+    "src/server/gameWorker.ts",
+    "src/server/gameRoom.ts",
+    "src/server/gameRoomEnv.ts",
+    "src/server/editRoom.ts",
+    "src/server/tsBackupRoom.ts",
+    "src/server/champRunner.ts",
+    "src/server/champObject.ts",
+    "src/server/helpersWorker.ts",
+    "src/server/forumWorker.ts",
+    "src/server/cfCommon.ts",
+    "src/server/mapCheck.ts",
+    "src/server/splitAdmin.ts",
+    "src/server/retired.ts",
+    "src/server/leagueDO.ts",
+    "src/server/statusWatch.ts",
+    "src/server/roomContainers.ts",
+    "src/server/leagueQuickjsWorker.ts",
+    "scripts/bot-ladder/v*",
+    "scripts/bot-ladder/tmp"
+  ]
+}

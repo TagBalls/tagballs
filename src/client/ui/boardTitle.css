@@ -1,0 +1,16 @@
+/* Board titles (ui/boardTitle.tsx) */
+.board-title {
+  display: inline-flex; align-items: center; padding: 0 5px; margin: 0 4px; border-radius: 5px;
+  font: 800 10px/15px var(--display); letter-spacing: .04em; white-space: nowrap; vertical-align: 1px; color: #fff;
+}
+.board-title.bt-o { background: #d9483b; }
+.board-title.bt-d { background: #2f6fd6; }
+.board-title.bt-od { background: linear-gradient(135deg, #d9483b, #7b4bd6 50%, #2f6fd6); }
+.board-title.full { font-size: 11px; line-height: 18px; letter-spacing: .01em; padding: 0 7px; margin: 2px 0 0; align-self: flex-start; }
+/* the Tab list: on the line under the name, before a worn title, so the name keeps its room */
+.sb-sub { display: inline-flex; align-items: center; gap: 4px; min-width: 0; margin-top: 1px; }
+.sb-sub .board-title { margin: 0; font-size: 10px; line-height: 13px; padding: 0 4px; }
+.sb-sub .sb-title { margin-top: 0; }
+/* the profile's Show my title switch (pages/Profile.tsx TitleSwitch) */
+.title-switch { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.title-switch input { margin: 0; accent-color: var(--blue); }

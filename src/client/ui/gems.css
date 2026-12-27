@@ -1,0 +1,67 @@
+.gem { flex: none; vertical-align: -2px; }
+.nav-wallet { display: inline-flex; align-items: center; height: 32px; border-radius: 10px; border: 1px solid var(--line); overflow: hidden; font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; }
+.nav-wallet > a { display: inline-flex; align-items: center; gap: 6px; height: 100%; padding: 0 10px 0 8px; }
+.nav-wallet > a.nav-credits { border: 0; border-radius: 0; height: 100%; }
+.nav-wallet > a.nav-gems { border-left: 1px solid var(--line); background: rgba(110, 170, 255, 0.08); color: #c6e6ff; }
+.nav-wallet > a.nav-gems:hover { color: #e6f4ff; background: rgba(110, 170, 255, 0.15); }
+@media (max-width: 720px) {
+  .nav-wallet > a { padding: 0 7px 0 6px; gap: 4px; }
+}
+@media (max-width: 360px) {
+  .nav-wallet > a span { display: none; }
+}
+.nav[data-fit='6'] .nav-wallet > a span { display: none; }
+
+.store-wallet.two { flex-direction: row; gap: 22px; align-items: center; }
+.store-wallet.two > div { display: flex; flex-direction: column; gap: 4px; }
+.store-wallet .v.gems { color: #c6e6ff; }
+
+.store-preview { position: relative; }
+.gem-badge { position: absolute; top: 8px; left: 8px; z-index: 1; display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px 0 5px; border-radius: 7px; background: rgba(20, 24, 70, 0.78); border: 1px solid rgba(140, 180, 255, 0.45); color: #d6ecff; font: 800 10px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; pointer-events: none; }
+.btn.get-gems { border-color: rgba(140, 180, 255, 0.55); color: #d6ecff; }
+
+.gem-packs .pack-coins .gem { filter: drop-shadow(0 2px 6px rgba(90, 140, 255, 0.45)); }
+.gem-packs .pack-card.best { border-color: rgba(140, 180, 255, 0.6); box-shadow: 0 0 40px -18px rgba(110, 150, 255, 0.9); }
+
+/* how to earn credits */
+.earn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.earn-card { display: flex; flex-direction: column; gap: 6px; padding: 18px; }
+.earn-card b { font-size: 16px; }
+.earn-card .earn-amt { display: inline-flex; align-items: center; gap: 6px; color: #ffe29a; font-weight: 800; font-variant-numeric: tabular-nums; }
+.earn-card a { margin-top: auto; align-self: flex-start; }
+
+.wallet-box { width: 100%; display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); text-align: left; }
+.wallet-bal { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wallet-bal > div { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.02); }
+.wallet-bal .k { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.wallet-bal .v { display: inline-flex; align-items: center; gap: 6px; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.wallet-hist { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; max-height: 260px; overflow: auto; }
+.wallet-hist li { display: flex; align-items: baseline; gap: 10px; padding: 7px 2px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.wallet-hist li:last-child { border-bottom: 0; }
+.wallet-hist .what { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wallet-hist .d { font-weight: 800; font-variant-numeric: tabular-nums; }
+.wallet-hist .d.up { color: #8ff0cf; }
+.wallet-hist .when { color: var(--muted); font-size: 12px; }
+.wallet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.wallet-head h3 { margin: 0; font-size: 15px; }
+.gem-packs .pack-n { color: #c6e6ff; }
+/* the website bonus (shared/storeBonus.ts): a pill on each pack and one line above them */
+.pack-web { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; background: rgba(79, 214, 138, 0.13); border: 1px solid rgba(79, 214, 138, 0.38); color: #9ff0c0; font-size: 11px; font-weight: 800; white-space: nowrap; }
+.pack-web-line { margin: 0 0 14px; color: #9ff0c0; font-size: 14px; font-weight: 700; }
+.pack-coins .gem + .gem { margin-left: -12px; }
+
+.store-card-foot:has(.pay-btns, .store-price.both) { flex-wrap: wrap; }
+.pay-btns { display: flex; gap: 6px; flex: 1 1 100%; min-width: 0; }
+.pay-btns .pay-btn { flex: 1 1 0; min-width: 0; justify-content: center; gap: 5px; padding-left: 6px; padding-right: 6px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.btn.pay-btn.credits { color: #ffe29a; border-color: rgba(255, 210, 110, 0.45); }
+.btn.pay-btn.gems { color: #d6ecff; border-color: rgba(140, 180, 255, 0.55); }
+.btn.pay-btn.credits:hover { color: #fff0c4; }
+.btn.pay-btn.gems:hover { color: #eef8ff; }
+.pay-btn.short { opacity: 0.6; }
+.store-price.both { gap: 12px; }
+.store-price.both > span { display: inline-flex; align-items: center; gap: 5px; }
+.store-price.both .gems { color: #c6e6ff; }
+.sale-was { margin-right: 4px; color: var(--muted); font-weight: 600; font-size: 0.9em; }
+.store-sale-line { margin: 0 0 14px; color: #9ff0c0; font-size: 14px; font-weight: 700; }
+.store-sale-line .muted { font-weight: 600; }
+.pack-web.pack-sale { background: rgba(255, 210, 63, 0.13); border-color: rgba(255, 210, 63, 0.4); color: #ffe08a; }

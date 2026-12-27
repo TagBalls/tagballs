@@ -1,0 +1,2 @@
+/* Messages (pages/Messages.tsx): the one-line empty state */
+.dm-empty { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 4px 0 0; color: var(--ink2); font-size: var(--fs-md); }

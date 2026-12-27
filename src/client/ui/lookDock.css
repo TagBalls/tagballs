@@ -1,0 +1,106 @@
+/* The joiner's corner button (ui/lookDock.tsx): the chat button's twin (playWindow.css .pw-bubble), just left of it */
+/* (placed by the corner dock's variables, ui/cornerDock.css; without the dock, ui/lookDock.tsx sets right and bottom) */
+.ld-ball {
+  position: fixed; z-index: 81; right: var(--dock-look-right, 70px); bottom: var(--dock-look-bottom, 12px); width: var(--dock-btn, 44px); height: var(--dock-btn, 44px); padding: 0; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid rgba(79, 214, 138, .5); background: linear-gradient(180deg, #1f2a47, #141c30); color: var(--green); cursor: pointer;
+  box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.7);
+}
+.ld-ball:hover, .ld-ball.on { border-color: rgba(79, 214, 138, .85); }
+.ld-ball.on { background: var(--card3); }
+/* off (always there, lib/lookButton.ts): the chat button's quiet look, no badge, nothing moving; disabled: dimmer */
+.ld-ball[data-state=off], .ld-ball[data-state=starting], .ld-ball[data-state=na] { border-color: var(--line2); color: var(--ink2); }
+.ld-ball[data-state=off]:hover { border-color: rgba(79, 214, 138, .7); color: var(--green); }
+.ld-ball[data-state=starting] { cursor: progress; }
+.ld-ball[data-state=na] { opacity: .55; cursor: not-allowed; }
+/* the X while looking (ui/lookDock.tsx): a 32 px hit area on the circle's top-left, a small round mark inside, the
+   circle's own dark face so it reads over any game pack; placed from the same variables as the circle */
+.ld-cancel {
+  position: fixed; z-index: 82; width: 32px; height: 32px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; cursor: pointer;
+  right: calc(var(--dock-look-right, 70px) + var(--dock-btn, 44px) - 22px); bottom: calc(var(--dock-look-bottom, 12px) + var(--dock-btn, 44px) - 24px);
+}
+.ld-cancel > span { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line2); background: linear-gradient(180deg, #1f2a47, #141c30); color: var(--ink2); box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.7); }
+.ld-cancel:hover > span, .ld-cancel:focus-visible > span { color: #fff; border-color: rgba(255, 255, 255, .55); }
+.ld-ball .count-badge.ld-badge { position: absolute; top: -5px; right: -7px; background: var(--green); color: #07140c; font-variant-numeric: tabular-nums; }
+.ld-ball .ld-rk { position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); padding: 1px 5px; border-radius: 999px; background: var(--yellow, #ffd23f); color: #1a1405; font: 700 10.5px/14px var(--body, inherit); font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+.ld-ball .ld-rk.out { background: rgba(255, 128, 152, .95); color: #2a0710; }
+.ld-rkrow { background: rgba(255, 210, 63, .09); }
+.ld-rkrow.out { background: rgba(255, 128, 152, .1); }
+.ld-rkrow .ld-rk-how { font-size: 12.5px; color: var(--ink2); }
+.ld-rkrow .ld-rk-page { color: inherit; text-decoration: none; }
+.ld-rkrow .ld-rk-page:hover { text-decoration: underline; }
+.ld-ball.found .count-badge.ld-badge { background: var(--yellow, #ffd23f); }
+/* the search starting: the ring pulses three times, then rests (nothing animates for good) */
+.ld-ball::before { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid rgba(79, 214, 138, .55); opacity: 0; pointer-events: none; }
+.ld-ball[data-state=looking]::before { animation: ld-ring 1.6s ease-out 3; }
+@keyframes ld-ring { from { transform: scale(.85); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ld-ball[data-state]::before { animation: none; } }
+/* hover: what it's doing, in words */
+.ld-ball[data-tip]::after {
+  content: attr(data-tip); position: absolute; right: 0; bottom: calc(100% + 8px); padding: 6px 10px; border-radius: 8px; white-space: nowrap;
+  background: var(--card2); border: 1px solid var(--line2); color: var(--ink); font: 600 12.5px/1.2 var(--body); box-shadow: var(--shadow);
+  opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s; pointer-events: none;
+}
+.ld-ball[data-tip]:hover::after, .ld-ball[data-tip]:focus-visible::after { opacity: 1; transform: none; }
+.ld-ball.on[data-tip]::after { display: none; }
+
+/* Game found and an error: a card out of the button, upward, right edges together */
+.ld-card {
+  position: fixed; z-index: 86; width: min(440px, calc(100vw - 32px)); display: flex; align-items: center; gap: 10px; padding: 12px 12px 14px 16px;
+  border-radius: 14px; overflow: hidden; background: var(--card2); border: 1px solid rgba(79, 214, 138, .45); box-shadow: 0 14px 40px rgba(0, 0, 0, .5);
+  color: var(--ink); animation: ld-in .22s var(--ease); transform-origin: bottom right;
+}
+.ld-card.err { border-color: rgba(255, 128, 152, .45); }
+.ld-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.ld-text b { font: 700 16px/1.2 var(--display); white-space: nowrap; }
+.ld-text span { font-size: 13.5px; color: var(--ink2); }
+.ld-text em { font-style: normal; font-weight: 800; color: var(--green); font-variant-numeric: tabular-nums; }
+.ld-acts { display: flex; gap: 8px; flex: none; }
+.ld-x { padding: 0 8px; }
+.ld-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--green); transform-origin: left; transition: transform .25s linear; }
+@keyframes ld-in { from { opacity: 0; transform: scale(.6) translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .ld-card { animation: none; } }
+/* the panel's own lines above the Joiner settings */
+.ld-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 8px 10px; border-radius: 10px; background: rgba(79, 214, 138, .08); }
+.ld-notify { flex-basis: 100%; }
+.ld-notify .toggle { padding: 4px 0; border: 0; }
+.ld-instead { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+.ld-top > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ld-top b { font-size: 14px; }
+.ld-top span { font-size: 12px; color: var(--ink2); }
+@media (max-width: 480px) {
+  .ld-card { flex-direction: column; align-items: stretch; gap: 10px; }
+  .ld-text b { white-space: normal; }
+  .ld-acts > .btn { flex: 1; justify-content: center; }
+  .ld-acts > .ld-x { flex: none; }
+}
+/* the sign of life (lib/lookAlive.ts): a small dot by the circle's top left and by "N of 4 looking", breathing slowly
+   while truly looking (opacity and a ring's scale only: the compositor's, no layout, no script a frame); still while
+   reconnecting; none with reduced motion */
+.ld-pulse { position: absolute; left: 1px; top: 1px; width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 2px #141c30; pointer-events: none; opacity: 0.55; }
+.ld-pulse.on { opacity: 1; animation: ld-breathe 1.6s ease-in-out infinite; }
+.ld-pulse.on::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--green); opacity: 0; animation: ld-ring-soft 1.6s ease-out infinite; }
+.ld-pulse.ld-pulse-in { position: relative; left: auto; top: auto; display: inline-block; width: 8px; height: 8px; margin-right: 7px; vertical-align: 1px; box-shadow: none; }
+.ld-time { font-weight: 600; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.ld-time::before { content: '· '; }
+@keyframes ld-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@keyframes ld-ring-soft { 0% { transform: scale(0.6); opacity: 0.5; } 100% { transform: scale(1.7); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ld-pulse.on, .ld-pulse.on::after { animation: none; } }
+/* the two games to wait for (Capture the flag, Eggball): one click to switch; the one picked filled */
+.ld-games { display: flex; gap: 4px; padding: 3px; border-radius: 10px; background: rgba(255, 255, 255, .05); }
+.ld-game { flex: 1; height: 32px; border: 0; border-radius: 8px; background: none; color: var(--ink2); font: 700 13px var(--body); cursor: pointer; }
+.ld-game:hover { color: var(--ink); background: rgba(255, 255, 255, .06); }
+.ld-game.on { color: var(--ink); background: rgba(79, 214, 138, .18); box-shadow: inset 0 0 0 1px rgba(79, 214, 138, .45); }
+/* For fun: open games to hop into, no wait */
+.ld-fun { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, .03); }
+.ld-fun-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ld-fun-head b { font-size: 14px; }
+.ld-fun-head span { font-size: 12px; color: var(--ink2); }
+.ld-fun-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 6px 8px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: 600 13px var(--body); text-align: left; cursor: pointer; }
+.ld-fun-row:hover { background: rgba(255, 255, 255, .06); }
+.ld-fun-n { font-size: 12px; color: var(--ink2); }
+.ld-fun-row b { font-size: 12.5px; color: var(--green, #4fd68a); }
+.ld-fun-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.ld-ball, .ld-cancel { transition: opacity .45s ease; }
+.ld-ball:not(:hover):not(:focus-visible):not(.on):not(.found):is(.hud-quiet *), .ld-cancel:not(:hover):not(:focus-visible):is(.hud-quiet *) { opacity: .25; }
+.ld-oneclick { display: flex; align-items: center; gap: 6px; flex-basis: 100%; font-size: 12.5px; color: var(--ink2); cursor: pointer; }
+.ld-rkrow .ld-rk-err { font-size: 12.5px; color: var(--red, #ff8098); }

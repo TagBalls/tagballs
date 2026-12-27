@@ -1,0 +1,11 @@
+/* Switch game (ui/switchGame.tsx) and its line on every page (ui/switchLine.tsx) */
+.sw-sheet { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding-bottom: 18px; }
+.sw-sheet .mgrid { width: 100%; }
+.sw-maps { margin: 2px 0 6px; }
+/* (above the countdown's big number, .banner.big at 22%, clear of the tip and the balls in the middle) */
+.switch-line {
+  position: absolute; left: 50%; top: 13%; transform: translate(-50%, -50%); z-index: 5; pointer-events: none;
+  max-width: calc(100vw - 32px); padding: 10px 22px; border-radius: 999px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  background: rgba(8, 11, 19, 0.78); border: 1px solid rgba(255, 255, 255, 0.12); color: #fff; font: 700 20px/1.2 var(--display);
+  animation: fade-in .2s ease-out both;
+}

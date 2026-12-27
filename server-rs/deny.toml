@@ -1,0 +1,24 @@
+# cargo deny check (server-rs/README.md "Third-party crates"): advisories, licences, sources, duplicate versions.
+# Licences: MIT and Apache-2.0, and the permissive few the TLS stack and `url` bring (named in the README).
+[graph]
+targets = ["x86_64-unknown-linux-musl", "aarch64-apple-darwin"]
+
+[advisories]
+version = 2
+yanked = "deny"
+
+[licenses]
+version = 2
+allow = ["MIT", "Apache-2.0", "ISC", "BSD-3-Clause", "Zlib", "Unicode-3.0"]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+
+# (tb-rooms itself is the repo's own, never published)
+[licenses.private]
+ignore = true

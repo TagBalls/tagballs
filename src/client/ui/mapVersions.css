@@ -1,0 +1,68 @@
+/* Map quality badge and the Versions list on a map's page (MapVersions.tsx), and the admin author field. */
+.mq-badge { background: rgba(154, 166, 187, .14); color: var(--ink2); font-variant-numeric: tabular-nums; }
+.mq-badge.high { background: rgba(79, 214, 138, .14); color: var(--green); }
+.mq-badge.draft { background: rgba(255, 77, 109, .14); color: var(--red-ink); }
+.mq-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+/* the editor's badge: hover, focus or tap shows the breakdown */
+.mq-wrap { position: relative; display: inline-flex; flex: none; }
+.mq-wrap > .mq-badge { border: 0; cursor: help; font: inherit; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.mq-wrap > .mq-badge:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.mq-pop { display: none; position: absolute; top: calc(100% + 8px); left: 0; z-index: 70; width: 270px; padding: 12px 14px; border-radius: 14px; background: #0f1528; border: 1px solid var(--line2); box-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.95); text-align: left; }
+.mq-wrap:hover .mq-pop, .mq-wrap:focus-within .mq-pop, .mq-wrap.open .mq-pop { display: block; }
+.mq-break { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--ink2); }
+.mq-break-head { display: flex; flex-direction: column; gap: 1px; margin-bottom: 2px; }
+.mq-break-head b { color: var(--ink); font-size: 14px; }
+.mq-row { display: grid; grid-template-columns: 112px minmax(0, 1fr) 40px; align-items: center; gap: 8px; }
+.mq-row i { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+.mq-row em { display: block; height: 100%; border-radius: inherit; background: var(--blue); }
+.mq-part { display: flex; flex-direction: column; gap: 2px; }
+.mq-part.weak .mq-row { color: var(--yellow); }
+.mq-part.weak em { background: var(--yellow); }
+.mq-part { position: relative; cursor: help; }
+/* the part's explanation, under it on hover (its own attribute: the editor's tooltips read data-tip) */
+.mq-part[data-qtip]::after {
+  content: attr(data-qtip); position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 40; white-space: normal;
+  padding: 7px 10px; border-radius: 9px; background: var(--card3, #1d2638); border: 1px solid rgba(255,255,255,.12); color: var(--ink);
+  font: 600 12px/1.35 var(--body); box-shadow: 0 8px 24px rgba(0,0,0,.45); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .1s;
+}
+.mq-part[data-qtip]:hover::after { opacity: 1; visibility: visible; }
+@media (hover: none) { .mq-part[data-qtip]::after { content: none; } }
+.mq-links { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.mq-bots { flex: none; }
+.mq-more { padding: 0; border: 0; background: none; color: var(--blue); font: 600 12.5px var(--body); cursor: pointer; }
+.mq-more:hover { text-decoration: underline; }
+.mq-num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.mq-tip { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--ink); font-weight: 600; }
+@media (max-width: 640px) { .mq-pop { position: fixed; left: 12px; right: 12px; top: auto; width: auto; margin-top: 8px; } }
+
+.mv-panel { padding: 20px 22px; margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+.mv-panel h2 { margin: 0; font-size: 20px; }
+.mv-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.mv-list li { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 10px 0; border-top: 1px solid var(--line); }
+.mv-list li:first-child { border-top: 0; }
+.mv-thumb { width: 104px; height: 56px; display: grid; place-items: center; border-radius: 10px; background: rgba(255, 255, 255, .03); overflow: hidden; }
+.mv-thumb canvas { max-width: 100%; height: auto; }
+.mv-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.mv-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mv-head b { font-size: 14px; }
+.mv-note { font-size: 13px; color: var(--ink); overflow-wrap: anywhere; }
+.mv-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.mv-more { align-self: flex-start; }
+/* in the editor's narrow panel: picture and text, actions under them */
+.mv-side { padding: 0; margin-top: 4px; gap: 6px; }
+.mv-side h3 { margin: 0; }
+.mv-side .mv-list li { grid-template-columns: 72px minmax(0, 1fr); gap: 10px; padding: 8px 0; }
+.mv-side .mv-thumb { width: 72px; height: 42px; }
+.mv-side .mv-head b { font-size: 13px; }
+.mv-side .mv-actions { grid-column: 1 / -1; justify-content: flex-start; }
+
+.admin-map-owner { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.admin-map-owner input { width: 180px; max-width: 100%; height: 34px; padding: 0 10px; border-radius: 10px; font-size: 13px; }
+
+@media (max-width: 640px) {
+  .mv-panel { padding: 16px; }
+  .mv-list li { grid-template-columns: 76px minmax(0, 1fr); gap: 10px; }
+  .mv-thumb { width: 76px; height: 44px; }
+  .mv-actions { grid-column: 1 / -1; justify-content: flex-start; }
+  .admin-map-owner input { flex: 1 1 140px; }
+}

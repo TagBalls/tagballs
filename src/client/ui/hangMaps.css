@@ -1,0 +1,18 @@
+/* Hangout maps (ui/hangMaps.tsx): the vote line at the top left and the board's map list */
+.hang-vote { gap: 8px; }
+.hang-vote .btn.sm { height: 26px; padding: 0 10px; font-size: 12.5px; border-radius: 999px; gap: 5px; }
+.hang-vote .hv-what b { color: var(--ink); }
+.hang-vote .hv-n { font-variant-numeric: tabular-nums; opacity: .85; }
+.hang-vote .hv-left { min-width: 3.2ch; padding-right: 8px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.hang-maps { flex-basis: 100%; display: flex; flex-direction: column; gap: 8px; }
+.hang-maps .hm-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 13px; }
+.hang-maps .hm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.hm-card { min-width: 0; }
+.hm-card:disabled { cursor: default; transform: none; }
+.hm-card:disabled:not(.on) { opacity: .55; }
+.hm-badge { display: inline-block; padding: 1px 7px; border-radius: 999px; font: 800 10px/1.6 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); background: rgba(10, 14, 24, .8); }
+.hm-badge.now { color: #2a1d00; background: var(--yellow); }
+@media (max-width: 640px) {
+  .hang-maps .hm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hang-vote .hv-left { display: none; }
+}

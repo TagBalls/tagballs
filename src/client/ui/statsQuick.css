@@ -1,0 +1,29 @@
+/* stats on or off, the end screen's stats line and your profile's target card (ui/statsQuick.tsx) */
+.sq { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; }
+.sq-k { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.sq .sq-seg { padding: 3px; border-radius: 11px; }
+.sq .sq-seg button { padding: 4px 12px; font-size: 12.5px; border-radius: 8px; }
+.sq .sq-seg button.on.off { background: linear-gradient(180deg, #4a2433, #371a26); }
+.sq-note { flex-basis: 100%; color: var(--ink2); font-size: 12.5px; line-height: 1.35; }
+.sq-note.off { color: var(--red-ink); }
+.sq-sign { font-weight: 700; }
+/* Play's side panel: under the places, apart from them */
+.sq-play { margin: 14px 4px 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+.sq-line { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 700; color: var(--ink); }
+.sq-line .sq-line-to { font-weight: 600; color: var(--ink2); }
+.sq-line-off { font-weight: 600; color: var(--ink2); }
+.sq-card { padding: 14px 16px; margin: 12px 0 4px; }
+.sq-cells { display: flex; flex-wrap: wrap; gap: 10px 32px; }
+.sq-cell { display: flex; flex-direction: column; gap: 2px; min-width: 110px; }
+.sq-cell .k { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.sq-cell .v { font: 700 30px var(--display); }
+.sq-cell .s { font-size: 13px; color: var(--ink2); }
+.sq-none { justify-content: flex-end; }
+.sq-foot { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 20px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.sq-foot .sq { flex: 1 1 260px; }
+.sq-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.sq-pick .chip { border: 1px solid var(--line2); background: transparent; color: var(--ink2); padding: 5px 11px; border-radius: 999px; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+.sq-pick .chip.on { background: var(--card3); color: var(--ink); border-color: var(--blue); }
+.sq-pick .muted { flex-basis: 100%; margin-top: 2px; }
+.sq-card-note { margin: 10px 0 0; }
+@media (max-width: 520px) { .sq-cells { gap: 10px 20px; } .sq-cell { min-width: 120px; flex: 1 1 40%; } .sq-cell .v { font-size: 26px; } }

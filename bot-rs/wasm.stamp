@@ -1,0 +1,3 @@
+# bot-rs/wasm.stamp: written by npm run build:botrs (scripts/bot-rs-stamp.mjs); checked by scripts/bot-rs-stale-test.ts
+source 94bb6b9b8f04c199fcb303882a4a0b2cd314bd9cc3a69c2998de08cb2e2c419d
+wasm 2719d23442c2bd883d9cd9280acf8cced208d3a2d945bdeaeedab8ec38a5fae4

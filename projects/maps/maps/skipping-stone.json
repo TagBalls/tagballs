@@ -1,0 +1,125 @@
+{
+    "info": {
+        "name": "Skipping Stone",
+        "author": "Anonymous"
+    },
+    "switches": {
+        "10,16": {
+            "toggle": [
+                {
+                    "pos": {
+                        "x": 14,
+                        "y": 12
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 15,
+                        "y": 12
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 13,
+                        "y": 13
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 13,
+                        "y": 12
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 12,
+                        "y": 13
+                    }
+                }
+            ]
+        },
+        "36,7": {
+            "toggle": [
+                {
+                    "pos": {
+                        "x": 32,
+                        "y": 11
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 31,
+                        "y": 11
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 33,
+                        "y": 10
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 33,
+                        "y": 11
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 34,
+                        "y": 10
+                    }
+                }
+            ]
+        }
+    },
+    "fields": {
+        "33,10": {
+            "defaultState": "off"
+        },
+        "34,10": {
+            "defaultState": "off"
+        },
+        "31,11": {
+            "defaultState": "off"
+        },
+        "32,11": {
+            "defaultState": "off"
+        },
+        "33,11": {
+            "defaultState": "off"
+        },
+        "13,12": {
+            "defaultState": "off"
+        },
+        "14,12": {
+            "defaultState": "off"
+        },
+        "15,12": {
+            "defaultState": "off"
+        },
+        "12,13": {
+            "defaultState": "off"
+        },
+        "13,13": {
+            "defaultState": "off"
+        }
+    },
+    "portals": {},
+    "spawnPoints": {
+        "red": [
+            {
+                "x": 6,
+                "y": 15,
+                "radius": 2
+            }
+        ],
+        "blue": [
+            {
+                "x": 40,
+                "y": 8,
+                "radius": 2
+            }
+        ]
+    }
+}

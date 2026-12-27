@@ -1,0 +1,32 @@
+/* the top bar's mute button (ui/muteButton.tsx), sized like the bell */
+.nav-mute {
+  flex: none; width: 34px; height: 32px; display: grid; place-items: center; padding: 0; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); color: var(--ink2); transition: color .15s, background .15s, border-color .15s;
+}
+.nav-mute:hover { color: var(--ink); background: rgba(255, 255, 255, 0.07); border-color: var(--line2); }
+.nav-mute:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.nav-mute.off { color: var(--red-ink); border-color: rgba(255, 77, 109, 0.35); background: rgba(255, 77, 109, 0.08); }
+.nav-mute.off:hover { color: #ff9aac; border-color: rgba(255, 77, 109, 0.55); }
+@media (max-width: 640px) { .nav-mute { width: 32px; } }
+/* the tightest top bar (App.tsx fit 6): music stays in Settings and the game's top right row */
+.nav-music-wrap { display: contents; }
+.nav[data-fit='6'] .nav-music-wrap { display: none; }
+/* the volume panel under the speaker (ui/muteButton.tsx NavMute): a .nav-menu (the top bar's menus' look), held open
+   while the pointer is on the speaker or the panel; absolute, so the bar never moves */
+.nvol { position: relative; display: inline-flex; flex: none; }
+.nvol .nvol-panel { min-width: 0; width: 220px; padding: 10px 12px 8px; gap: 6px; }
+/* its name, so the game's speaker and the site's can be told apart */
+.nvol .nvol-name { font: 700 12.5px/1.2 var(--body); color: var(--ink); }
+.nvol .nvol-away { color: var(--muted); font-size: 12.5px; font-weight: 600; }
+/* its music plays in another tab (lib/musicTab.ts) */
+.nav-mute.away svg { opacity: 0.5; }
+.nvol .nvol-row { display: flex; align-items: center; gap: 10px; }
+.nvol .nvol-row input[type=range] { flex: 1; min-width: 0; }
+.nvol .nvol-pct { min-width: 44px; text-align: right; font: 800 13px var(--display); font-variant-numeric: tabular-nums; color: var(--ink); }
+.nvol .nvol-mute { flex: none; width: 34px; height: 32px; display: grid; place-items: center; padding: 0; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); color: var(--ink2); cursor: pointer; }
+.nvol .nvol-mute.off { color: var(--red-ink); border-color: rgba(255, 77, 109, 0.35); background: rgba(255, 77, 109, 0.08); }
+.nvol .nvol-link { align-self: flex-start; padding: 2px 0; color: var(--muted); font-size: 12.5px; font-weight: 600; text-decoration: none; }
+.nvol .nvol-link:hover, .nvol .nvol-link:focus-visible { color: var(--ink); text-decoration: underline; }
+@media (max-width: 640px) { .nvol .nvol-panel { width: min(220px, calc(100vw - 24px)); } }
+.nvol .nvol-panel.nvol-music { width: 280px; }
+@media (max-width: 640px) { .nvol .nvol-panel.nvol-music { width: min(280px, calc(100vw - 24px)); } }

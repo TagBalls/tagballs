@@ -1,0 +1,65 @@
+/* The Play page's Casual and Ranked cards and the Watch card under them (ui/playCards.tsx): one card style, the two
+   cards side by side at the same size and type (only the icon's colour tells them apart), Watch smaller under them.
+   Gaps of 8, 12, 16 and 24. */
+.pc { display: flex; flex-direction: column; gap: 12px; }
+.pc-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.pc-two.one { grid-template-columns: minmax(0, 1fr); }
+.pc-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.pc-card.in { border-color: rgba(79, 214, 138, 0.45); }
+/* the press: the card's top, the whole width */
+.pc-main {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 16px; width: 100%; min-height: 104px;
+  padding: 20px 20px 16px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; text-decoration: none; cursor: pointer;
+  transition: background .15s;
+}
+.pc-main:hover, .pc-main:focus-visible { background: rgba(255, 255, 255, 0.04); outline: none; }
+.pc-main:focus-visible { box-shadow: inset 0 0 0 2px var(--primary); }
+.pc-ico { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: rgba(255, 77, 109, 0.14); color: var(--red-ink); }
+.pc-ranked .pc-ico { background: rgba(63, 167, 255, 0.14); color: #7cc2ff; }
+.pc-ico.sm { width: 40px; height: 40px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); color: var(--ink2); }
+.pc-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pc-name { font: 700 24px/28px var(--display); letter-spacing: -.015em; }
+.pc-line { overflow: hidden; color: var(--ink2); font-size: 14px; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
+.pc-card.in .pc-line { color: var(--green); font-variant-numeric: tabular-nums; }
+/* the word on the press (Play, Leave, Sign in): the primary red pill, quiet when it leaves */
+.pc-go {
+  display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 12px;
+  background: linear-gradient(180deg, #dc3352, #c8284a); box-shadow: 0 2px 0 #9c1d38, inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  color: #fff; font: 700 15px/1 var(--body); white-space: nowrap;
+}
+.pc-card.in .pc-go, .pc-main[href] .pc-go { background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px var(--line2); color: var(--ink); }
+/* the live line and the Regions expander */
+.pc-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 12px 0 20px; border-top: 1px solid var(--line); }
+.pc-count { color: var(--ink); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pc-wait { display: inline-block; width: 140px; height: 12px; border-radius: 6px; background: rgba(255, 255, 255, 0.06); vertical-align: middle; }
+.pc-more { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px; border: 0; border-radius: 9px; background: none; color: var(--ink2); font: 600 13px/1 var(--body); cursor: pointer; }
+.pc-more:hover, .pc-more:focus-visible { background: rgba(255, 255, 255, 0.06); color: var(--ink); }
+.pc-more svg { transition: transform .15s; }
+.pc-more[aria-expanded='true'] svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .pc-more svg { transition: none; } }
+.pc-regions { display: grid; gap: 2px; padding: 8px 12px 12px; border-top: 1px solid var(--line); }
+.pc-row { display: grid; grid-template-columns: 20px minmax(0, 1fr) 64px 64px 64px; align-items: center; gap: 8px; min-height: 30px; padding: 0 8px; border-radius: 8px; color: var(--ink); font-size: 13px; font-variant-numeric: tabular-nums; cursor: pointer; }
+.pc-row:hover { background: rgba(255, 255, 255, 0.04); }
+.pc-row > span:nth-child(n + 3) { text-align: right; color: var(--ink2); }
+.pc-row.pc-head { min-height: 24px; color: var(--ink3, #8a95ad); font-size: 12px; cursor: default; }
+.pc-row.pc-head:hover { background: none; }
+.pc-row input { margin: 0; accent-color: var(--primary); }
+/* Watch: one row, smaller */
+.pc-watch { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 20px 12px 12px; color: var(--ink); text-decoration: none; transition: border-color .15s, background .15s; }
+.pc-watch:hover, .pc-watch:focus-visible { border-color: rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.03); }
+.pc-watch .pc-name { font-size: 16px; line-height: 20px; }
+.pc-watch .pc-line { font-size: 13px; line-height: 16px; }
+.pc-watch .pc-count { color: var(--ink2); font-weight: 500; }
+@media (max-width: 760px) {
+  .pc-two { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .pc-main { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; min-height: 84px; padding: 16px; }
+  .pc-ico { width: 44px; height: 44px; border-radius: 12px; }
+  .pc-name { font-size: 20px; line-height: 24px; }
+  .pc-go { height: 36px; padding: 0 14px; }
+  .pc-row { grid-template-columns: 20px minmax(0, 1fr) 52px 52px 52px; }
+  .pc-watch .pc-count { display: none; }
+}
+/* Ranked's Options: the game choice and Match sizes (ui/rankedPanel.tsx RankedOptions) */
+.pc-mores { display: inline-flex; gap: 4px; }
+.pc-opts { padding: 12px 20px 14px; border-top: 1px solid var(--line); }
+.pc-opts .rk-opts { display: flex; flex-direction: column; gap: 10px; }

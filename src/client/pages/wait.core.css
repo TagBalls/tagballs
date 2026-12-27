@@ -1,0 +1,9 @@
+/* Home: the launch row with Wait for players: Play now and Wait share the first row, the rest the second */
+.launch .launch-row:has(> .wt-btn) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.launch .launch-row:has(> .wt-btn) > * { grid-column: span 2; }
+.launch .launch-row:has(> .wt-btn) > .play-now, .launch .launch-row:has(> .wt-btn) > .wt-btn { grid-column: span 3; }
+.launch .launch-row:has(> .wt-btn) > :nth-child(n + 3) { height: 50px; }
+@media (max-width: 640px) {
+  .launch .launch-row:has(> .wt-btn) > .play-now { grid-column: 1 / -1; }
+  .launch .launch-row:has(> .wt-btn) > :not(.play-now) { grid-column: span 3; height: 50px; }
+}

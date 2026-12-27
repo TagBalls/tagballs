@@ -1,0 +1,105 @@
+/* Player leagues (pages/Leagues.tsx): the league home, schedule, team and match pages, in Play's layout's column
+   (pages/PlayShell.tsx). Classes start with pl-. The site's own colors (styles.css variables), so its looks and seasons
+   apply; content starts high: the name, one meta line, then the table or list. */
+.pl-page { min-width: 0; }
+.pl-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 20px; margin-bottom: 14px; }
+.pl-title { min-width: 0; }
+.pl-title .pl-name { margin: 0 0 4px; font-size: 24px; line-height: 1.15; display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; overflow-wrap: anywhere; }
+.pl-long { font-size: 15px; font-weight: 500; color: var(--ink2); }
+.pl-meta { margin: 0; color: var(--ink2); font-size: 14.5px; display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; }
+.pl-meta a { color: var(--ink2); text-decoration: underline; text-underline-offset: 3px; }
+.pl-meta a:hover { color: var(--ink); }
+.pl-switch { flex: none; display: inline-flex; gap: 2px; }
+.pl-switch a { padding: 6px 12px; border-radius: 10px; font-weight: 800; font-size: 13px; color: var(--ink2); }
+.pl-switch a.on { background: rgba(255, 255, 255, .08); color: var(--ink); }
+.pl-empty { margin: 18px 0; font-size: 15px; }
+
+.pl-team { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: var(--ink); font-weight: 700; }
+.pl-team span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-team:hover span { color: var(--blue-ink); }
+.pl-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255, 255, 255, .12); display: inline-block; }
+.pl-dot.big { width: 16px; height: 16px; }
+
+/* the standings */
+.pl-table-wrap { overflow-x: auto; margin: 0 0 22px; border: 1px solid var(--panel-border); border-radius: 14px; background: var(--card); }
+.pl-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.pl-table th, .pl-table td { padding: 10px 8px; text-align: center; white-space: nowrap; min-width: 30px; }
+.pl-table th { font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .03em; border-bottom: 1px solid var(--line); }
+.pl-table tbody tr + tr td { border-top: 1px solid var(--line); }
+.pl-table .pl-n { width: 34px; text-align: center; color: var(--muted); font-weight: 700; }
+.pl-table .pl-tn { text-align: left; width: 100%; max-width: 0; }
+.pl-table .pl-tn .pl-team { max-width: 100%; }
+.pl-table .pl-pts { font-weight: 800; color: var(--ink); }
+.pl-tied { color: var(--yellow); margin-left: 1px; }
+
+/* matches */
+.pl-sec { margin: 0 0 22px; min-width: 0; }
+.pl-sec h2 { font-size: 17px; margin: 0 0 10px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.pl-cap { font-size: 17px; margin: 0 0 10px; }
+.pl-matches { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pl-match { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--panel-border); }
+.pl-match.live { border-color: rgba(255, 77, 109, .45); }
+.pl-mside { display: flex; min-width: 0; overflow: hidden; }
+.pl-mside.a { justify-content: flex-end; }
+.pl-mside.b { justify-content: flex-start; }
+.pl-mside .pl-team { max-width: 100%; }
+.pl-score { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); padding: 3px 10px; border-radius: 8px; background: rgba(255, 255, 255, .05); white-space: nowrap; }
+.pl-match.live .pl-score { color: var(--red-ink); }
+.pl-act { display: inline-flex; align-items: center; gap: 6px; justify-self: end; }
+.pl-links { display: flex; gap: 8px 18px; flex-wrap: wrap; font-weight: 700; }
+.pl-links a { color: var(--blue-ink); }
+
+/* sign-up */
+.pl-signup { margin: -4px 0 14px; }
+.pl-signup .pl-meta { margin-bottom: 8px; }
+.pl-signup-form { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; padding: 12px 14px; margin: 0 0 8px; }
+.pl-signup-form fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.pl-signup-form legend { float: left; margin-right: 6px; font-weight: 700; color: var(--ink2); font-size: 14px; }
+.pl-check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; }
+
+/* team and match pages */
+.pl-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 0 28px; }
+.pl-roster { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pl-roster li { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--panel-border); }
+.pl-who { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-weight: 600; }
+.pl-who a { color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-tag { margin-left: auto; font-size: 11.5px; font-weight: 800; color: var(--yellow); }
+.pl-tag.sub { color: var(--muted); }
+.pl-tag + .pl-tag { margin-left: 6px; }
+.pl-rename { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 16px; }
+.pl-rename input { max-width: 260px; }
+.pl-title .pl-vs { gap: 10px 14px; }
+.pl-vs .pl-team { font-size: inherit; }
+.pl-games { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pl-games li { display: grid; grid-template-columns: 70px minmax(0, 1fr) auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--panel-border); }
+.pl-games li.live { border-color: rgba(255, 77, 109, .45); }
+.pl-gn { font-weight: 800; }
+.pl-map { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-gs { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pl-gw { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 720px) {
+  /* (the league switch's place words fit beside the title on a phone) */
+  .pl-switch a { padding: 6px 9px; }
+  .pl-cols { grid-template-columns: minmax(0, 1fr); }
+  .pl-table th, .pl-table td { padding: 9px 4px; font-size: 13px; min-width: 0; }
+  .pl-table .pl-n { width: 24px; }
+  .pl-match { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); padding: 9px 10px; gap: 8px; }
+  .pl-match .pl-act { grid-column: 1 / -1; justify-self: center; }
+  .pl-score { font-size: 12.5px; padding: 3px 6px; }
+  .pl-match .pl-act:empty { display: none; }
+  .pl-games li { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .pl-games .pl-gw, .pl-games .pl-act { grid-column: 1 / -1; }
+}
+
+.pl-admin h3 { margin: 18px 0 8px; font-size: 15px; }
+.pl-admin-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; }
+.pl-admin-row input, .pl-admin-row select { width: auto; min-width: 0; padding: 7px 10px; }
+.pl-admin-row input[type='number'] { width: 76px; }
+.pl-admin-row textarea { width: 100%; min-height: 44px; padding: 7px 10px; }
+.pl-admin-team { padding: 10px 12px; margin: 0 0 8px; border-radius: 12px; border: 1px solid var(--panel-border); background: rgba(255, 255, 255, .02); }
+.pl-admin table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.pl-admin td, .pl-admin th { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--line); }
+.pl-admin-match { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.pl-switches { display: flex; align-items: center; gap: 10px; }
+.pl-meta a.pl-draft-btn { color: #fff; text-decoration: none; }

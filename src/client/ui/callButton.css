@@ -1,0 +1,3 @@
+/* Call on a friend's row (ui/callButton.tsx) */
+/* a friend's row on a phone: the icon only, as Message (ui/social.css .fr-msg; Friends.tsx gives it call-row-btn) */
+@media (max-width: 640px) { .call-row-btn .call-btn-label { display: none; } }

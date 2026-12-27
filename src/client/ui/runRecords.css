@@ -1,0 +1,89 @@
+/* run records off the game (runRecords.tsx) */
+.run-records { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; padding: 18px 20px; }
+.run-records-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.run-records-head h2 { margin: 0; }
+.run-tops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.run-top { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); }
+.run-top .k { font-size: 12px; text-transform: none; color: rgba(255,255,255,.6); display: flex; align-items: center; gap: 6px; }
+.run-top .k::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.run-top.wr .k::before { background: #f5c542; }
+.run-top.pb .k::before { background: #6fd0ff; }
+.run-top b { font: 700 24px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.run-top .link { background: none; border: 0; padding: 0; color: var(--accent, #6fd0ff); cursor: pointer; text-align: left; }
+.run-tabs { align-self: flex-start; }
+.run-board td.rank { width: 32px; color: rgba(255,255,255,.55); font-variant-numeric: tabular-nums; }
+.run-board td.time, .world-records td.time { font-variant-numeric: tabular-nums; font-weight: 700; }
+.run-board tr.mine td { background: rgba(111,208,255,.08); }
+.run-board td.when { white-space: nowrap; }
+.run-note { margin: 0; }
+.run-watch { display: flex; flex-direction: column; gap: 8px; }
+.run-watch-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ghost-player { position: relative; width: 100%; aspect-ratio: 16 / 7; border-radius: 12px; overflow: hidden; background: #0b0f18; }
+.ghost-player canvas { width: 100%; height: 100%; display: block; }
+.ghost-clock { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: baseline; padding: 4px 12px; border-radius: 999px; background: rgba(10,14,24,.75); font-variant-numeric: tabular-nums; }
+.ghost-clock b { font: 700 18px/1 var(--display); }
+.world-records { margin-top: 16px; padding: 16px 20px; }
+.world-records th, .world-records td { text-align: left; }
+.world-records h2 { margin: 0 0 8px; }
+@media (max-width: 640px) {
+  .run-tops { grid-template-columns: 1fr; }
+  .run-board td.when { display: none; }
+}
+.daily-go { display: flex; gap: 8px; flex-wrap: wrap; }
+.daily-hero { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+.daily-hero canvas, .daily-hero img { width: 100%; height: auto; border-radius: 10px; }
+.daily-facts { display: flex; flex-direction: column; gap: 2px; }
+.today-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.today-card { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; min-width: 0; }
+.today-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.today-head h2 { margin: 0; }
+/* MapPreview sets its size inline; capped to the card's width, the height follows the map's shape */
+.today-preview { min-width: 0; }
+.today-preview canvas { display: block; max-width: 100%; height: auto !important; border-radius: 10px; }
+.today-facts { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: rgba(255,255,255,.7); }
+.today-facts:empty { display: none; }
+.today-top { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.today-top li { display: flex; justify-content: space-between; gap: 8px; min-width: 0; font-variant-numeric: tabular-nums; }
+.today-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.today-two h5 { margin: 0 0 4px; font-size: 12px; color: rgba(255,255,255,.6); }
+@media (max-width: 760px) { .today-grid { grid-template-columns: 1fr; } }
+/* Today's Courses (pages/Records.tsx Courses; apart from the course card, game/courseCard.css): the built-in gravity courses, a small card each */
+.course-shelf { margin-top: 24px; }
+.course-shelf .section-head h2 { margin: 0; }
+.course-shelf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.course-tile { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; min-width: 0; }
+.course-tile h3 { margin: 0; font-size: 16px; }
+/* every preview in the same box, so the names and buttons line up across a row */
+.course-tile-preview { height: 110px; display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; }
+.course-tile-preview canvas { display: block; max-width: 100%; max-height: 110px; height: auto !important; border-radius: 8px; }
+.course-tile-go { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+.tbe-timed { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.tbe-timed-sizes { display: flex; gap: 10px; flex-wrap: wrap; }
+.tbe-timed-sizes .chk { display: inline-flex; gap: 4px; align-items: center; }
+/* earlier boards, a player's standing (runRecords.tsx) */
+.run-version { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,.7); }
+.run-version select { width: auto; max-width: min(100%, 420px); min-width: 0; }
+.run-old { display: flex; flex-direction: column; gap: 8px; }
+.run-old p { margin: 0; }
+.course-standing .standing-line { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 8px; }
+.standing-rank { font: 700 24px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.standing-sub { margin: 12px 0 6px; font-size: 15px; }
+.standing-how { margin: 10px 0 0; }
+/* /records (pages/Records.tsx RecordsHub): the ranking, the newest first clears beside it (under it on a phone) */
+.rec-hub { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+.rec-rank, .rec-firsts { padding: 16px 18px; min-width: 0; }
+.rec-you { margin: 0 0 10px; }
+.rec-table th, .rec-table td { text-align: left; }
+.rec-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.rec-table td.rank, .rec-table th.rank { width: 36px; color: rgba(255,255,255,.55); font-variant-numeric: tabular-nums; }
+.rec-table tr.mine td { background: rgba(111,208,255,.08); }
+.rec-how { margin: 10px 0 0; }
+.rec-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.rec-empty p { margin: 0; }
+.rec-skel { display: flex; flex-direction: column; gap: 10px; }
+.rec-firsts h2 { margin: 0 0 8px; font-size: 16px; }
+.rec-first-list { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rec-first-list li { display: flex; flex-direction: column; gap: 1px; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 900px) { .rec-hub { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .rec-table .rec-fc { display: none; } }
+.rec-skel-line { height: 14px; border-radius: 6px; background: rgba(255,255,255,.06); }

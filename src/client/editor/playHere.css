@@ -1,0 +1,40 @@
+/* ---------- Play here (editor/playHere.tsx) ---------- */
+/* The editor stays laid out underneath (so its zoom and scroll never move) but can't be seen or clicked. */
+.tbe.playing > :not(.tbe-top):not(.ph-stage) { visibility: hidden; pointer-events: none; }
+.tbe.playing .tbe-coach { display: none; }
+.tbe.playing .tbe-actions, .tbe.playing .tbe-menus { display: none; }
+.tbe.playing .tbe-title { min-width: 0; flex: 1 1 auto; pointer-events: none; }
+.tbe.playing .tbe-title .tbe-name { border-color: transparent; }
+
+/* the game fills everything under the top bar */
+.ph-stage { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; overflow: hidden; background: #070a12; }
+.ph-stage .play { position: absolute; inset: 0; }
+/* leaving goes through the strip, never off the editor page */
+.ph-stage button[title='Leave'] { display: none; }
+
+/* the strip in the top bar, in place of the editing buttons */
+.ph-strip { display: flex; align-items: center; gap: 6px; flex: none; margin-left: auto; }
+.ph-strip > .btn { flex: none; white-space: nowrap; }
+.ph-live { display: inline-flex; align-items: center; gap: 7px; padding: 0 6px 0 2px; font: 700 13px/1 var(--body); color: var(--ink2); white-space: nowrap; }
+.ph-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(79, 214, 138, .18); animation: ph-pulse 1.6s ease-in-out infinite; }
+@keyframes ph-pulse { 50% { box-shadow: 0 0 0 6px rgba(79, 214, 138, 0); } }
+.ph-bots { position: relative; display: inline-flex; }
+.ph-bots > .btn.on { border-color: rgba(79, 214, 138, .45); color: var(--ink); }
+.ph-bots-menu { right: 0; left: auto; min-width: 170px; }
+.ph-check { width: 14px; display: inline-flex; color: var(--green); }
+
+@media (max-width: 760px) {
+  .ph-strip .ph-lbl { display: none; }
+  .ph-strip > .btn, .ph-bots > .btn { padding: 0 10px; }
+}
+@media (max-width: 420px) {
+  .ph-live { font-size: 0; gap: 0; padding: 0 4px; }
+  /* (a phone pinches to zoom: no room for Fit) */
+  .ph-strip > [data-testid=play-fit] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ph-live i { animation: none; } }
+/* your team while playing here */
+.ph-team { display: inline-flex; padding: 3px; gap: 2px; border-radius: 10px; border: 1px solid var(--line2); background: rgba(6, 9, 18, 0.55); flex: none; }
+.ph-team button { height: 26px; padding: 0 10px; border: 0; border-radius: 7px; background: none; color: var(--ink2); font: 700 12.5px var(--body); cursor: pointer; }
+.ph-team .ph-team-red.on { background: rgba(255, 77, 109, 0.22); color: #ff8fa2; }
+.ph-team .ph-team-blue.on { background: rgba(63, 167, 255, 0.22); color: #8ccaff; }

@@ -1,0 +1,96 @@
+/* The 3D camera widget (CamWidget.tsx): under the minimap on the right (.v3d-minimap: top 78px, 168px tall), out of
+   the way of the score, chat, powerups and the Keys overlay. Dim until hovered; the hint fades on its own. */
+.cam-w {
+  position: absolute; right: 14px; top: 258px; z-index: 3; width: 168px;
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px; pointer-events: none; user-select: none;
+}
+.cam-panel {
+  display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 6px 8px; border-radius: 14px;
+  background: rgba(8, 11, 19, 0.8); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(4px);
+  pointer-events: auto; opacity: 0.72; transition: opacity 0.2s;
+}
+.cam-w:hover .cam-panel { opacity: 1; }
+.cam-dial { position: relative; width: 60px; height: 60px; flex: none; }
+.cam-dial.pad { width: 76px; height: 76px; }
+.cam-dial svg { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
+.cam-dial:not(.pad) svg { inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); }
+.cam-ring { fill: rgba(255, 255, 255, 0.04); stroke: rgba(255, 255, 255, 0.22); stroke-width: 1.5; }
+.cam-n { fill: var(--muted); font: 800 8.5px/1 var(--body); text-anchor: middle; }
+.cam-cone { fill: rgba(255, 210, 63, 0.32); stroke: #ffd23f; stroke-width: 1.2; stroke-linejoin: round; }
+.cam-eye { fill: #ffd23f; }
+.cam-arrow {
+  position: absolute; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 6px; display: grid; place-items: center;
+  background: transparent; color: var(--ink2); font-size: 10px; line-height: 1; cursor: pointer;
+}
+.cam-arrow:hover { background: rgba(255, 255, 255, 0.1); color: var(--ink); }
+.cam-arrow:active { background: rgba(255, 210, 63, 0.25); color: #fff; }
+.cam-arrow.l { left: -6px; top: 28px; }
+.cam-arrow.r { right: -6px; top: 28px; }
+.cam-arrow.u { top: -6px; left: 28px; }
+.cam-arrow.d { bottom: -6px; left: 28px; }
+.cam-tilt { width: 38px; height: 38px; flex: none; }
+.cam-floor { stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.5; stroke-linecap: round; }
+.cam-arc { fill: none; stroke: rgba(255, 255, 255, 0.2); stroke-width: 1.2; stroke-dasharray: 2 2.5; }
+.cam-ray { stroke: rgba(255, 210, 63, 0.7); stroke-width: 1.2; stroke-dasharray: 3 2; }
+.cam-btns { display: flex; flex-direction: column; gap: 3px; flex: none; }
+.cam-btns button {
+  width: 24px; height: 22px; padding: 0; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(35, 46, 76, 0.6); color: var(--ink); font: 700 13px/1 var(--body); cursor: pointer;
+}
+.cam-btns button:hover { background: rgba(55, 70, 110, 0.85); }
+.cam-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; min-width: 0; }
+.cam-label { font: 700 10.5px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.cam-chip {
+  padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.04);
+  color: var(--ink2); font: 600 12px/1 var(--body); white-space: nowrap; cursor: pointer;
+}
+.cam-chip:hover { color: var(--ink); border-color: rgba(255, 255, 255, 0.28); }
+.cam-chip.on { color: #0a0e18; background: #ffd23f; border-color: #ffd23f; }
+.cam-hint, .esc-box {
+  align-self: flex-end; padding: 6px 10px; border-radius: 10px; background: rgba(8, 11, 19, 0.72);
+  font-size: 11.5px; line-height: 1.35; color: var(--ink2); text-align: right; transition: opacity 0.6s; opacity: 1;
+}
+.cam-hint.off { opacity: 0; }
+.cam-part { display: block; white-space: nowrap; }
+.cam-hint kbd, .esc-box kbd {
+  display: inline-grid; place-items: center; min-width: 16px; height: 16px; padding: 0 4px; margin-right: 2px; border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14); border-bottom-width: 2px; background: rgba(35, 46, 76, 0.75);
+  font: 800 10px/1 var(--body); color: var(--ink); vertical-align: 1px;
+}
+/* hint only: just the line, where the widget would be */
+.cam-w.hint-only { width: auto; }
+/* mouse look's aim: the middle of the screen */
+.cam-cross {
+  position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; z-index: 3; pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)) center / 2px 14px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)) center / 14px 2px no-repeat;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8));
+}
+/* replays: the player list sits over the minimap's corner, so the widget goes above the controls bar, hint on top */
+.rv .cam-w { top: auto; bottom: 62px; flex-direction: column-reverse; }
+/* phones and tablets: no mouse to turn the camera with */
+@media (hover: none), (max-width: 640px) { .cam-w { display: none; } }
+/* Free camera: the tilt gauge over the mouse look switch */
+.cam-mid { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: none; }
+.cam-look {
+  width: 30px; height: 20px; padding: 0; border-radius: 999px; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.04); color: var(--ink2);
+}
+.cam-look:hover { color: var(--ink); border-color: rgba(255, 255, 255, 0.28); }
+.cam-look.on { color: #0a0e18; background: #ffd23f; border-color: #ffd23f; }
+/* mouse look's tilt: the free camera's gauge steps it (presets ticked on the arc, solid while held); Third person's chip */
+.cam-tilt.pick { cursor: pointer; border-radius: 8px; }
+.cam-tilt.pick:hover { background: rgba(255, 255, 255, 0.08); }
+.cam-tick { stroke: rgba(255, 255, 255, 0.38); stroke-width: 1.4; stroke-linecap: round; }
+.cam-tick.on { stroke: #ffd23f; }
+.cam-tilt.held .cam-ray { stroke-dasharray: none; stroke: #ffd23f; }
+.cam-tiltchip { padding: 4px 9px; font-size: 11.5px; }
+/* "Esc shows your cursor" (game/escHint.tsx): the camera hint's look, just over the score bar, fading out */
+.esc-hint {
+  position: absolute; left: 50%; bottom: 13%; z-index: 3; transform: translateX(-50%); pointer-events: none; user-select: none;
+  transition: opacity 0.6s; opacity: 1;
+}
+.esc-hint .esc-box { font-size: 12.5px; padding: 7px 12px; text-align: center; }
+.esc-hint.off { opacity: 0; }
+@media (hover: none), (max-width: 640px) { .esc-hint { display: none; } }

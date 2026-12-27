@@ -1,0 +1,13 @@
+node_modules/
+dist/
+data/
+target/
+.wrangler/
+.vite-cache/
+.cache/
+*.log
+.DS_Store
+.env*
+src/server/room_rs.*
+src/server/brain_rs.*
+src/server/limits.private.json

@@ -1,0 +1,53 @@
+/* Joiner settings (ui/joinerSheet.tsx), under the Server chip */
+.joiner { position: fixed; z-index: 400; width: 380px; overflow-y: auto; max-width: calc(100vw - 24px); display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(12, 16, 28, 0.98); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5); text-align: left; outline: none; }
+.joiner-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.joiner-head b { font: 700 15px var(--display); }
+.joiner-sec { display: flex; flex-direction: column; gap: 2px; }
+.joiner-sec h4 { margin: 0 0 4px; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.joiner-row { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 8px; font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.joiner-row:hover { background: rgba(255, 255, 255, 0.05); }
+.joiner-name { white-space: nowrap; min-width: 0; }
+/* (the counts beside it: a long second line wraps instead of pushing the ping out of the sheet) */
+.joiner-name .joiner-where { white-space: normal; }
+.joiner-row input { margin: 0; accent-color: var(--yellow); width: 15px; height: 15px; }
+.joiner-count { font-size: 12px; font-weight: 600; color: var(--ink2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.joiner-ms { font-size: 12px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 44px; text-align: right; white-space: nowrap; }
+.joiner-about { align-self: flex-start; font-size: 12.5px; font-weight: 600; color: var(--ink2); }
+.joiner-links { display: flex; gap: 14px; }
+.joiner-count { text-align: right; }
+/* (a region with our own servers: its city and Dedicated under its name, its capacity under its games) */
+.joiner-where { display: block; font-size: 12px; font-weight: 600; color: var(--ink2); }
+.joiner-box { display: block; color: var(--ink2); }
+.joiner-box.down { color: #ff8098; }
+.joiner-muted { margin: 4px 6px 0; font-size: 12px; color: var(--muted); }
+.joiner-note { margin: -4px 0 0; }
+/* While you wait: the order (ui/joinerSheet.tsx), a number, the item, up and down */
+.joiner-order { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.joiner-step { grid-template-columns: 18px 1fr auto; cursor: default; }
+.joiner-step.off .joiner-name { color: var(--muted); }
+.joiner-n { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.07); color: var(--ink2); font-size: 11px; font-weight: 800; }
+.joiner-moves { display: inline-flex; gap: 2px; }
+.joiner-move { width: 24px; height: 24px; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 6px; background: none; color: var(--ink2); cursor: pointer; }
+.joiner-move:hover:not(:disabled) { color: var(--ink); border-color: var(--line2); }
+.joiner-move:disabled { opacity: .3; cursor: default; }
+/* the game's connection at the top, from a game's corner (ui/netServer.tsx) */
+.net-conn { padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.net-conn-row { display: flex; justify-content: space-between; gap: 12px; padding: 2px 6px; font-size: 12.5px; color: var(--ink2); }
+.net-conn-row b { color: var(--ink); font-weight: 650; text-align: right; }
+/* the Connection choice (ui/netServer.tsx): two equal buttons under the lines, the one in use pressed */
+.net-conn-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px 6px 0; }
+.net-conn-pick.three { grid-template-columns: auto 1fr 1fr; }
+.net-conn-pick .btn { min-height: 30px; padding: 4px 8px; font-size: 12.5px; white-space: nowrap; }
+.net-conn-pick .btn.on { border-color: var(--accent, var(--yellow)); color: var(--ink); cursor: default; }
+.net-conn-pick .btn small { font-weight: 500; opacity: .75; }
+/* the Regions heading names the game its counts are for */
+.joiner-h-counts { display: flex; justify-content: space-between; gap: 8px; }
+.joiner-h-counts span { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 11.5px; }
+/* the Casual joiner's region rows (JOINER2_LIVE, ui/joinerPanel.tsx): name, In line, Ranked, Playing, ping */
+[data-j2] .joiner-row { grid-template-columns: 18px minmax(0, 1fr) 44px 48px 48px 48px; }
+[data-j2] .joiner-j2-head { cursor: default; font-size: 11.5px; font-weight: 700; color: var(--muted); padding-top: 0; padding-bottom: 0; }
+[data-j2] .joiner-j2-head:hover { background: none; }
+[data-j2] .joiner-j2-head .joiner-name { grid-column: 2; }
+.joiner-j2-n { font-size: 12.5px; font-weight: 700; color: var(--ink2); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+[data-j2] .joiner-j2-head .joiner-j2-n, [data-j2] .joiner-j2-head .joiner-ms { font-size: 11.5px; color: var(--muted); }
+[data-j2] .joiner-row > .joiner-name:nth-child(2):last-child { grid-column: 2 / -1; }

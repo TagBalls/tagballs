@@ -1,0 +1,29 @@
+/* File > Export (ExportMenu.tsx): a small dialog. Format cards, then the file, then Export. */
+.tbe-modal.tbx-dialog { width: min(480px, 100%); display: grid; gap: 14px; padding: 22px 22px 18px; }
+.tbx-dialog h2 { margin: 0; font-size: 20px; }
+.tbx-sub { margin: -10px 0 0; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 40px; }
+.tbx-fmts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tbx-fmt { display: grid; gap: 4px; align-content: start; min-height: 74px; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line2); background: rgba(255, 255, 255, 0.03); color: var(--ink2); text-align: left; cursor: pointer; font: 500 12.5px/1.4 var(--body); transition: border-color .12s, background .12s; }
+.tbx-fmt b { color: var(--ink); font-size: 14px; font-weight: 700; }
+.tbx-fmt:hover:not(:disabled) { border-color: rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.05); }
+.tbx-fmt.on { border-color: rgba(255, 210, 63, 0.7); background: rgba(255, 210, 63, 0.07); }
+.tbx-fmt.on b { color: var(--yellow); }
+.tbx-fmt:disabled { opacity: .45; cursor: not-allowed; }
+.tbx-badge { margin-top: -6px; }
+.tbx-files { display: grid; gap: 4px; }
+.tbx-file { display: grid; grid-template-columns: 18px 104px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid transparent; background: rgba(255, 255, 255, 0.03); color: var(--ink2); font-size: 12.5px; cursor: pointer; }
+.tbx-file:hover { background: rgba(255, 255, 255, 0.06); }
+.tbx-file.on { border-color: rgba(255, 210, 63, 0.45); background: rgba(255, 210, 63, 0.06); }
+.tbx-file input { width: 15px; height: 15px; margin: 0; accent-color: var(--yellow); }
+.tbx-file b { color: var(--ink); font-size: 13px; font-weight: 700; }
+.tbx-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 4px; border-top: 1px solid var(--line); padding-top: 14px; }
+.tbx-sites { display: flex; gap: 4px; flex-wrap: wrap; }
+.tbx-sites .btn { gap: 4px; padding: 0 8px; }
+.tbx-grow { flex: 1; }
+.tbx-err, .tbx-note { margin: 0; line-height: 1.45; }
+.tbx-incompat { margin: -4px 0 0; padding: 10px 12px; border-radius: 10px; background: rgba(255, 90, 90, 0.07); color: var(--ink2); font-size: 12.5px; line-height: 1.45; }
+.tbx-incompat b { display: block; color: var(--red-ink); margin-bottom: 2px; }
+.tbx-incompat ul { margin: 0; padding-left: 16px; }
+.tbx-back { z-index: 400; }
+@media (max-width: 480px) { .tbx-fmts { grid-template-columns: 1fr; } .tbx-file { grid-template-columns: 18px 92px minmax(0, 1fr); } }
+.tbe-tp-line { display: flex; margin-bottom: 10px; }

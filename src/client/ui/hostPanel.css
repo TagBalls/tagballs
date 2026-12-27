@@ -1,0 +1,19 @@
+/* the host's in-game controls (ui/hostPanel.tsx) */
+/* (in the row under the corner's readout, ui/hostDock.tsx; it used to sit 76 px down on its own, a fixed place that
+   left a gap under the corner) */
+.host-pill { display: inline-flex; align-items: center; gap: 6px; height: 34px; box-sizing: border-box; padding: 0 12px; border-radius: 999px; font-weight: 700; font-size: 13px; color: var(--ink); background: rgba(10, 14, 24, 0.9); border: 1px solid var(--line); backdrop-filter: blur(8px); cursor: pointer; }
+.host-pill:hover { border-color: var(--line2); }
+.host-panel { position: absolute; top: 0; right: 0; z-index: 7; width: min(420px, calc(100vw - 28px)); max-height: calc(100vh - 160px); overflow: auto; padding: 14px 16px 16px; border-radius: 16px; background: rgba(10, 14, 24, 0.96); border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; gap: 12px; }
+.hp-top { display: flex; align-items: center; justify-content: space-between; }
+.hp-top h3 { margin: 0; font-size: 16px; }
+.hp-sec { display: flex; flex-direction: column; gap: 8px; }
+.hp-k { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.hp-map { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.hp-map .btn { margin-left: auto; }
+.hp-picks { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.hp-picks > .muted { min-width: 64px; }
+.hp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+.hp-f { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--muted); }
+.hp-f select { height: auto; min-height: 36px; padding: 6px 10px; }
+.hp-actions { display: flex; gap: 8px; }
+.hp-actions .btn { flex: 1; }

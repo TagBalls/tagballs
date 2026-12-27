@@ -1,0 +1,8 @@
+:root:not(:lang(en)) .tbe-tabs.has-tool { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+:root:not(:lang(en)) .tbe-tabs.has-tool button > span { white-space: normal; text-overflow: clip; overflow-wrap: break-word; hyphens: auto; line-height: 1.05; font-size: 11px; text-align: center; }
+/* (no weight: a control placed on its own keeps its position) */
+:where(.has-row-link) :where(button, a:not(.row-link), input, select, label, .row-above) { position: relative; z-index: 1; }
+.tile-icon { width: 28px; height: 28px; border-radius: 7px; flex: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06); }
+
+
+.menu-new-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-left: auto; }

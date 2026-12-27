@@ -1,0 +1,71 @@
+/* The editor's usability pass: the History list, the Test button, the tool panels docked in the
+   side panel, the Recent row, toasts out of the way of the layer bar, a status bar that never overlaps.
+   Loaded after editor.css, so same-specificity rules here win. */
+
+/* toasts sit over the bottom of the map, above the selection bar, not on the layer bar at the top */
+.tbe-toast { top: auto; bottom: 62px; }
+.tbe-coach-float ~ .tbe-toast { bottom: 62px; }
+
+/* status bar: the position and tile name in a fixed width (ellipsis), so hovering never moves the chips after it */
+.tbe-pos { flex: none; width: 176px; min-width: 0; max-width: none; overflow: hidden; text-overflow: ellipsis; }
+
+/* History: a list under the clock beside Undo and Redo */
+.tbe-hist-box { display: flex; }
+.tbe-history { left: auto; right: -2px; min-width: 260px; max-height: min(70vh, 520px); }
+.tbe-history ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.tbe-history .tbe-menu-item { padding: 7px 10px; font-size: 13px; }
+.tbe-history .tbe-menu-item small { margin-left: auto; padding-left: 12px; color: var(--muted); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.tbe-history li.on .tbe-menu-item { background: rgba(255, 210, 63, 0.12); color: var(--yellow); }
+.tbe-history li.on .tbe-menu-item small { color: var(--yellow); }
+.tbe-history li.ahead .tbe-menu-item { opacity: .45; }
+.tbe-history li.ahead .tbe-menu-item:hover { opacity: .8; }
+.tbe-history-none { margin: 4px 10px 8px; }
+.tbe-ibtn.on { background: rgba(255, 255, 255, 0.08); color: var(--ink); }
+
+/* Test: the one-click way into Play here */
+.tbe-testbtn { gap: 6px; }
+.tbe-testbtn.on { border-color: rgba(255, 210, 63, 0.6); color: var(--yellow); }
+
+/* the placing tools' panels, in the side panel's Tool tab (Editor.tsx toolDocked) */
+.tbe-tooldock { flex: none; max-height: 62%; overflow-y: auto; overscroll-behavior: contain; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+.tbe-tooldock .cad-panel { position: static; width: auto; max-height: none; overflow: visible; padding: 12px 14px 14px; gap: 10px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.tbe-tooldock .cad-head { position: static; margin: 0; padding: 0 0 10px; border-radius: 0; background: transparent; }
+.tbe-tooldock .cad-panel { overflow-x: hidden; }
+.tbe-tooldock .seg, .tbe-tooldock .cad-seg { flex-wrap: wrap; row-gap: 2px; }
+
+/* the Map tab's tags: one line until opened */
+.tbe-tags-fold > summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; padding: 6px 0; font-weight: 700; font-size: 13px; color: var(--ink2); }
+.tbe-tags-fold > summary::-webkit-details-marker { display: none; }
+.tbe-tags-fold > summary::after { content: ''; margin-left: auto; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s; }
+.tbe-tags-fold[open] > summary::after { transform: rotate(45deg); }
+.tbe-tags-fold > summary .muted { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.tbe-tags-fold .ed-tags-k { display: none; }
+.tbe-tags-fold { margin-bottom: 6px; }
+
+/* the palette's Recent row */
+.tbe-recent { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; }
+.tbe-recent.off { visibility: hidden; }
+.tbe-cardin { display: flow-root; }
+.tbe-recent-tile { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid transparent; border-radius: 9px; background: rgba(6, 9, 18, 0.5); cursor: pointer; }
+.tbe-recent-tile:hover { border-color: var(--line2); background: rgba(255, 255, 255, 0.05); }
+.tbe-recent-tile.on { border-color: rgba(255, 210, 63, 0.7); }
+
+/* the palette folded to a strip while a tool with its own picker is up (Editor.tsx palFolded; desktop only) */
+.tbe-palfold { display: none; }
+@media (min-width: 901px) {
+  .tbe.pal-folded { grid-template-columns: 52px 40px minmax(0, 1fr) 296px; }
+  .tbe.pal-folded.panel-off { grid-template-columns: 52px 40px minmax(0, 1fr) 0; }
+  .tbe.pal-folded .tbe-palette { padding: 8px 4px 0; }
+  .tbe.pal-folded .tbe-palette > :not(.tbe-palfold) { display: none; }
+  .tbe.pal-folded .tbe-palfold { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 32px; padding: 10px 0; border: 1px solid var(--line); border-radius: 10px; background: rgba(6, 9, 18, 0.5); color: var(--ink2); font: 700 12px var(--body); cursor: pointer; }
+  .tbe.pal-folded .tbe-palfold:hover { color: var(--ink); border-color: var(--line2); }
+  .tbe.pal-folded .tbe-palfold span { writing-mode: vertical-rl; }
+}
+@media (min-width: 901px) and (max-width: 1280px) {
+  .tbe.pal-folded { grid-template-columns: 52px 40px minmax(0, 1fr) 272px; }
+  .tbe.pal-folded.panel-off { grid-template-columns: 52px 40px minmax(0, 1fr) 0; }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .tbe.pal-folded { grid-template-columns: 52px 40px minmax(0, 1fr) 264px; }
+  .tbe.pal-folded.panel-off { grid-template-columns: 52px 40px minmax(0, 1fr) 0; }
+}

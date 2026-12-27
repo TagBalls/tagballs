@@ -1,0 +1,186 @@
+/* voice chat (ui/voiceHud.tsx, ui/voiceSettings.tsx) */
+.voice-hud { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+.voice-pill {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; box-sizing: border-box; padding: 0 3px; border-radius: 999px;
+  background: rgba(8,11,19,.62); backdrop-filter: blur(4px); color: var(--ink2); font: 700 12px/1 var(--body);
+  border: 1px solid rgba(255,255,255,.08); white-space: nowrap; transition: background .12s, color .12s, border-color .12s;
+}
+.voice-pill .voice-label { padding: 0 2px; }
+.voice-pill > .ico:first-child { margin: 0 2px 0 6px; flex: none; }
+.voice-pill.talking { color: #0b1a12; background: #5cf096; border-color: #5cf096; }
+.voice-pill.listen { color: var(--ink2); }
+.voice-pill.alone { border-style: dashed; border-color: rgba(255,255,255,.22); }
+.voice-pill.talking.alone { border-color: rgba(11,26,18,.55); }
+/* voices held until a key or click (the autoplay rule) */
+.voice-pill.locked { color: #2a1d00; background: #ffd166; border-color: #ffd166; border-style: solid; }
+.voice-pill.err { color: #ffb4b4; border-color: rgba(255,120,120,.35); padding-right: 12px; }
+.voice-muteall, .voice-self {
+  display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; box-sizing: border-box; padding: 0; margin: 0;
+  border-radius: 50%; border: 0; cursor: pointer; color: inherit; font: inherit; line-height: 0;
+}
+.voice-muteall { background: rgba(255,255,255,.08); }
+.voice-muteall:hover { background: rgba(255,255,255,.16); }
+.voice-muteall.on { background: rgba(255,120,120,.22); color: #ffc2c2; }
+.voice-pill.talking .voice-muteall { background: rgba(0,0,0,.12); }
+/* your own mic: the pill's mic icon is the mute button */
+.voice-self { background: none; }
+.voice-self:hover { background: rgba(255,255,255,.12); }
+.voice-pill.self-muted { color: #ffb4b4; border-color: rgba(255,120,120,.45); }
+.voice-pill.self-muted .voice-self { background: rgba(255,120,120,.22); color: #ffc2c2; }
+/* quick mutes on a scoreboard row (ui/IgnoreButton.tsx, ui/voiceMute.tsx) */
+.sb-who-in .ign-mini, .sb-who-in .voice-mute-mini { flex: none; }
+.voice-peers {
+  position: absolute; top: calc(100% + 6px); left: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  pointer-events: none;
+}
+.voice-peer {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+  background: rgba(8,11,19,.55); color: var(--ink2); font: 600 11.5px/1.2 var(--body);
+}
+.voice-peer i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.28); transition: background .1s, box-shadow .1s; }
+.voice-peer.speaking { color: #0b1a12; background: #5cf096; }
+.voice-peer.speaking .ico { flex: none; }
+.voice-peer.you { background: rgba(92,240,150,.22); color: var(--ink); }
+.voice-peer.speaking i { background: #5cf096; box-shadow: 0 0 0 3px rgba(92,240,150,.25); }
+.voice-peer.wait { opacity: .65; }
+.voice-peer.muted { opacity: .6; }
+.voice-peer.failed { color: #ffc2c2; background: rgba(60,14,18,.7); }
+.voice-peer.voice-fo { margin-top: 4px; opacity: .85; }
+
+/* channels: the picker in the pill, and the tag by a speaker */
+.voice-chs { display: inline-flex; gap: 2px; padding: 2px; border-radius: 999px; background: rgba(255,255,255,.07); }
+.voice-ch {
+  height: 20px; padding: 0 8px; border: 0; border-radius: 999px; background: none; color: inherit; cursor: pointer;
+  font: 700 11px/20px var(--body); opacity: .7;
+}
+.voice-ch:hover { opacity: 1; background: rgba(255,255,255,.08); }
+.voice-ch.on { opacity: 1; background: rgba(255,255,255,.9); color: #0b1220; }
+.voice-ch.only { opacity: 1; cursor: default; background: rgba(255,255,255,.1); }
+.voice-pill.talking .voice-chs { background: rgba(0,0,0,.12); }
+.voice-pill.talking .voice-ch.on { background: #0b1a12; color: #5cf096; }
+.voice-pill.talking .voice-ch:not(.on) { display: none; }
+.voice-tag { padding: 1px 6px; border-radius: 999px; font: 800 9.5px/1.4 var(--body); letter-spacing: .04em; text-transform: uppercase; background: rgba(0,0,0,.18); }
+.voice-tag.c-call { background: #7ee0c3; color: #062a20; }
+.voice-tag.c-group { background: #b69cff; color: #1b0f3a; }
+.voice-tag.c-team { background: #5cf096; color: #0b1a12; }
+.voice-tag.c-all { background: #ffb35c; color: #2a1600; }
+.voice-peer.you .voice-tag { background: rgba(255,255,255,.14); }
+/* the channel you're on, always shown in its colour (Team green, All amber, Group violet, Nearby blue); in a game it's
+   a button that switches Team and All (ui/voiceHud.tsx ChannelPick) */
+.voice-ch.c-team { color: #5cf096; }
+.voice-ch.c-group { color: #b69cff; }
+.voice-ch.c-nearby { color: #7fd4ff; }
+.voice-ch.pick { opacity: 1; background: rgba(255,255,255,.1); }
+.voice-ch.pick:hover { background: rgba(255,255,255,.18); }
+.voice-ch.c-all, .voice-ch.pick.c-all:hover { background: #ffb35c; color: #2a1600; }
+.voice-pill.talking .voice-ch.only, .voice-pill.talking .voice-ch.pick { display: inline-block; background: #0b1a12; }
+.voice-pill.talking .voice-ch.c-team { color: #5cf096; }
+/* talking on All: the pill in All's amber */
+.voice-pill.talking.ch-all { color: #2a1600; background: #ffb35c; border-color: #ffb35c; }
+.voice-pill.talking.ch-all .voice-ch.c-all { background: #2a1600; color: #ffb35c; }
+
+/* (the mark beside a name while they talk: ui/voiceNav.css, light, as the chat panel's group carries it) */
+.sb-spec-who { display: inline-flex; align-items: center; }
+/* read out, not shown: who's talking on the group page (ui/voiceHud.tsx GroupVoicePill) */
+.voice-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* the group page's pill, under its chat heading */
+.grp-voice { margin: 0 0 8px; gap: 6px; }
+.grp-voice .voice-peer.failed { position: static; }
+
+/* Settings > Voice */
+.voice-set .voice-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.voice-set .voice-row > * { min-width: 0; }
+.voice-set .voice-row select { max-width: 100%; }
+.voice-set .voice-row > span small { display: block; color: var(--ink3, #8a95ad); font-weight: 500; margin-top: 2px; }
+.voice-set select { max-width: 260px; }
+.voice-meter { position: relative; height: 8px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; width: 220px; max-width: 100%; }
+.voice-meter b { position: absolute; inset: 0 auto 0 0; background: #5cf096; border-radius: inherit; transition: width .06s linear; }
+.voice-meter i { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink); opacity: .8; }
+.voice-note { margin: 10px 0 0; }
+.voice-muted-list { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.voice-err { color: #ffb4b4; }
+.voice-set .binds { margin-top: 4px; }
+@media (max-width: 640px) { .voice-set .voice-row { grid-template-columns: 1fr; } }
+/* the push to talk key: just the two keycaps (the row's own label repeats the heading) */
+.voice-key .binds { width: auto; }
+.voice-key .bind-row { grid-template-columns: repeat(2, 120px); border: 0; padding: 0; }
+.voice-key .bind-row > span:first-child { display: none; }
+.voice-esc-mic select { max-width: 220px; min-width: 0; }
+.voice-set .voice-row.first { border-top: 0; padding-top: 6px; }
+.voice-meter-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.voice-meter-row select { min-width: 0; }
+
+/* the pill's microphone menu (ui/voiceHud.tsx MicMenu) */
+.voice-pill { position: relative; }
+.voice-menu {
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 5; min-width: 260px; max-width: 340px; padding: 10px; border-radius: 14px;
+  background: rgba(10, 14, 24, .96); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  color: var(--ink); font: 500 13px/1.3 var(--body); display: flex; flex-direction: column; gap: 4px; white-space: normal; cursor: default;
+}
+.voice-menu-meter { display: flex; align-items: center; gap: 8px; padding: 2px 4px 8px; }
+.voice-menu-meter .voice-meter { width: 100%; }
+.voice-menu-opt { display: flex; align-items: center; gap: 8px; padding: 6px 6px; border-radius: 8px; cursor: pointer; }
+.voice-menu-opt:hover { background: rgba(255,255,255,.07); }
+.voice-menu-opt.on { color: #5cf096; }
+.voice-menu-opt input { margin: 0; accent-color: #5cf096; }
+.voice-menu-mute { margin-top: 4px; border-top: 1px solid rgba(255,255,255,.08); padding-top: 10px; border-radius: 0 0 8px 8px; }
+.voice-menu-link { padding: 6px; font-size: 12px; color: var(--ink2); text-decoration: none; }
+.voice-menu-link:hover { color: var(--ink); }
+.voice-pill.talking .voice-menu, .voice-pill.self-muted .voice-menu { color: var(--ink); }
+
+/* the voice panel (ui/voicePanel.tsx): from the top bar's mic (right aligned under it) or the pill's */
+.vp { min-width: 280px; max-width: 320px; gap: 8px; }
+.vp-nav { left: auto; right: 0; z-index: 60; }
+/* (a phone: the top bar's mic is not at the right edge, so the panel is pinned to the screen's sides, under the bar) */
+@media (max-width: 640px) { .vp-nav { position: fixed; top: 58px; left: 16px; right: 16px; min-width: 0; max-width: none; max-height: calc(100dvh - 150px); overflow-y: auto; } }
+.vp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 4px 4px; font-weight: 700; }
+.vp-toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4px; }
+.vp-people { list-style: none; margin: 0; padding: 6px 0 0; border-top: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; gap: 2px; max-height: 220px; overflow-y: auto; }
+.vp-person { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 8px; }
+.vp-person.muted { opacity: .55; }
+.vp-av { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; flex: none; font: 800 11px/1 var(--body); background: rgba(255,255,255,.12); color: var(--ink); }
+.vp-person.talking .vp-av { background: #5cf096; color: #0b1a12; box-shadow: 0 0 0 2px rgba(92,240,150,.3); }
+.vp-person.talking .vp-av.c-group { background: #b69cff; color: #1b0f3a; }
+.vp-person.talking .vp-av.c-nearby { background: #7fd4ff; color: #04212e; }
+.vp-person.talking .vp-av.c-all { background: #ffb35c; color: #2a1600; }
+.vp-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; }
+.vp-mute { flex: none; height: 24px; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: none; color: var(--ink2); font: 700 11px/1 var(--body); cursor: pointer; }
+.vp-mute:hover { color: var(--ink); border-color: rgba(255,255,255,.3); }
+.vp-mute.on { color: #ffc2c2; border-color: rgba(255,120,120,.4); background: rgba(255,120,120,.1); }
+.vp-mic { border-top: 1px solid rgba(255,255,255,.08); padding-top: 8px; display: flex; flex-direction: column; gap: 2px; }
+.voice-tag.c-nearby { background: #7fd4ff; color: #04212e; }
+/* a guest's mic place in the pill (ui/voiceHud.tsx Pill): listening, a small link to sign in to talk */
+.voice-signin-talk {
+  display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 999px;
+  border: 1px dashed rgba(255,255,255,.2); color: var(--ink2); font: 600 11px/1 var(--body); white-space: nowrap; text-decoration: none;
+}
+.voice-signin-talk:hover { color: var(--ink); border-color: rgba(255,255,255,.36); }
+/* the badge's middle (ui/voiceHud.tsx Pill): its words and channel, a button that opens the voice panel */
+.voice-body { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 2px; border: 0; border-radius: 999px; background: none; color: inherit; font: inherit; cursor: pointer; min-width: 0; }
+.voice-body:hover { background: rgba(255,255,255,.06); }
+.voice-pill.talking .voice-body:hover { background: rgba(0,0,0,.08); }
+.voice-body:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+/* voice off: one small badge that turns it back on */
+.voice-off {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; box-sizing: border-box; padding: 0 12px 0 10px; border-radius: 999px;
+  border: 1px dashed rgba(255,255,255,.18); background: rgba(8,11,19,.62); color: var(--ink2); font: 700 12px/1 var(--body); cursor: pointer;
+}
+.voice-off:hover { color: var(--ink); border-color: rgba(255,255,255,.32); }
+/* the panel's switches: voice on, the channel, how you talk, the output and the volume */
+.vp-on { font-weight: 700; }
+.vp-ch-pick { border: 0; cursor: pointer; }
+.vp-mode { width: 100%; }
+/* a guest's mic: locked, a sign-in link (ui/voicePanel.tsx) */
+.vp-locked {
+  display: flex; align-items: center; justify-content: center; gap: 6px; height: 30px; border-radius: 999px;
+  border: 1px dashed rgba(255,255,255,.2); color: var(--ink2); font: 600 12px/1 var(--body); text-decoration: none;
+}
+.vp-locked:hover { color: var(--ink); border-color: rgba(255,255,255,.36); }
+.vp-mode button { flex: 1; }
+.vp-out select { width: 100%; }
+.vp-vol { display: flex; align-items: center; gap: 10px; padding: 4px 6px; font-size: 12.5px; color: var(--ink2); }
+.vp-vol input { flex: 1; }
+
+/* (fxTiers.ts hud.voiceRing: kept solid with the page's effects off) */
+body.fx-off span.grp-av.voice-talking { box-shadow: 0 0 0 2px #5cf096 !important; }

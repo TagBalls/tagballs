@@ -1,0 +1,98 @@
+/* The Maps page's Featured place (ui/mapsFeatured.tsx), on the Store's measures (ui/storeMerch.css): a 236 px bento of a
+   hero and a 296 px column, a row of short cards, then rows of map cards. Every box is sized before its answer comes. */
+.mf-place { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.mf-eyebrow { font: 800 11px/1.2 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.mf-week { --t1: #4fd68a; --t2: #3fa7ff; --t3: #12402c; }
+.mf-new { --t1: #3fa7ff; --t2: #a880ff; --t3: #142a52; }
+.mf-played { --t1: #ff8c42; --t2: #ffc93c; --t3: #4a2412; }
+.mf-pick { --t1: #ffc93c; --t2: #ff8c42; --t3: #46360c; }
+
+.mf-bento { display: grid; grid-template-columns: minmax(0, 1fr) 296px; gap: 14px; height: 236px; }
+.mf-bento.solo { grid-template-columns: minmax(0, 1fr); }
+.mfh { position: relative; overflow: hidden; height: 100%; padding: 0; }
+.mfh-slide {
+  position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: stretch;
+  opacity: 0; visibility: hidden; transition: opacity .4s var(--ease), visibility 0s linear .4s; border-radius: inherit;
+  background:
+    radial-gradient(60% 120% at 0% 0%, color-mix(in srgb, var(--t1) 22%, transparent), transparent 70%),
+    linear-gradient(100deg, color-mix(in srgb, var(--t3) 60%, #0b1020) 0%, color-mix(in srgb, var(--t3) 25%, transparent) 60%, transparent 100%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t1) 26%, transparent);
+}
+.mfh-slide.on { opacity: 1; visibility: visible; transition: opacity .4s var(--ease); }
+@media (prefers-reduced-motion: reduce) { .mfh-slide, .mfh-slide.on { transition: none; } }
+.mfh-text { display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; padding: 22px 20px 22px 28px; }
+.mfh-slide .mf-eyebrow { color: color-mix(in srgb, var(--t1) 75%, #fff); }
+.mfh-title { margin: 0; font: 700 34px/1.08 var(--display); letter-spacing: -.015em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mfh-title a { color: inherit; text-decoration: none; }
+.mfh-title a:hover { text-decoration: underline; }
+.mfh-line { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--ink2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mfh-facts { margin: 0; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mfh-cta { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+/* the map, filling its half: drawn at the box's size (ui/MapPreview.tsx cover), on the dark backing a pack's floor needs */
+.mfh-art { position: relative; min-width: 0; overflow: hidden; background: var(--over-art, #05070d); border-left: 1px solid color-mix(in srgb, var(--t1) 22%, transparent); }
+.mfh-art .map-preview { display: block; }
+.mfh-art::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(8, 11, 20, 0.55), transparent 22%); }
+.mfh-nav { position: absolute; left: 28px; bottom: 14px; z-index: 2; display: flex; align-items: center; gap: 8px; }
+.mfh-arrow { width: 26px; height: 26px; display: grid; place-items: center; padding: 0 0 2px; border-radius: 50%; border: 1px solid var(--line2); background: rgba(8, 11, 20, 0.55); color: var(--ink); font: 700 17px/1 var(--body); cursor: pointer; }
+.mfh-arrow:hover, .mfh-arrow:focus-visible { border-color: var(--ink2); }
+.mfh-dots { display: inline-flex; align-items: center; gap: 6px; }
+.mfh-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 4px; background: rgba(241, 244, 251, 0.3); cursor: pointer; transition: width .2s var(--ease), background .2s; }
+.mfh-dot.on { width: 22px; background: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .mfh-dot { transition: none; } }
+/* (room for the dots under the buttons) */
+.mfh-slide .mfh-text { padding-bottom: 46px; }
+
+.mfp { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 12px; overflow: hidden; }
+.mfp-head { display: flex; align-items: center; justify-content: space-between; padding: 0 2px; }
+.mfp-list { list-style: none; margin: 0; padding: 0; flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); gap: 6px; }
+.mfr { position: relative; display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 0; padding-right: 10px; border-radius: 12px; overflow: hidden; background: rgba(255, 255, 255, 0.03); border-left: 3px solid #3fa7ff; transition: background .15s var(--ease); }
+.mfr:hover { background: rgba(255, 255, 255, 0.06); }
+.mfr-art { flex: none; width: 76px; height: 52px; overflow: hidden; background: var(--over-art, #05070d); }
+.mfr-art .map-preview { display: block; }
+.mfr-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mfr-name { color: var(--ink); font: 700 15px/1.2 var(--display); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mfr-name::after { content: ''; position: absolute; inset: 0; }
+.mfr:hover .mfr-name { text-decoration: underline; }
+.mfr-by { font-size: 12px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Quick Play's modes this week: a short card each (three of its maps, its name, how many), a click plays it */
+.mf-modes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.mf-modes-wait { margin-top: 40px; }
+.mfm { position: relative; display: flex; align-items: center; gap: 12px; height: 68px; padding: 0 34px 0 12px; color: var(--ink); text-decoration: none; background: linear-gradient(115deg, rgba(79, 214, 138, 0.12), transparent 62%), var(--panel); transition: border-color .15s var(--ease); }
+.mfm:hover, .mfm:focus-visible { border-color: rgba(79, 214, 138, 0.55); }
+@media (prefers-reduced-motion: reduce) { .mfm { transition: none; } }
+.mfm-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mfm-name { font: 700 15px/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mfm-n { font-size: 12px; color: var(--ink2); white-space: nowrap; }
+.mfm-art { display: flex; flex: none; }
+.mfm-tile { width: 40px; height: 40px; overflow: hidden; border-radius: 9px; border: 1px solid var(--panel-border); background: var(--over-art, #05070d); }
+.mfm-tile + .mfm-tile { margin-left: -16px; box-shadow: -4px 0 10px rgba(0, 0, 0, 0.45); }
+.mfm-tile .map-preview { display: block; }
+.mfm-go { position: absolute; top: 50%; right: 12px; margin-top: -7px; color: #4fd68a; opacity: .85; }
+
+.mf-shelf { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+.mf-shelf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.mf-shelf-head h2 { margin: 0; font: 700 18px/1.2 var(--display); }
+.mf-err { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+@media (max-width: 899px) {
+  .mf-bento { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .mfh { height: 236px; }
+  .mfp { height: auto; }
+  .mfp-list { grid-auto-rows: 52px; }
+  .mf-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .mfh { height: 384px; }
+  .mfh-slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: 160px 1fr; }
+  .mfh-art { order: -1; border-left: 0; border-bottom: 1px solid color-mix(in srgb, var(--t1) 22%, transparent); }
+  .mfh-art::after { background: linear-gradient(0deg, rgba(8, 11, 20, 0.5), transparent 30%); }
+  .mfh-text { justify-content: flex-start; padding: 14px 16px 52px; gap: 4px; }
+  .mfh-title { font-size: 24px; }
+  .mfh-line { font-size: 13.5px; -webkit-line-clamp: 1; }
+  .mfh-nav { left: 16px; bottom: 14px; }
+  .mf-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .mfm { height: 60px; padding: 0 28px 0 10px; gap: 8px; }
+  .mfm-tile + .mfm-tile { display: none; }
+  .mfm-go { right: 9px; }
+}

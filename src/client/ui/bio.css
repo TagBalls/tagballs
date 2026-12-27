@@ -1,0 +1,17 @@
+/* ui/bio.tsx: the profile bio and the player card's few lines */
+
+.bio { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; margin-bottom: 16px; }
+.bio-text { margin: 0; white-space: pre-line; overflow-wrap: anywhere; font-size: 15px; line-height: 1.55; color: var(--ink); }
+.bio-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.bio-acts .btn { height: 30px; padding: 0 10px; }
+.bio-add { margin: 0 0 14px; }
+.bio-edit textarea { width: 100%; min-height: 104px; resize: vertical; font: 15px/1.5 var(--body); }
+.bio-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bio-fill { flex: 1; }
+.bio-count { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bio-count.near { color: var(--gold); }
+
+.bio-card {
+  margin: 0; white-space: pre-line; overflow-wrap: anywhere; font-size: 13px; line-height: 1.45; color: var(--ink2);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}

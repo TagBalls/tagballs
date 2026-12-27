@@ -1,0 +1,340 @@
+/* Game pages (ui/playFrame.tsx): one layout, the game on the full page (the field's 16:10 box and the starry backdrop
+   around it are game.css's, fair view), the top bar over it, the chat button and its panel bottom right. The frame's
+   wrappers step aside (display: contents): the game is fixed to the page, the HUD over the page. */
+.pw-game, .pw-window { display: contents; }
+
+/* the top bar lies over the page (the game keeps the whole height, so the canvas never changes size as the bar comes
+   and goes): slid up out of view while hidden, down over the top of the page when shown (transform only, 250 ms) */
+.pw-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 70;
+  transform: translateY(calc(-100% - 2px)); visibility: hidden; transition: transform .25s ease, visibility 0s linear .25s;
+}
+.pw-nav.up { transform: none; visibility: visible; transition: transform .25s ease, visibility 0s; }
+.pw-nav .nav { position: relative; }
+.pw-peek {
+  position: fixed; top: 0; left: calc(50% + var(--pw-peek-dx, 0px)); transform: translateX(-50%); z-index: 71; width: 64px; height: 36px; padding: 0;
+  display: flex; justify-content: center; align-items: flex-start; border: 0; background: none; color: #fff; cursor: pointer; transition: top .25s ease, opacity .45s ease;
+}
+.hud-quiet .pw-peek:not(:hover):not(:focus-visible):not(.open):not(.hint) { opacity: .12; }
+/* (while it shows, the top left's rows wrap 80 px sooner than game.css has them, so a spot for it stays between them
+   and the top right's row on a narrow window, the first step of that row's folding, .hud-snd) */
+@media (min-width: 641px) { .pw-game:has(.pw-peek) .play .hud-tl { max-width: calc(100% - 116px - var(--hud-tr-w, 0px)); } }
+.pw-game.pw-has-bar .play .hud-corner { max-width: min(100%, var(--hud-row-room, 100%)); }
+.pw-peek-pill {
+  width: 56px; height: 27px; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, 0.34); border-top: 0; border-radius: 0 0 14px 14px;
+  background: rgba(8, 11, 20, 0.9); box-shadow: 0 3px 12px rgba(0, 0, 0, 0.55); transition: background .15s, border-color .15s, height .15s;
+}
+.pw-peek svg { transition: transform .18s ease; }
+.pw-peek:hover .pw-peek-pill, .pw-peek:focus-visible .pw-peek-pill { height: 31px; background: rgba(36, 60, 112, 0.96); border-color: rgba(150, 190, 255, 0.8); }
+.pw-peek:hover svg, .pw-peek:focus-visible svg { transform: translateY(3px); }
+.pw-peek.open:hover svg, .pw-peek.open:focus-visible svg { transform: translateY(-3px); }
+.pw-peek.open { top: var(--nav-h, 64px); }
+.pw-peek::after {
+  content: attr(data-tip); position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%); white-space: nowrap; pointer-events: none;
+  padding: 5px 10px; border-radius: 9px; background: var(--card3, #1d2638); border: 1px solid var(--line2); color: var(--ink); font: 600 12.5px/1.2 var(--body);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .45); opacity: 0; transition: opacity .12s;
+}
+.pw-peek:hover::after, .pw-peek:focus-visible::after, .pw-peek.hint::after { opacity: 1; }
+/* (while the button shows, top toasts start under it: the score at the bottom puts them at the top middle. Not on
+   phones: there the toasts sit low and grow upward (game.css), and this top made them grow up off the screen) */
+@media (min-width: 641px) { .pw-has-bar:not(.pw-bar) .play.score-low .toasts { top: 46px; } }
+/* the end screen starts under the bar, which is always shown over it */
+.pw-has-bar .end-screen { padding-top: calc(var(--nav-h, 64px) + 14px); }
+/* the game's top rows (the corner buttons, the score and clock, your group and voice) move down under the bar while it
+   shows, with it (by translate: no layout, and their own transforms kept) */
+.pw-has-bar .play :is(.hud-tl, .hud-top, .hud-tr, .sb-panel, .toasts, .lobby-pill) { transition: translate .25s ease; }
+.pw-bar .play :is(.hud-tl, .hud-tr, .sb-panel, .lobby-pill), .pw-bar .play:not(.score-low) :is(.hud-top, .replay-tag), .pw-bar .play.score-low .toasts { translate: 0 var(--nav-h, 64px); }
+/* the abilities' line (ui/abilityHud.css) too: game/hudStack.ts places it against the rows where they sit unmoved, so it
+   moves with them (it stayed put and sat on the rows and under the bar in Knockout before play starts) */
+.pw-has-bar .play > .ability-hud { transition: opacity .6s ease, translate .25s ease; }
+.pw-bar .play > .ability-hud { translate: 0 var(--nav-h, 64px); }
+.pw-has-bar .play .game-menu-wrap { padding-top: var(--nav-h, 64px); }
+.pw-bar .play .pw-gate { top: var(--nav-h, 64px); }
+.pw-bar .play .scoreboard:not(.esc) { margin-top: calc(var(--nav-h, 64px) / 2); }
+@media (prefers-reduced-motion: reduce) {
+  .pw-nav, .pw-nav.up, .pw-has-bar .play :is(.hud-tl, .hud-top, .hud-tr, .sb-panel, .toasts, .lobby-pill) { transition: none; }
+  .pw-has-bar .play > .ability-hud { transition: opacity .6s ease; }
+  .pw-peek, .pw-peek svg, .pw-peek-pill { transition: none; }
+  .pw-peek:hover svg, .pw-peek:focus-visible svg, .pw-peek.open:hover svg, .pw-peek.open:focus-visible svg { transform: none; }
+}
+
+/* the chat bubble, bottom right, and its panel */
+.pw-pop { position: fixed; right: var(--dock-right, 16px); bottom: var(--dock-bottom, 12px); z-index: 80; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
+.pw-pop > * { pointer-events: auto; }
+.pw-bubble {
+  position: relative; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--line2); background: linear-gradient(180deg, #1f2a47, #141c30); color: var(--ink); cursor: pointer;
+  box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.7);
+}
+.pw-bubble:hover { border-color: rgba(140, 165, 220, 0.5); }
+/* nothing new: a quieter button */
+.pw-bubble.quiet { background: rgba(20, 28, 48, 0.82); color: var(--ink2); box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.6); }
+.pw-bubble.quiet:hover { color: var(--ink); }
+.pw-pop.open .pw-bubble { background: var(--card3); color: var(--ink); }
+.pw-bubble .count-badge { position: absolute; top: -4px; right: -4px; }
+/* you're Invisible (Settings showOnline off): a hollow dot on the chat button, always in view while it's on */
+.pw-bubble .pdot.p-invisible { position: absolute; left: -2px; bottom: -2px; background: #141c30; }
+/* the chat panel (ui/chatPanel.tsx), above the button and fixed with it, so the page behind never moves: it fades and
+   lifts in (transform and opacity only); closed it is hidden but kept, so a draft and the scroll stay. Shorter by what
+   the row is lifted (lib/cornerDock.ts, --dock-bottom over its 12 px and the tab bar), so it still fits a short window */
+.pw-pop-panel {
+  position: absolute; right: 0; bottom: calc(100% + 10px + var(--cp-lift, 0px));
+  width: min(320px, calc(100vw - 32px)); height: min(440px, calc(100vh - 140px - var(--tabbar-h, 0px) - var(--cp-lift, 0px) - max(0px, var(--dock-bottom, 12px) - 12px - var(--tabbar-h, 0px)))); display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 14px; background: linear-gradient(180deg, #18213a, #10172a); border: 1px solid var(--line2); box-shadow: var(--shadow);
+  font-size: 13.5px;
+  opacity: 0; transform: translateY(8px) scale(0.98); transform-origin: bottom right; pointer-events: none;
+  transition: opacity .15s ease, transform .15s ease;
+}
+.pw-pop-panel.in { opacity: 1; transform: none; pointer-events: auto; }
+/* with active chats stacked above the button: the panel opens beside the stack, its foot level with the top of the
+   button (so it never covers the button or the space to its left, where the joiner's button sits) */
+.pw-pop.has-stack .pw-pop-panel { right: calc(100% + 10px); bottom: calc(54px + var(--cp-lift, 0px)); width: min(320px, calc(100vw - 32px - 54px)); transform-origin: bottom right; }
+.pw-pop.has-stack .pw-pop-panel:not(.in) { transform: translateX(8px) scale(0.98); }
+@media (prefers-reduced-motion: reduce) { .pw-pop.has-stack .pw-pop-panel:not(.in) { transform: none; } }
+/* nothing to list: just as tall as its note */
+.pw-pop-panel:has(.cp-none) { height: auto; }
+.pw-pop-panel[hidden] { display: none; }
+/* a guest's note in the panel's place (playFrame.tsx GuestChatBubble): just as big as its line and button */
+.pw-pop-panel.pw-guest { height: auto; width: max-content; max-width: calc(100vw - 32px); flex-direction: row; align-items: center; gap: 12px; padding: 10px 10px 10px 14px; }
+.pw-guest p { margin: 0; color: var(--ink); font-weight: 600; white-space: nowrap; }
+.pw-guest .btn { flex: none; }
+@media (prefers-reduced-motion: reduce) { .pw-pop-panel { transition: none; transform: none; } }
+.cp-head { display: flex; align-items: center; gap: 4px; min-height: 48px; padding: 0 8px 0 6px; border-bottom: 1px solid var(--line); flex: none; }
+.cp-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 14.5px/1.2 var(--body); color: var(--ink); }
+.cp-title.list { padding-left: 8px; font-size: 15px; }
+.cp-ico { flex: none; width: 32px; height: 32px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--ink2); cursor: pointer; }
+.cp-ico:hover, .cp-ico:focus-visible { color: var(--ink); background: rgba(255, 255, 255, 0.07); }
+/* a chat kept open (ui/chatDock.tsx): its pin lit */
+.cp-keep.on { color: var(--ink); background: rgba(255, 255, 255, 0.1); }
+.cp-ico:disabled { opacity: .4; cursor: default; }
+.cp-body { flex: 1; min-height: 0; }
+.cp-list { padding: 6px; gap: 2px; }
+.cp-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 8px; border: 0; border-radius: 10px;
+  background: none; color: var(--ink2); text-align: left; cursor: pointer; font: inherit; flex: none;
+}
+.cp-row:hover, .cp-row:focus-visible { background: rgba(255, 255, 255, 0.05); }
+.cp-face { flex: none; position: relative; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; }
+.cp-face .fr-avatar { width: 32px; height: 32px; border-radius: 50%; }
+.cp-face.group { background: rgba(255, 210, 63, 0.14); color: var(--yellow, #ffd23f); border: 1.5px solid rgba(255, 210, 63, 0.55); }
+.cp-face.editor { background: rgba(185, 140, 255, 0.14); color: #b98cff; border: 1.5px solid rgba(185, 140, 255, 0.55); font: 800 13px/1 var(--body); }
+/* presence (ui/chatPanel.tsx PresenceDot): one colour each, online, in a game, offline; your own Invisible is hollow */
+.pdot { flex: none; display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #141c30; box-sizing: content-box; }
+.pdot.p-site { background: var(--green, #4fd68a); }
+.pdot.p-game { background: var(--blue, #3fa7ff); }
+.pdot.p-offline { background: #5b6680; }
+.pdot.p-invisible { background: transparent; border-color: var(--muted); width: 8px; height: 8px; }
+/* Unavailable: red with a bar through it (do not disturb), named in words beside it everywhere */
+.pdot.p-busy { background: linear-gradient(transparent 42%, #fff 42%, #fff 58%, transparent 58%), #ff5a6e; }
+/* a person's state in words, beside their name in the Chat list and in their chat's head */
+.cp-top .cp-state, .cp-head .cp-state { flex: none; font-size: 11.5px; font-weight: 650; color: var(--muted); white-space: nowrap; }
+.cp-top .cp-state.s-site { color: #7fe0a6; }
+.cp-top .cp-state.s-game { color: #7cc4ff; }
+.cp-top .cp-state.s-busy, .cp-head .cp-state.s-busy { color: #ff8e9c; }
+.cp-head .cp-state.s-site { color: #7fe0a6; }
+.cp-head .cp-state.s-game { color: #7cc4ff; }
+.cp-head .cp-avail { padding: 0; margin-left: auto; }
+.cp-head .cp-avail .cp-avail-menu { left: auto; right: 0; top: calc(100% + 4px); }
+.cp-face > .pdot { position: absolute; right: -2px; bottom: -2px; }
+.cp-head > .pdot { margin-left: 2px; }
+/* your availability, at the top of the Chat list */
+.cp-avail { position: relative; padding: 2px 4px 6px; }
+.cp-avail-btn { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 10px 0 8px; border-radius: 999px; border: 1px solid var(--line2); background: rgba(255, 255, 255, 0.03); color: var(--ink2); font: 650 12.5px/1 var(--body); cursor: pointer; }
+.cp-avail-btn:hover, .cp-avail-btn:focus-visible { color: var(--ink); border-color: rgba(140, 165, 220, 0.5); }
+.cp-avail-btn .pdot { border-color: transparent; }
+.cp-avail-btn.invisible { color: var(--ink); }
+.cp-avail .cp-avail-menu { left: 4px; right: auto; top: calc(100% - 2px); }
+.cp-avail-menu button { display: flex; align-items: center; gap: 8px; }
+.cp-avail-menu button[aria-checked='true'] { color: var(--ink); background: rgba(255, 255, 255, 0.05); }
+.cp-avail-menu .pdot { border-color: transparent; }
+.cp-avail-btn .pdot.p-invisible, .cp-avail-menu .pdot.p-invisible { border-color: var(--muted); }
+.cp-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cp-top { display: flex; align-items: baseline; gap: 8px; }
+.cp-top .cp-when { margin-left: auto; }
+.cp-top b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; font-weight: 650; color: var(--ink); }
+.cp-when { flex: none; font-size: 11.5px; color: var(--muted); }
+.cp-last { font-size: 12.5px; line-height: 1.35; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-bot { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cp-bot .cp-last { flex: 1; min-width: 0; }
+.cp-bot .count-badge { flex: none; }
+.cp-when { white-space: nowrap; }
+.cp-row > .cp-menu-pad { flex: none; width: 24px; }
+@media (hover: hover) and (pointer: fine) {
+  .cp-row { position: relative; }
+  .cp-row > .cp-menu-pad { display: none; }
+  .cp-row > .cp-x, .cp-row > .cp-row-menu { position: absolute; top: 50%; transform: translateY(-50%); }
+  .cp-row > .cp-x { right: 8px; }
+  .cp-row > .cp-row-menu { right: 36px; }
+  .cp-top .cp-when { min-width: 52px; text-align: right; }
+  .cp-bot { display: grid; grid-template-columns: minmax(0, 1fr) 52px; }
+  .cp-bot .count-badge { justify-self: end; }
+  .cp-row[data-kind='friend'] .cp-top { padding-right: 32px; }
+  .cp-top .cp-when, .cp-bot .count-badge { transition: opacity .12s; }
+  .cp-row:is(:hover, :focus-within, :has([aria-expanded='true'])) .cp-top .cp-when,
+  .cp-row:is(:hover, :focus-within, :has([aria-expanded='true'])) .cp-bot .count-badge { opacity: 0; }
+  .cp-row:is(:focus-within, :has([aria-expanded='true'])) .cp-x { opacity: 1; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .cp-top .cp-when, .cp-bot .count-badge, .cp-x, .cp-row-menu > .cp-ico { transition: none; }
+}
+/* a conversation's ⋯ menu, drawn above the page (chatPanel.tsx PopMenu): the site's menu, placed by the button */
+body > .cp-pop { position: fixed; right: auto; z-index: 95; max-height: calc(100vh - 16px); overflow-y: auto; }
+.cp-row.unread .cp-top b { font-weight: 800; }
+.cp-row.unread .cp-last { color: var(--ink2); }
+.cp-sub { padding: 10px 8px 4px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.cp-empty { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 12px; text-align: center; font-size: 13.5px; }
+.cp-empty p { margin: 0; }
+.cp .pw-members { max-height: 72px; }
+.cp .pw-log .chat-name { margin-right: 6px; }
+.cp-who { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-who:hover { text-decoration: underline; }
+/* a friend's where and Join: under a row's line, and atop an open chat */
+.cp-go:empty { display: none; }
+.cp-go .friend-go, .cp-where .friend-go { display: inline-flex; gap: 6px; margin-top: 4px; }
+.cp-go .btn.sm, .cp-where .btn.sm { height: 26px; padding: 0 10px; font-size: 12px; }
+.cp-where { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 12px 8px; border-bottom: 1px solid var(--line); font-size: 12.5px; flex: none; }
+.cp-where .fr-status { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-where .friend-go { margin-top: 0; }
+/* on a phone-sized page, above the bottom tab bar */
+.site-pop .pw-pop { bottom: var(--dock-bottom, calc(12px + var(--tabbar-h, 0px))); }
+/* a row's x (close the chat: off the list until something new is said), on hover or focus; always on touch */
+.cp-x { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; color: var(--muted); opacity: 0; transition: opacity .12s; }
+.cp-row:hover .cp-x, .cp-row:focus-visible .cp-x, .cp-x:focus-visible { opacity: 1; }
+.cp-x:hover { color: var(--ink); background: rgba(255, 255, 255, 0.09); }
+@media (pointer: coarse) { .cp-x { opacity: 1; } }
+/* a conversation's ⋯ menu */
+.cp-menu { position: relative; flex: none; }
+.cp-menu-list {
+  position: absolute; right: 0; top: calc(100% + 4px); z-index: 2; min-width: 140px; padding: 4px; display: flex; flex-direction: column;
+  border-radius: 10px; border: 1px solid var(--line2); background: var(--card2); box-shadow: var(--shadow);
+}
+.cp-menu-list button { padding: 8px 10px; border: 0; border-radius: 7px; background: none; color: var(--ink); font: 600 13px/1.2 var(--body); text-align: left; cursor: pointer; }
+.cp-menu-list button:hover, .cp-menu-list button:focus-visible { background: rgba(255, 255, 255, 0.07); }
+.cp-menu-list button.danger { color: var(--red-ink, #ff8095); }
+.pw-pop-x { flex: none; width: 32px; height: 32px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; }
+.pw-pop-x:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+/* the floating message box gives way to the bubble (ui/social.tsx DmDock) */
+.pw-chat .dm-dock { display: none; }
+
+html:has(.pw-game.pw-bar) .stoasts.in-game { top: calc(var(--nav-h, 64px) + 14px); }
+
+.pw-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.pw-empty { margin: auto; padding: 16px; text-align: center; font-size: 13px; }
+.pw-err { margin: 6px 10px; font-size: 12.5px; display: flex; align-items: center; gap: 6px; }
+.pw-err-x { width: 22px; height: 22px; margin-left: auto; }
+
+/* game and group chat */
+.pw-chat, .pw-group { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.pw-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 10px; display: flex; flex-direction: column; gap: 3px; -webkit-user-select: text; user-select: text; }
+.pw-log .chat-line { align-self: stretch; background: none; backdrop-filter: none; padding: 1px 0; border-radius: 0; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.pw-log .chat-line .pname { pointer-events: auto; }
+.pw-log .chat-hidden { font-size: 11.5px; color: var(--muted); }
+.pw-compose { display: flex; align-items: center; gap: 6px; padding: 8px; border-top: 1px solid var(--line); flex: none; }
+.pw-compose input { flex: 1; min-width: 0; height: 34px; padding: 0 10px; border-radius: 10px; font-size: 13.5px; }
+.pw-send { width: 34px; height: 34px; padding: 0; flex: none; }
+.pw-mode {
+  flex: none; height: 34px; min-width: 50px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--line2);
+  background: rgba(255, 255, 255, 0.04); color: var(--ink2); font: 750 11.5px var(--body); text-transform: uppercase; letter-spacing: .04em; cursor: pointer;
+}
+.pw-mode.m-team.t1 { color: var(--red-ink); border-color: rgba(255, 77, 109, 0.45); }
+.pw-mode.m-team.t2 { color: var(--blue-ink); border-color: rgba(63, 167, 255, 0.45); }
+.pw-mode.m-group { color: var(--green); border-color: rgba(79, 214, 138, 0.45); }
+
+/* messages */
+.pw-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 6px 6px; display: flex; flex-direction: column; gap: 2px; }
+.pw-thread { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.pw-thread .thread-back { display: inline-grid; width: 30px; height: 30px; }
+.pw-thread .thread-head { padding: 8px 10px; gap: 8px; }
+.pw-thread .thread-head .fr-avatar { width: 28px; height: 28px; }
+.pw-thread .thread-list { padding: 10px; }
+.pw-thread .msg { font-size: 13px; max-width: 88%; }
+.pw-thread .thread-compose { padding: 8px; }
+.pw-thread .thread-compose textarea { min-height: 36px; padding: 7px 10px; font-size: 13.5px; }
+.pw-thread .thread-send { width: 36px; height: 36px; }
+.pw-thread .inv-long { display: none; }
+.pw-thread .inv-short { display: inline; }
+/* group */
+.pw-group-none { margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 8px; text-align: center; }
+.pw-group-head { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--line); flex: none; flex-wrap: wrap; }
+.pw-group-head b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.pw-group-head .invite-friends .btn { height: 30px; padding: 0 10px; font-size: 12.5px; }
+.pw-group-head .invite-pop { right: 0; left: auto; }
+.pw-members { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 8px 10px; border-bottom: 1px solid var(--line); flex: none; max-height: 30%; overflow-y: auto; }
+.pw-member { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--ink2); }
+.pw-member.lead .pw-member-name { color: var(--gold); }
+.pw-member-name { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.pw-where { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+.pw-where.w-game { background: var(--green); }
+.pw-where.w-page { background: var(--blue); }
+
+/* the game kept running while another page shows (App.tsx GameKeep, lib/gameKeep.ts) */
+.game-keep.away { display: none; }
+/* the site and the game cross-fade (lib/viewFade.ts, FADE_MS): the game leaving stays where it was over the page and
+   fades out; a still copy of the page fades out over a game starting. Opacity only. */
+.game-keep.leaving { position: fixed; inset: 0; z-index: 70; pointer-events: none; animation: view-out .3s ease forwards; }
+.view-fade { position: fixed; inset: 0; z-index: 70; pointer-events: none; overflow: hidden; }
+@keyframes view-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .game-keep.leaving { animation: none; opacity: 0; }
+}
+
+/* (the site's own pages: page toasts open upward above the bottom-right dock's row, social.css .stoasts) */
+/* a game page: no scrollbar gutter (styles.css html keeps one on the site's pages), so the game reaches the
+   window's right edge at every size; nothing on a game page scrolls the document */
+html.pw-page { scrollbar-gutter: auto; overflow: hidden; }
+
+.hud-snd { display: none; gap: 6px; }
+.pw-game .hud-snd { display: flex; }
+/* Narrow windows: the top row has the top left's rows, the Menu button and this row to fit, so it folds in this order,
+   each still a click away in Quick settings (the gear): under 1180 px the netcode badge, under 900 the music button,
+   under 641 the speaker (N still mutes). A muted speaker or music switched off never folds (never a hidden state).
+   Phones (touch) have none of the two, as before. */
+@media (max-width: 1179px) { .hud-corner:has(> .hud-snd) > .qbadge-wrap { display: none; } }
+@media (max-width: 899px) { .pw-game .hud-snd > .nvol:nth-child(2):not(:has(> .nav-mute.off)) { display: none; } }
+@media (max-width: 640px) { .pw-game .hud-snd > .nvol:first-child:not(:has(> .nav-mute.off)) { display: none; } }
+/* the corner's buttons on the same backing as the sound buttons beside them (styles.css --over-art) */
+.hud-corner .icon-btn:not(:hover) { background: var(--over-art); }
+.hud-snd .nav-mute { width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); background: var(--over-art); color: var(--ink2); }
+.hud-snd .nav-mute:hover, .hud-snd .nav-mute:focus-visible, .hud-snd .nvol:has(.nvol-panel) .nav-mute { background: rgba(30, 38, 58, 0.9); color: var(--ink); border-color: rgba(255, 255, 255, 0.1); }
+.hud-snd .nav-mute.off, .hud-snd .nav-mute.off:hover, .hud-snd .nav-mute.off:focus-visible, .hud-snd .nvol:has(.nvol-panel) .nav-mute.off { color: var(--red-ink); border-color: rgba(255, 77, 109, 0.45); }
+.hud-snd .nvol-panel { top: calc(100% + 8px); bottom: auto; left: 0; right: auto; z-index: 61; }
+.hud-corner > .hud-snd { transition: none; }
+.hud-snd .nav-mute { transition: opacity .45s ease, background .12s; }
+.hud-quiet .hud-snd .nav-mute:not(:hover):not([aria-expanded='true']) { opacity: .25; }
+@media (prefers-reduced-motion: reduce) { .hud-snd .nav-mute { transition: none; } }
+
+.pw-fs {
+  position: fixed; right: var(--dock-game-right, 70px); bottom: calc(var(--dock-bottom, 12px) + 7px); z-index: 60; width: 30px; height: 30px; padding: 0;
+  display: grid; place-items: center; border-radius: 9px; border: 1px solid rgba(255, 255, 255, 0.07);
+  /* dim at rest by its own colors, not by opacity, so its backing stays dark over a pale floor */
+  background: var(--over-art); color: #6f7686; cursor: pointer; transition: opacity .12s, background .12s;
+}
+.pw-fs:hover, .pw-fs:focus-visible, .pw-fs.on { opacity: 1; background: rgba(20, 28, 48, 0.9); color: var(--ink); }
+
+/* the HUD's controls fade when you're not using them (game/hudQuiet.ts, html.hud-quiet): the top-left rows (.hud-tl; in the
+   voice list, everyone but a talker, who stays up while they're on top), the corner buttons (the gear too, except while
+   the Esc menu or its Quick settings is up: .menu-up), the host's row under them and the netcode badge to a quarter; a
+   corner button under the pointer stays up; the ping and frames readout (.netstat), the score, the clock and the chat
+   never, nor the top left while a Hangout's map vote is on (ui/hangMaps.tsx). Opacity only. (The host row's transition is
+   with its own rule, game/game.css .host-dock.) */
+.hud-tl > .hud-tl-top, .hud-tl > .hud-tl-row, .hud-tl .vl-row, .hud-tl .vl-more, .hud-corner > :not(.netstat), .pw-fs { transition: opacity .45s ease; }
+.hud-quiet .hud-tl:not(:has(.hang-vote)) .hud-tl-top, .hud-quiet .hud-tl:not(:has(.hang-vote)):not(:has(.ka-badge)):not(:has(.tt-badge)) .hud-tl-row, .hud-quiet .hud-tl .vl-row:not(.hot), .hud-quiet .hud-tl .vl-more, .hud-quiet .host-dock:not(:hover):not(:focus-within), .hud-quiet .hud-corner > :not(.netstat):not(.net-server):not(.hud-snd):not(.lag-toasts):not(:focus-within):not(:hover):not(.menu-up), .hud-quiet .pw-fs:not(:hover) { opacity: .25; }
+.hud-corner.rd-fade > .net-server, .hud-corner.rd-fade > .netstat { transition: opacity .45s ease, background-color .25s ease; }
+.hud-quiet .hud-corner.rd-fade:not(:has(> .netstat:hover)):not(:has(> .net-server:hover)):not(:has(> .net-server:focus-visible)):not(:has(> .net-server.on)):not(:has(> .netstat:not(.good))):not(:has(.nbehind)) > .netstat { opacity: var(--rd-fade, .4); }
+.hud-quiet .hud-corner.rd-fade:not(:has(> .netstat:hover)):not(:has(> .net-server:hover)):not(:has(> .net-server:focus-visible)):not(:has(> .net-server.on)):not(:has(> .netstat:not(.good))):not(:has(.nbehind)) > .net-server { opacity: var(--rd-fade, .4); }
+/* (the group chip's menu open: its row stays up) */
+.hud-quiet .hud-tl:not(:has(.hang-vote)) .hud-tl-top:has(.group-menu) { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .hud-corner.rd-fade > .net-server { transition: none; }
+  .hud-tl > .hud-tl-top, .hud-tl > .hud-tl-row, .hud-tl .vl-row, .hud-tl .vl-more, .hud-corner > :not(.netstat), .pw-fs { transition: none; }
+}
+/* a list row's ⋯ (Close chat, Delete conversation, Remove friend), beside its x, on hover or focus; always on touch */
+.cp-row-menu > .cp-ico { width: 24px; height: 24px; opacity: 0; transition: opacity .12s; }
+.cp-row:hover .cp-row-menu > .cp-ico, .cp-row:focus-within .cp-row-menu > .cp-ico, .cp-row-menu > .cp-ico[aria-expanded='true'] { opacity: 1; }
+@media (pointer: coarse) { .cp-row-menu > .cp-ico { opacity: 1; } }
+.cp-row-menu .cp-menu-list { z-index: 5; }
+/* the chats you closed, at the foot of the list */
+.cp-closed { align-self: flex-start; margin: 8px 4px 2px; padding: 4px 6px; border: 0; border-radius: 6px; background: none; color: var(--muted); font: 600 12px/1.2 var(--body); cursor: pointer; }
+.cp-closed:hover, .cp-closed:focus-visible { color: var(--ink2); background: rgba(255, 255, 255, 0.05); }
+.cp-row.closed { cursor: default; opacity: .85; }
+.cp-row.closed .btn.sm { height: 26px; padding: 0 10px; font-size: 12px; }

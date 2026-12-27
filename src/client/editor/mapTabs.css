@@ -1,0 +1,50 @@
+/* The editor's map tabs (editor/mapTabs.tsx): a strip above the header, like a browser's, the shown map joined to
+   the header below it. */
+.tbe-topwrap { grid-area: top; display: flex; flex-direction: column; min-width: 0; position: relative; z-index: 6; }
+.tbe-topwrap > .tbe-top { grid-area: auto; }
+/* Play here (playHere.css hides the editor but its top bar): the header stays, the tabs wait (no switching mid-game) */
+.tbe.playing > .tbe-topwrap:not(.tbe-top):not(.ph-stage) { visibility: visible; pointer-events: auto; }
+.tbe.playing > .tbe-topwrap > .tbt { opacity: .45; pointer-events: none; }
+
+.tbt { position: relative; display: flex; min-width: 0; background: rgba(4, 6, 13, 0.94); border-bottom: 1px solid var(--line); padding: 5px 10px 0; }
+.tbt-strip { flex: 1 1 auto; display: flex; align-items: flex-end; gap: 2px; min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; margin-bottom: -1px; }
+.tbt-strip::-webkit-scrollbar { display: none; }
+.tbt-tab { position: relative; flex: 0 1 200px; min-width: 96px; max-width: 220px; height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 4px 0 12px; border: 1px solid transparent; border-bottom: 0; border-radius: 10px 10px 0 0; color: var(--muted); font-size: 12.5px; font-weight: 650; cursor: pointer; user-select: none; }
+.tbt-tab:hover { background: rgba(255, 255, 255, 0.04); color: var(--ink2); }
+.tbt-tab.on { background: rgba(10, 14, 26, 1); border-color: var(--line); color: var(--ink); cursor: default; }
+.tbt-tab.on::before { content: ''; position: absolute; left: 10px; right: 10px; top: -1px; height: 2px; border-radius: 0 0 2px 2px; background: var(--yellow); }
+/* a hairline between tabs that aren't shown */
+.tbt-tab:not(.on) + .tbt-tab:not(.on)::after { content: ''; position: absolute; left: -2px; top: 8px; bottom: 8px; width: 1px; background: var(--line); }
+.tbt-name { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tbt-kind { flex: none; padding: 1px 5px; border-radius: 5px; background: rgba(255, 255, 255, 0.07); color: var(--ink2); font-size: 10.5px; font-weight: 800; letter-spacing: .02em; }
+.tbt-kind.live { background: rgba(71, 214, 128, 0.14); color: var(--green); }
+.tbt-tab.locked .tbt-name { font-style: italic; }
+.tbt-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); margin-right: 2px; }
+.tbt-x { flex: none; display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; opacity: 0; }
+.tbt-tab:hover .tbt-x, .tbt-tab.on .tbt-x, .tbt-x:focus-visible { opacity: 1; }
+.tbt-x:hover { background: rgba(255, 255, 255, 0.1); color: var(--ink); }
+.tbt-win { margin-left: 2px; }
+/* the dot gives way to the buttons on hover, so a tab doesn't grow */
+.tbt-tab:hover .tbt-dot { display: none; }
+.tbt-tab:not(.on):not(:hover) .tbt-x { width: 0; margin: 0; }
+.tbt-plus-box { position: relative; flex: none; align-self: center; display: flex; align-items: center; gap: 1px; margin: 0 0 3px 4px; }
+.tbt-plus { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; }
+.tbt-plus:hover, .tbt-plus.on { background: rgba(255, 255, 255, 0.08); color: var(--ink); }
+.tbt-pop { min-width: 240px; max-width: 320px; z-index: 60; }
+/* (the caret beside +: narrower) */
+.tbt-plus.tbt-caret { width: 16px; }
+.tbt-plus-menu { position: fixed; right: auto; max-height: min(70vh, 480px); overflow-y: auto; }
+.tbt-ctx { position: fixed; right: auto; }
+.tbt-pop button { font-size: 13px; }
+.tbt-mi-gap { flex: none; width: 14px; }
+.tbt-head { padding: 8px 10px 4px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+.tbt-recent small { margin-left: auto; padding-left: 10px; color: var(--muted); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.tbt-rname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* the read-only bar when another tab edits this map: a banner over the map, like the viewing one */
+.tbe-lockbar { flex: none; display: flex; align-items: center; gap: 12px; padding: 6px 8px 6px 14px; background: rgba(255, 210, 63, 0.08); border-bottom: 1px solid rgba(255, 210, 63, 0.3); color: var(--ink2); font-size: 13px; font-weight: 600; }
+.tbe-lockbar span { flex: 1; min-width: 0; }
+.tbe-lockbar b { color: var(--yellow); }
+
+/* phones: no strip (desktop first); the map in the URL is the one shown */
+@media (max-width: 640px) { .tbt { display: none; } }

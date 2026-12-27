@@ -1,0 +1,25 @@
+{
+    "info": {
+        "name": "Broken Ring",
+        "author": "Anonymous"
+    },
+    "switches": {},
+    "fields": {},
+    "portals": {},
+    "spawnPoints": {
+        "red": [
+            {
+                "x": 6,
+                "y": 6,
+                "radius": 2
+            }
+        ],
+        "blue": [
+            {
+                "x": 36,
+                "y": 18,
+                "radius": 2
+            }
+        ]
+    }
+}

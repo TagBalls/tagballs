@@ -1,0 +1,13 @@
+/* Rotation versions on a map's page (mapPin.tsx) */
+.pin-row { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; padding: 10px 12px; border-radius: 14px; background: rgba(154, 166, 187, .06); border: 1px solid var(--line); }
+.pin-pick { display: flex; align-items: center; gap: 10px; }
+.pin-pick > span { flex: none; font-weight: 700; font-size: 13px; color: var(--ink2); }
+.pin-pick select { flex: 1; min-width: 0; max-width: 360px; }
+.pin-note { margin: 0; color: var(--yellow); }
+.pin-note .muted { color: var(--muted); }
+.pin-promote { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 560px) {
+  .pin-pick { flex-direction: column; align-items: stretch; gap: 4px; }
+  .pin-pick select { max-width: none; }
+}
+.map-cleared { margin: 4px 0 0; color: var(--green); }

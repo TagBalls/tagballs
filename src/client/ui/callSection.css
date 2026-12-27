@@ -1,0 +1,20 @@
+/* a voice call's section in the voice panel and Call in a chat with a few friends (ui/callSection.tsx; loaded with
+   them, not on every page) */
+.csec-sec { display: flex; flex-direction: column; gap: 6px; padding: 8px 0 10px; margin-bottom: 6px; border-bottom: 1px solid var(--line2); }
+.csec-sec-head { display: flex; align-items: center; gap: 6px; color: #7ee0c3; font-size: 13px; }
+.csec-sec-head b { color: var(--ink); font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.csec-people { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.csec-person { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+.csec-person.talking .vp-av { box-shadow: 0 0 0 2px #7ee0c3, 0 0 8px rgba(126, 224, 195, .6); }
+.csec-person.ringing { opacity: .75; }
+.vp-av.c-call { background: #1d3a33; color: #7ee0c3; }
+.csec-name { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.csec-name:hover { text-decoration: underline; }
+.csec-word { color: var(--muted, #9aa6c4); font-size: 12px; margin-left: auto; white-space: nowrap; }
+.csec-word + .vp-mute { margin-left: 6px; }
+.csec-ro { display: block; color: var(--muted, #9aa6c4); font-size: 12px; margin: 4px 0 2px; }
+.csec-person .vp-mute:only-of-type { margin-left: auto; }
+.csec-sec-acts { display: flex; gap: 6px; }
+.csec-add ul { list-style: none; margin: 0 0 6px; padding: 0; max-height: 180px; overflow: auto; }
+.csec-empty { margin: 0; }
+.fc-call { margin-left: auto; padding: 2px 8px; min-height: 24px; font-size: 12px; gap: 4px; }

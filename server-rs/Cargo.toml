@@ -1,0 +1,102 @@
+[workspace]
+# (tools/crate-split.py: three crates, every file in src/; `cargo test` and `cargo build` here take all three)
+members = ["crates/room", "crates/brain", "crates/units"]
+default-members = [".", "crates/room", "crates/brain"]
+
+[package]
+name = "tb-rooms"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "PROTOTYPE: a TagBalls room server in Rust (one mode, one flat map), for a speed and feel comparison with the Node rooms. Not used by the game."
+
+[dependencies]
+# (the room and the brain, crates of their own: tools/crate-split.py)
+tb-room = { path = "crates/room" }
+tb-brain = { path = "crates/brain" }
+# (preserve_order: objects keep their keys in the order JSON wrote them, as JavaScript's do, so a map's records are
+# read in its maker's order, e.g. MapDef.shapes; Map::shift_remove keeps the rest in order, as `delete` does)
+serde_json = { version = "=1.0.140", features = ["float_roundtrip", "preserve_order"] }
+mio = { version = "=1.2.5", features = ["net", "os-poll"] }
+sha1_smol = "=1.0.1"
+web-transport-quinn = { version = "=0.13.6", default-features = false, features = ["ring"] }
+tokio = { version = "=1.54.1", default-features = false, features = ["rt", "rt-multi-thread", "net", "time", "io-util", "sync", "macros"] }
+rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std"] }
+bytes = "=1.12.2"
+# (tls-gate, src/gate.rs: sendmsg/recvmsg with SCM_RIGHTS, peer credentials; already in the build through mio)
+libc = "=0.2.191"
+# (replay-keep, src/replaykeep.rs: each game's replay gzipped as it goes; pure Rust, MIT OR Zlib OR Apache-2.0; never in
+# room-wasm, whose crate doesn't have it)
+miniz_oxide = { version = "=0.8.8", default-features = false, features = ["with-alloc"] }
+# (the `mimalloc` feature: the process's allocator, src/main.rs)
+mimalloc = { version = "=0.1.52", default-features = false, optional = true }
+
+# (uring-01, src/sendring.rs: the tick's sends as io_uring submissions, off unless TB_URING=1 or the flag file; Linux
+# only; MIT OR Apache-2.0; raw system calls, no C library of its own, so the static musl build takes it)
+[target.'cfg(target_os = "linux")'.dependencies]
+io-uring = { version = "=0.7.17", default-features = false }
+
+[features]
+default = ["game-tls", "mimalloc"]
+# a counting allocator for a memory question (src/heapcount.rs): never in a build for a box
+heap-count = []
+# the Space and the hand-over (tb-room's `space`, port M5): a measuring build until the page and the boxes take it
+space = ["tb-room/space"]
+# GOLDEN_BRAIN_SKIP in `tb-rooms golden` (goldens.rs mod skip): the verifier's corpus check of a brain-only change; never
+# in a build for a box (without it the binary's code and data are byte-identical)
+golden-skip = []
+mimalloc = ["dep:mimalloc"]
+game-tls = []
+# `tb-rooms ladder` and `brain-pipe` (src/ladder.rs, tools/ladder): a bot ladder's build, never one for a box
+ladder = []
+# timers on a socket's share of a room tick (src/sendprof.rs): measurement only, never in a build for a box
+send-prof = ["tb-room/send-prof"]
+# statemsg.rs send_check: the tick's messages compared with the tree of values they were built from before (checking only)
+send-check = ["tb-room/send-check"]
+# the tee backend (src/tb2tee.rs): every Box2D world twice, compared bit for bit after each step; measurement only, never in a build for a box
+tee = ["tb-room/tee"]
+# the floor solver (src/floor/) as the tee's B instead of a second Box2D; measuring only
+tee-floor = ["tee", "tb-room/tee-floor"]
+# (the default since the switch, port M4: the room on the floor solver alone, no C engine; kept so older command lines
+# still build, it adds nothing)
+floor-only = ["tb-room/floor-only"]
+# today's engine linked as `tb2` (crates/room box2d): the compare tool's tests only, through `tee`; never shipped
+box2d = ["tb-room/box2d"]
+
+[dev-dependencies]
+# (tests/wt.rs: the WebTransport client's address)
+url = "=2.5.8"
+# (test builds only: the one-thread lock on the physics, src/tb2.rs, also in `cargo test --release`, whose tests run on
+# many threads; a dev-dependency's features never reach `cargo build`, so the server's binary is unchanged. The binary
+# `cargo test` builds for tests/ has it: never ship one from a test build's target folder)
+tb-room = { path = "crates/room", features = ["tb2-guard"] }
+
+[build-dependencies]
+cc = "=1.2.16"
+
+[profile.release]
+opt-level = 3
+debug = 1
+lto = "thin"
+codegen-units = 1
+panic = "unwind"
+
+[profile.dev]
+debug = 0
+
+# For checks only (README.md "Fast builds for checks"): release's code without its link-time work, in 256 pieces
+# compiled side by side and kept between builds, so a one-line change rebuilds in seconds. Plays as release does (the
+# same recordings, bench hashes, brain keys and tests); never shipped: the deploy builds release. Its game modes'
+# methods compiled in units of their own (cfg tb_units, crates/room/build.rs and crates/units).
+[profile.fast]
+inherits = "release"
+lto = "off"
+# (1024, not 256: with tb_units (crates/units) each game mode's impl Room block is a unit of its own, about 650 in all;
+# under the cap none are merged, so an edit re-optimises its own block's unit and not a merged group of them)
+codegen-units = 1024
+incremental = true
+debug = 0
+
+[profile.profiling]
+inherits = "fast"
+debug = "line-tables-only"

@@ -1,0 +1,102 @@
+/* The ranked page (pages/Ranked.tsx), a place in Play's layout (pages/PlayShell.tsx: the title is the layout's, the game
+   pick on its title row): one line of season meta, then you now, your last games, the board, how ranked works and the
+   season's rewards. The board's table is ui/rankedDock.css's. */
+.rkp { max-width: 1040px; min-width: 0; }
+.rkp-head { margin-bottom: var(--sp-3); }
+/* (one line from the first frame, the quiet bar too, so the panel below stays put when the season comes) */
+.rkp-meta { display: block; height: 22px; line-height: 22px; color: var(--ink2); font-size: var(--fs-md); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rkp-meta .rk-wait { width: 20em; }
+.rkp-games { display: flex; flex: none; gap: 4px; padding: 3px; border-radius: 10px; background: rgba(255, 255, 255, .05); }
+.rkp-game { height: 30px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--ink2); font: 700 13px var(--body); cursor: pointer; }
+.rkp-game:hover { color: var(--ink); background: rgba(255, 255, 255, .06); }
+.rkp-game.on { color: var(--ink); background: rgba(79, 214, 138, .18); box-shadow: inset 0 0 0 1px rgba(79, 214, 138, .45); }
+
+.rkp-you { padding: var(--sp-5); }
+.rkp-skel { height: 132px; }
+.rkp-you-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--sp-6); align-items: stretch; }
+.rkp-now { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rkp-big { font: 700 32px/1.15 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.rkp-line { color: var(--ink2); font-size: var(--fs-md); font-variant-numeric: tabular-nums; }
+.rkp-line.muted { color: var(--muted); font-size: var(--fs-sm); }
+.rkp-go { margin-top: var(--sp-3); }
+.rkp-go .rk-play { display: flex; justify-content: flex-start; max-width: 100%; }
+/* (Play ranked keeps one box from its first frame: the column's width, two lines tall, so nothing moves when the status
+   arrives and its words fit whole at 1440 ("4 more for a ..." was cut at one line), the two lines balanced so no word
+   hangs alone; the rating is the panel's own big line) */
+.rkp-go .rk-play-btn { width: 100%; height: 64px; padding: 0 16px; justify-content: flex-start; overflow: hidden; }
+.rkp-go .rk-txt { display: block; max-height: 40px; overflow: hidden; min-width: 0; line-height: 20px; white-space: normal; text-wrap: balance; text-align: left; }
+.rkp-go .rk-sub { display: none; }
+/* (while the page's read is out: the panel's lines as quiet bars, the graph as a skeleton, Play ranked already there) */
+.rkp-big .rk-wait { width: 6em; height: .5em; }
+.rkp-line .rk-wait { width: 11em; }
+.rkp-line.muted .rk-wait { width: 7em; }
+.rkp-graph-wait { border: 0; border-radius: var(--r-md); }
+.rkp-graph figcaption .rk-wait { width: 14em; }
+/* (How ranked works is this page's own section below) */
+.rkp-go .rk-how-btn { display: none; }
+.rkp-need, .rkp-err { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); font-size: var(--fs-md); color: var(--ink); }
+
+.rkp-graph { margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.rkp-graph-none { justify-content: center; align-items: center; min-height: 96px; border: 1px dashed var(--line2); border-radius: var(--r-md); padding: var(--sp-3); text-align: center; }
+/* (the season chart, ui/seasonChart.tsx: bottom of the panel's column, as the graph was) */
+.rkp-chart { justify-content: flex-end; }
+.rkp-plot { position: relative; flex: 1; min-height: 110px; padding-left: 44px; }
+.rkp-plot svg { display: block; width: 100%; height: 100%; min-height: 110px; overflow: visible; }
+.rkp-plot polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.rkp-plot .rkp-area { opacity: .12; }
+.rkp-ax { position: absolute; left: 0; width: 40px; text-align: right; color: var(--muted); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.rkp-ax.hi { top: 0; }
+.rkp-ax.lo { bottom: 0; }
+
+.rkp-sec { margin-top: var(--sp-8); }
+.rkp-sec h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-panel); }
+.rkp-sec h3 { margin: var(--sp-5) 0 var(--sp-2); font-size: var(--fs-md); }
+.rkp-empty { color: var(--ink2); margin: 0; }
+.rkp-table td { white-space: nowrap; }
+.rkp-table .rkp-map { white-space: normal; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+.rkp-res.win { color: var(--green); }
+.rkp-res.loss, .rkp-res.left { color: var(--red-ink); }
+.rkp-res.tie { color: var(--ink2); }
+.rkp-note { margin: 6px 0 0; }
+td:is(.rk-board tr.rk-pinned *) { border-top: 2px dashed var(--line2); }
+
+.rkp-text { color: var(--ink2); font-size: var(--fs-md); line-height: 1.55; margin: 0; max-width: 760px; }
+ul.rkp-text { padding-left: 1.2em; display: grid; gap: 4px; }
+.rkp-how > .rkp-text:last-child { margin-top: var(--sp-4); }
+
+.rkp-scale { max-width: 760px; }
+.rkp-bar { position: relative; display: flex; height: 12px; border-radius: 6px; overflow: visible; }
+.rkp-bar > span { flex-basis: 0; height: 100%; }
+.rkp-bar > span:first-child { border-radius: 6px 0 0 6px; }
+.rkp-bar > span:last-of-type { border-radius: 0 6px 6px 0; }
+.rkp-you-mark { position: absolute; top: -5px; width: 4px; height: 22px; margin-left: -2px; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 2px var(--bg); }
+.rkp-names { display: flex; margin-top: 6px; }
+.rkp-names > span { flex-basis: 0; min-width: 0; display: flex; flex-direction: column; gap: 1px; padding-right: 4px; }
+.rkp-names b { font-size: var(--fs-sm); }
+.rkp-names small { color: var(--muted); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+
+.rkp-flairs { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin: var(--sp-3) 0 0; padding: 0; }
+.rkp-flairs li { display: flex; align-items: center; gap: 8px; color: var(--ink2); font-size: var(--fs-sm); }
+
+@media (max-width: 720px) {
+  .rkp-you-in { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .rkp-big { font-size: 26px; }
+}
+@media (max-width: 520px) {
+  /* (the season line: two lines kept from the first frame, so the panel below stays put when it comes) */
+  .rkp-meta { height: 44px; white-space: normal; }
+  .rkp-you { padding: var(--sp-4); }
+  /* (Play's own button: its status wraps instead of running off a phone) */
+  .rkp-go .rk-play { min-width: 0; }
+  .rkp-names { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 0; }
+  .rkp-table th, .rkp-table td { padding: 8px 6px; }
+}
+
+/* in the ranked line: where Play ranked was */
+.rkp-queue { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; padding: 10px 12px; border-radius: var(--r-md); background: rgba(79, 214, 138, .08); box-shadow: inset 0 0 0 1px rgba(79, 214, 138, .3); font-size: var(--fs-md); }
+.rkp-qtime { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 700; }
+.rkp-qwho { color: var(--ink2); font-size: var(--fs-sm); }
+.rkp-queue .btn { margin-left: auto; }
+.rkp-pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--green); animation: rkp-pulse 1.4s ease-in-out infinite; }
+@keyframes rkp-pulse { 50% { opacity: .35; transform: scale(.8); } }
+@media (prefers-reduced-motion: reduce) { .rkp-pulse { animation: none; } }

@@ -1,0 +1,63 @@
+/* The joiner page (pages/Joiner.tsx): the whole window, the game's loading look (ui/loadWait.css: the ring, the balls),
+   one card in the middle, nothing else. The orbit's own styles come from loadWait.css, which App.tsx loads with every page. */
+.jn {
+  position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: var(--bg); color: var(--ink2);
+  overflow-y: auto; animation: lw-in .15s ease-out both;
+}
+.jn-top { display: flex; align-items: center; height: 56px; padding: 0 20px; flex: none; }
+.jn-logo { display: inline-flex; opacity: .85; }
+.jn-logo:hover { opacity: 1; }
+.jn-main {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  padding: 12px 16px 72px; outline: none;
+}
+.jn-card { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; max-width: 440px; text-align: center; }
+.jn-orbit { width: 72px; height: 72px; margin-bottom: 14px; }
+.jn-orbit .lw-ball { width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+.jn-orbit .lw-red { animation-name: jn-chase; }
+.jn-orbit .lw-blue { animation-name: jn-run; }
+@keyframes jn-run { from { transform: rotate(90deg) translateX(27px); } to { transform: rotate(450deg) translateX(27px); } }
+@keyframes jn-chase { from { transform: rotate(0deg) translateX(27px); } to { transform: rotate(360deg) translateX(27px); } }
+.jn-mark { display: grid; place-items: center; width: 72px; height: 72px; margin-bottom: 14px; border-radius: 50%; }
+.jn-still { box-shadow: inset 0 0 0 2px rgba(140, 165, 220, 0.16); }
+.jn-x { background: rgba(255, 77, 109, 0.1); box-shadow: inset 0 0 0 2px rgba(255, 77, 109, 0.45); color: var(--red-ink); font: 800 28px/1 var(--display); }
+
+.jn-what { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.jn-head { margin: 0 0 4px; font: 700 32px/1.15 var(--display); letter-spacing: -0.015em; color: var(--ink); animation: lw-in .2s ease-out both; }
+.jn-line { margin: 0; font-size: 16px; color: var(--ink2); }
+.jn-err { margin: 0; max-width: 400px; font-size: 15.5px; color: var(--red-ink); }
+.jn-clock { margin: 8px 0 0; font: 600 22px/1 var(--display); font-variant-numeric: tabular-nums; color: var(--ink); opacity: .8; }
+.jn-acts { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+.jn-acts .btn { min-width: 132px; }
+.jn-note { margin: 0; max-width: 440px; padding: 8px 14px; border-radius: 10px; font-size: 13.5px; text-align: center; color: var(--ink2); background: rgba(255, 196, 77, 0.08); box-shadow: inset 0 0 0 1px rgba(255, 196, 77, 0.28); }
+.jn-check:empty, .jn-slot:empty { display: none; }
+.jn-slot { margin-top: 10px; }
+.jn-small { margin: 6px 0 0; font-size: 13.5px; color: var(--muted); }
+/* (ranked's ready check: the corner's card in the middle says it; the page's card stays out of its way) */
+.jn-behind .jn-card > :not(.jn-check) { visibility: hidden; }
+
+@media (max-width: 520px) {
+  .jn-top { height: 48px; padding: 0 16px; }
+  .jn-head { font-size: 26px; }
+  .jn-orbit, .jn-mark { width: 60px; height: 60px; margin-bottom: 10px; }
+  .jn-acts { width: 100%; }
+  .jn-acts .btn { flex: 1; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jn-orbit .lw-red, .jn-orbit .lw-blue { animation-duration: 3s; }
+}
+
+/* (the ranked corner's chips repeat this page's lines: hidden here; the ready card, .rk-found, is outside .rk-dock) */
+html.on-joiner .rk-dock { display: none; }
+/* the game page's part of the one screen (game/joinWait.tsx, lib/joinerArrival.ts): no fade in, over the game as the
+   full loading screen is */
+.jn-cont { animation: none; z-index: 50; }
+/* the live games under the card (ui/joinerGames.tsx): the card keeps its place when they arrive or go */
+.jn-has-games .jn-main { justify-content: flex-start; padding-top: clamp(24px, 12vh, 120px); }
+.jn-games { width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; animation: lw-in .2s ease-out both; }
+.jn-games-head { margin: 0 0 2px 2px; font-size: 13px; font-weight: 600; color: var(--muted); text-align: left; }
+@media (max-width: 560px) {
+  .jn-has-games .jn-main { padding-top: 16px; }
+  .jn-games { margin-top: 4px; }
+}
+.jn-cont .jn-head { animation: none; }

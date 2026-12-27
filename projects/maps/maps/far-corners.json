@@ -1,0 +1,25 @@
+{
+    "info": {
+        "name": "Far Corners",
+        "author": "Anonymous"
+    },
+    "switches": {},
+    "fields": {},
+    "portals": {},
+    "spawnPoints": {
+        "red": [
+            {
+                "x": 6,
+                "y": 19,
+                "radius": 2
+            }
+        ],
+        "blue": [
+            {
+                "x": 44,
+                "y": 11,
+                "radius": 2
+            }
+        ]
+    }
+}

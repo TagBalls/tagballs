@@ -1,0 +1,141 @@
+/* Adventures (pages/Adventures.tsx, Adventure.tsx, AdventurePlay.tsx, game/adventureMap.tsx). The course picker's
+   measures (courses.css): cards with 14 px gaps, name 16 px bold, facts 12.5 px muted, one yellow accent, nothing moving.
+   Every box is sized before its data. */
+
+/* the list */
+.avn-sorts { display: flex; gap: 6px; flex-wrap: wrap; }
+.avn-tab { border: 1px solid var(--line); background: transparent; color: var(--ink2); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; line-height: 1.2; }
+.avn-tab:hover { color: var(--ink); border-color: var(--line2, var(--line)); }
+.avn-tab.on { background: var(--yellow); border-color: var(--yellow); color: #1b1600; font-weight: 600; }
+.avn-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.avn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.avn-card { display: flex; flex-direction: column; border: 1px solid var(--panel-border); border-radius: var(--r-md, 12px); background: var(--panel); color: var(--ink); overflow: hidden; text-decoration: none; transition: border-color 0.12s var(--ease, ease); }
+.avn-card:hover { border-color: var(--line2); text-decoration: none; }
+.avn-card:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.avn-pic { display: block; aspect-ratio: 2 / 1; background: radial-gradient(ellipse at 50% 40%, var(--card2), var(--card) 75%); overflow: hidden; }
+.avn-pic canvas { display: block; width: 100%; height: 100%; }
+.avn-body { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px 12px; min-width: 0; }
+.avn-name { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.avn-by, .avn-facts { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.avn-facts { color: var(--ink2); }
+.avn-skel .avn-name, .avn-skel .avn-facts { background: var(--card2); border-radius: 4px; width: 70%; }
+.avn-skel .avn-facts { width: 45%; }
+.avn-empty { padding: 28px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.avn-empty p { margin: 0; }
+.avn-list .pager { margin-top: 18px; }
+
+/* an adventure */
+.page.avn-page { max-width: 1180px; }
+.avn-back { display: inline-block; font-size: 13px; color: var(--muted); margin: 2px 0 6px; }
+.avn-head { display: flex; align-items: center; justify-content: space-between; gap: 12px 18px; flex-wrap: wrap; margin: 0 0 10px; min-height: 52px; }
+.avn-title { min-width: 0; }
+.avn-title h1 { font-size: 26px; margin: 0; overflow-wrap: anywhere; }
+.avn-meta { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.avn-go { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.avn-go .btn.lg { height: 44px; padding: 0 24px; font-size: 17px; }
+.avn-line, .avn-pick { margin: 0 0 8px; font-size: 14px; }
+.avn-pick { font-weight: 700; color: var(--yellow); }
+.avn-quiet { font-size: 12.5px; margin: 8px 0 0; }
+.avn-map-wait { height: 260px; }
+
+/* hearts */
+.avn-hearts { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.avn-heart { display: inline-block; width: 16px; height: 15px; background: #e5484d; clip-path: path('M8 15 L1.4 8.2 A4 4 0 0 1 8 2.6 A4 4 0 0 1 14.6 8.2 Z'); }
+.avn-heart.gone { background: var(--line2, #555); opacity: 0.55; }
+.avn-hearts .avn-heart:only-child { margin-right: 4px; }
+
+/* the end card */
+.avn-end { padding: 16px 18px; margin: 0 0 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; }
+.avn-end h2 { margin: 0; font-size: 22px; }
+.avn-end.won h2 { color: var(--yellow); }
+.avn-end-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+
+/* the map: both layouts as variables, the box picks one */
+.am { position: relative; height: var(--h); margin: 4px 0 6px; border: 1px solid var(--panel-border); border-radius: var(--r-md, 12px); background: var(--panel); }
+.am-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.am-v { display: none; }
+.am-l { stroke: var(--line2, #666); stroke-width: 2; }
+.am-l.route { stroke: var(--yellow); stroke-width: 4; }
+.am-l.gone { opacity: 0.35; }
+.am-n { position: absolute; left: var(--x); top: var(--y); width: 112px; margin-left: -56px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: center; }
+button.am-n { cursor: pointer; }
+.am-pic { position: relative; display: block; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: var(--card2); box-shadow: 0 0 0 2px var(--panel-border); }
+.am-pic canvas { display: block; width: 100% !important; height: 100% !important; }
+.am-name { position: relative; max-width: 100%; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; padding: 0 4px; border-radius: 4px; background: var(--panel-solid, var(--bg2, #141a2a)); }
+.am-word { position: relative; font-size: 11px; color: var(--muted); min-height: 14px; padding: 0 4px; border-radius: 4px; background: var(--panel-solid, var(--bg2, #141a2a)); }
+.am-word:empty { background: none; }
+.am-n.open .am-pic { box-shadow: 0 0 0 3px var(--yellow); }
+button.am-n:hover .am-pic { box-shadow: 0 0 0 4px var(--yellow); }
+button.am-n:focus-visible { outline: none; }
+button.am-n:focus-visible .am-pic { outline: 2px solid var(--ink); outline-offset: 4px; }
+.am-n.locked .am-pic { filter: grayscale(0.8); }
+.am-n.off .am-pic { filter: grayscale(1); opacity: 0.55; }
+.am-n.locked .am-name, .am-n.off .am-name { color: var(--muted); }
+.am-n.gone { opacity: 0.35; }
+.am-n.gone .am-pic { filter: grayscale(1); }
+.am-n.done .am-pic { box-shadow: 0 0 0 2px var(--green, #3ba55d); }
+.am-tick { position: absolute; top: 0; left: calc(50% + 18px); width: 20px; height: 20px; border-radius: 50%; background: var(--green, #3ba55d); color: #fff; font-size: 12px; line-height: 20px; font-weight: 700; }
+.am-ball { position: absolute; top: 40px; left: calc(50% - 40px); width: 30px; height: 30px; }
+.am-ball canvas { display: block; }
+.am-dot { border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 2px var(--panel); width: 18px; height: 18px; top: 46px; left: calc(50% - 34px); }
+@media (max-width: 640px) {
+  .am { height: var(--vh); }
+  .am-h { display: none; }
+  .am-v { display: block; }
+  .am-n { left: var(--vx); top: var(--vy); width: 104px; margin-left: -52px; }
+}
+
+/* below the map */
+.avn-below { margin-top: 14px; font-size: 13.5px; }
+.avn-below p { margin: 0 0 6px; }
+.avn-report { margin-top: 6px; }
+.avn-report-form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* the play bar */
+.avn-bar .avn-hearts { margin-right: 4px; }
+.avn-bar-name { font-weight: 600; max-width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.avn-cost { font-size: 12.5px; color: var(--ink2); }
+
+/* your adventures and New adventure (pages/Adventures.tsx) */
+.avn-make { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.avn-make .input { width: 220px; max-width: 60vw; }
+.avn-make-err { flex-basis: 100%; font-size: 12.5px; color: var(--red, #e5484d); }
+.avn-mine { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin: 0 0 16px; }
+.avn-mine-row { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border: 1px solid var(--panel-border); border-radius: var(--r-md, 12px); background: var(--panel); color: var(--ink); text-decoration: none; min-width: 0; }
+.avn-mine-row:hover { border-color: var(--line2); text-decoration: none; }
+.avn-mine-row:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.avn-about { color: var(--ink2); overflow-wrap: anywhere; }
+
+/* the editor (pages/AdventureEdit.tsx): the map and its settings, the courses beside (under on a phone) */
+.avn-ed { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 14px; align-items: start; }
+.avn-ed-main { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.avn-ed-main .am { margin: 0; }
+.avn-ed-side { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; gap: 8px; padding: 12px; position: sticky; top: 64px; max-height: calc(100vh - 80px); overflow: auto; }
+.avn-ed-side h3 { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 600; text-transform: none; }
+.avn-ed-side .muted { margin: 0; font-size: 13px; }
+.avn-pk { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.avn-pk-row { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.avn-pk-name { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.avn-pk-word { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.avn-pk-pages { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
+.avn-ed-none { display: flex; align-items: center; justify-content: center; height: 200px; }
+.avn-ed-line { min-height: 20px; }
+.avn-ed-line.bad { color: var(--yellow); }
+.avn-ed-node { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.avn-ed-node-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.avn-ed-node-head h3 { margin: 0 auto 0 0; font-size: 16px; min-width: 0; overflow-wrap: anywhere; }
+.avn-ed-node-head .btn[aria-pressed='true'] { background: var(--yellow); border-color: var(--yellow); color: #1b1600; }
+.avn-ed-exits { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; }
+.avn-ed-form { padding: 12px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) 90px; gap: 10px; align-items: end; }
+.avn-ed-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--muted); min-width: 0; }
+.avn-ed-form textarea { resize: vertical; min-height: 38px; font: inherit; }
+.avn-ed-btns { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.avn-ed-gap { flex: 1; }
+.am-n.edit .am-pic { box-shadow: 0 0 0 2px var(--line2, #666); }
+.am-n.edit.sel .am-pic { box-shadow: 0 0 0 4px var(--yellow); }
+@media (max-width: 860px) {
+  .avn-ed { grid-template-columns: minmax(0, 1fr); }
+  .avn-ed-main, .avn-ed-side { grid-column: 1; grid-row: auto; }
+  .avn-ed-side { position: static; max-height: none; }
+  .avn-ed-form { grid-template-columns: minmax(0, 1fr); }
+}

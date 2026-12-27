@@ -1,0 +1,62 @@
+/* Leaderboards (pages/Leaders.tsx), all under the page's .lbp (the lobby kit has its own .lb-bar and .lb-main: the
+   page's old ones restyled the lobby once this file had loaded). One row of controls: the boards as the site's
+   segmented control, then labelled menus (ui/pickMenu.tsx) the control's height (42 px: 32 px segments, 4 px padding,
+   1 px edge), 10 px apart. */
+.lbp { --pick-h: 42px; }
+.lbp .lbp-head { margin-bottom: 18px; }
+.lbp .lbp-head h1 { margin: 0; }
+.lbp .lbp-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; min-height: var(--pick-h); margin-bottom: 16px; }
+.lbp .lbp-boards { flex: none; max-width: 100%; }
+.lbp .lbp-boards > button, .lbp .lbp-boards .pick-menu-seg > button { height: 32px; padding: 0 14px; font-size: 13.5px; }
+.lbp .lbp-scope { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.lbp .lbp-scope:empty { display: none; }
+/* the board while the next one loads: up, dimmed, not clickable */
+.lbp .lbp-body, .lbp .lbp-empty { transition: opacity .15s; }
+.lbp .loading { opacity: .5; pointer-events: none; }
+.lbp .lbp-empty { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 8px 0 0; color: var(--ink2); font-size: var(--fs-md); }
+.lbp .lbp-note { margin-top: 14px; }
+.lbp .lbp-you { margin: 14px 0 0; }
+/* the podium: as tall as its tallest can be (first place with an @handle line), whoever is on it, so the table under
+   it starts at one place on every board; the spots sit on its floor. First place keeps the handle line's room when it
+   has no handle (.podium-keep, Leaders.tsx), so its ball, medal and lines set that height (the min-heights alone fell
+   20 px short once the podium drew balls) */
+.lbp .podium { min-height: 206px; }
+.lbp .podium .podium-keep { visibility: hidden; }
+/* the table: names from one column (the flair's place kept), cut with … rather than pushing the numbers off the
+   panel; numbers in tabular figures, right-aligned; your row as the site marks you in game tables */
+.lbp .leaders th.rank { width: 52px; }
+.lbp .leaders td.lbp-player { width: 100%; max-width: 0; }
+.lbp .leaders .leader-name { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+.lbp .lbp-flair { flex: none; display: grid; place-items: center; width: 28px; height: 28px; }
+.lbp .leader-names { flex: 1 1 auto; }
+.lbp .leader-names > .lbp-nameline { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: visible; }
+.lbp .lbp-nameline > * { flex: none; }
+.lbp .lbp-nameline > .lbp-n { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lbp .leaders td.val, .lbp .leaders td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lbp .leaders tbody tr.me td { background: rgba(255, 255, 255, 0.07); }
+.lbp .leaders tbody tr.me .rank { color: var(--ink); }
+@media (max-width: 640px) {
+  .lbp .podium { min-height: 186px; }
+  /* phones: the boards on one line, what they count under them, the menus sharing the width (a long one on a line of
+     its own rather than cut) */
+  .lbp .lbp-scope { margin-left: 0; width: 100%; flex-wrap: wrap; }
+  .lbp .lbp-scope .pick-menu { flex: 1 1 auto; min-width: 0; }
+  .lbp .lbp-scope .pick-menu-btn { width: 100%; min-width: 0; }
+  .lbp .lbp-scope .pick-menu-v { flex: 1 1 auto; text-align: left; }
+}
+/* when Today, This week or This month turns over, in your own time (Leaders.tsx; a11y time zones) */
+.lb-resets { align-self: center; white-space: nowrap; }
+
+.page.lbp { max-width: 1412px; }
+@media (max-width: 899px) { .page.lbp { max-width: 1200px; } }
+.lbp .lbp-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; height: var(--pick-h); margin: 0 0 18px; }
+/* (one height whatever the font or the menus: the panel's top is the same on every place) */
+@media (max-width: 899px) { .lbp .lbp-top { height: auto; min-height: var(--pick-h); } }
+.lbp .lbp-top h1 { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 26px; line-height: 1.1; letter-spacing: -.01em; }
+.lbp .lbp-top .lbp-bar { flex: 1 1 auto; min-width: 0; margin: 0; }
+.lbp .lbp-bar.feat { display: none; }
+.lbp .podium-ball { margin-bottom: 2px; }
+/* the ranked board's heading, a link to the ranked page (pages/Ranked.tsx) */
+.lbp .lbp-rk-h { margin: 0 0 6px; font-size: var(--fs-panel); }
+.lbp .lbp-rk-h a { color: inherit; text-decoration: none; }
+.lbp .lbp-rk-h a:hover { text-decoration: underline; }

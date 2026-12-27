@@ -1,0 +1,30 @@
+@keyframes cup-pulse { 50% { box-shadow: 0 0 0 6px rgba(255, 77, 109, 0); } }
+.cup-panel-head .pill { gap: 6px; }
+.cup-side.won { color: var(--ink); font-weight: 800; }
+.cup-side.lost { color: var(--muted); }
+.cup-champ.on .flair { opacity: 1; }
+.cup-team-player > .muted { font-size: 12px; font-variant-numeric: tabular-nums; }
+.cup-signups .pill { padding: 1px 7px; }
+
+/* ---------- Home: the note in the launch panel ---------- */
+.cup-note {
+  display: flex; align-items: center; gap: 9px; margin-top: 10px; padding: 8px 12px; border-radius: 12px; font-size: 13.5px; font-weight: 700;
+  color: var(--ink2); border: 1px solid var(--line2); background: rgba(255, 255, 255, .03); transition: border-color .15s, background .15s;
+}
+.cup-note:hover { color: var(--ink); border-color: #44547f; background: rgba(255, 255, 255, .06); }
+.cup-note .ico { color: var(--yellow); flex: none; }
+.cup-note-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cup-note-cta { flex: none; color: var(--blue-ink); }
+.cup-note.soon { border-color: rgba(255, 210, 63, .4); background: rgba(255, 210, 63, .07); color: var(--ink); }
+.cup-note.live { border-color: rgba(255, 77, 109, .45); background: rgba(255, 77, 109, .08); }
+.cup-note.live .ico { color: var(--red-ink); }
+
+/* the activity feed's cup line */
+.k-cup .activity-ico { color: #ffd23f; background: rgba(255, 210, 63, .14); }
+.admin-cup-head .muted { flex: 1; min-width: 200px; }
+.cup-myteam > .muted { margin: 0 0 12px; }
+.cup-myteam-head .tm-tag { min-width: 44px; height: 26px; font-size: 12px; border-radius: 8px; }
+.cup-myteam-rank.none { color: var(--muted); }
+.cup-myteam-links .count-badge { margin-left: 6px; }
+.cup-team-head .tm-tag { min-width: 36px; height: 20px; font-size: 10.5px; }
+.cup-signups .tm-tag { min-width: 32px; height: 18px; font-size: 10px; padding: 0 4px; }

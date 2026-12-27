@@ -1,0 +1,125 @@
+/* The stats pages: the match page (/m/<id>), a map's stats (/stats/map/<id>), the profile's Stats tab and the
+   Leaders page's stat boards. */
+
+/* ---------- shared ---------- */
+.st-panel { padding: 18px 20px; margin-top: 16px; }
+.st-panel > h2, .st-head h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+.st-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.st-scroll { overflow-x: auto; margin: 0 -6px; padding: 0 6px; }
+.st-table { width: 100%; font-variant-numeric: tabular-nums; font-size: 13.5px; }
+.st-table th { font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 800; padding: 8px 6px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.st-table td { padding: 8px 6px; text-align: right; color: var(--ink2); border-bottom: 1px solid rgba(34, 45, 72, 0.6); white-space: nowrap; }
+.st-table th:first-child, .st-table td:first-child { text-align: left; }
+.st-table tbody tr:last-child td { border-bottom: 0; }
+.st-table tbody tr:hover td { background: rgba(255, 255, 255, 0.03); }
+.st-table td.st-strong { color: var(--ink); font-weight: 800; }
+.st-table tr.st-total td { color: var(--muted); font-weight: 700; font-size: 12.5px; background: rgba(255, 255, 255, 0.02); }
+.st-table td.st-top { color: var(--yellow); font-weight: 800; }
+.st-table th.st-o { color: var(--red-ink); }
+.st-table th.st-d { color: var(--blue-ink); }
+.st-table th.st-s { color: var(--green); }
+.st-table th.st-gap, .st-table td.st-gap { border-left: 1px solid rgba(47, 60, 96, 0.55); }
+.st-table a { color: var(--ink); font-weight: 700; text-decoration: none; }
+.st-table a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.st-name { display: inline-flex; align-items: center; gap: 6px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+.st-name.t1, .st-name.t1 a { color: var(--red-ink); }
+.st-name.t2, .st-name.t2 a { color: var(--blue-ink); }
+.st-bot { color: var(--muted); font-size: 11px; font-weight: 700; }
+/* the match page: a player's caps by name (Brace to Double hat trick, game/capNames.ts) */
+.st-capname { color: var(--yellow); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.st-note { margin: 12px 0 0; }
+.st-empty { padding: 28px 20px; text-align: center; }
+.st-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; margin-top: 16px; }
+.st-tiles .stat-tile .v.o { color: var(--red-ink); }
+.st-tiles .stat-tile .v.d { color: var(--blue-ink); }
+.st-tiles .stat-tile .v.s { color: var(--green); }
+.st-tiles .stat-tile .sub { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+/* ---------- match page ---------- */
+.mt-hero { padding: 22px 24px; display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; }
+.mt-hero h1 { margin: 10px 0 4px; font-size: clamp(28px, 3vw, 40px); letter-spacing: -.03em; }
+.mt-hero h1 a { color: inherit; text-decoration: none; }
+.mt-hero h1 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.mt-meta { color: var(--muted); font-size: 13.5px; font-weight: 600; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.mt-score { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.mt-score-n { display: flex; align-items: baseline; gap: 10px; font: 800 52px/1 var(--display); font-variant-numeric: tabular-nums; }
+.mt-score-n .red { color: var(--red); }
+.mt-score-n .blue { color: var(--blue); }
+.mt-score-n .dash { color: var(--muted); font-size: 32px; }
+.mt-winner { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); }
+.mt-winner.t1 { color: var(--red-ink); }
+.mt-winner.t2 { color: var(--blue-ink); }
+
+.mt-chart { position: relative; }
+.mt-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mt-chart .grid { stroke: rgba(140, 165, 220, 0.12); stroke-width: 1; }
+.mt-chart .axis { fill: var(--muted); font: 600 11px var(--body); }
+.mt-chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.mt-chart .line.t1 { stroke: var(--red); }
+.mt-chart .line.t2 { stroke: var(--blue); }
+.mt-chart .dot { stroke: var(--card); stroke-width: 2; }
+.mt-chart .dot.t1 { fill: var(--red); }
+.mt-chart .dot.t2 { fill: var(--blue); }
+.mt-chart .end-label { font: 800 12px var(--body); fill: var(--ink2); }
+.mt-chart .hair { stroke: rgba(241, 244, 251, 0.35); stroke-width: 1; }
+.mt-tip { position: absolute; top: 0; pointer-events: none; background: #0b1020; border: 1px solid var(--line2); border-radius: 10px; padding: 7px 10px; font-size: 12px; color: var(--ink2); white-space: nowrap; transform: translateX(-50%); box-shadow: var(--shadow); }
+.mt-tip b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.mt-tip .k { display: flex; align-items: center; gap: 6px; }
+.mt-tip .k i { width: 12px; height: 2px; border-radius: 2px; display: inline-block; }
+.mt-tip .k i.t1 { background: var(--red); }
+.mt-tip .k i.t2 { background: var(--blue); }
+.mt-legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--ink2); font-weight: 600; }
+.mt-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.mt-legend i { width: 14px; height: 2px; border-radius: 2px; }
+.mt-legend i.t1 { background: var(--red); }
+.mt-legend i.t2 { background: var(--blue); }
+
+.mt-feed { list-style: none; margin: 0; padding: 0; max-height: 520px; overflow-y: auto; }
+.mt-feed li { display: grid; grid-template-columns: 52px 18px 1fr; gap: 8px; align-items: center; padding: 7px 4px; border-bottom: 1px solid rgba(34, 45, 72, 0.55); font-size: 13.5px; color: var(--ink2); }
+.mt-feed li:last-child { border-bottom: 0; }
+.mt-feed .t { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 700; font-size: 12.5px; }
+.mt-feed .ico { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); justify-self: center; }
+.mt-feed .ico.t1 { background: var(--red); }
+.mt-feed .ico.t2 { background: var(--blue); }
+.mt-feed .ico.sq { border-radius: 2px; }
+.mt-feed li.cap { color: var(--ink); font-weight: 700; background: rgba(255, 210, 63, 0.05); }
+.mt-feed li.cap .score { margin-left: 8px; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+.mt-feed .who.t1 { color: var(--red-ink); font-weight: 700; }
+.mt-feed .who.t2 { color: var(--blue-ink); font-weight: 700; }
+.mt-two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.mt-two > .st-panel { margin-top: 16px; }
+
+@media (max-width: 860px) {
+  .mt-two { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .mt-hero { grid-template-columns: 1fr; padding: 18px; }
+  .mt-score { align-items: flex-start; }
+  .mt-score-n { font-size: 40px; }
+  .st-panel { padding: 16px 14px; }
+}
+
+/* ---------- map stats ---------- */
+.ms-boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ms-boards .st-panel { margin-top: 16px; }
+.ms-board h3 { margin: 0 0 8px; font-size: 15px; }
+.ms-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(34, 45, 72, 0.55); font-size: 13.5px; }
+.ms-row:last-child { border-bottom: 0; }
+.ms-row .rank { width: 18px; color: var(--muted); font-weight: 800; font-variant-numeric: tabular-nums; }
+.ms-row .who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.ms-row a.who:hover { text-decoration: underline; }
+.ms-row .v { font: 800 15px var(--display); font-variant-numeric: tabular-nums; color: var(--ink); }
+.ms-row .s { color: var(--muted); font-size: 12px; }
+@media (max-width: 760px) { .ms-boards { grid-template-columns: 1fr; } }
+
+/* ---------- profile Stats tab ---------- */
+.ps-split { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+/* ---------- Leaders: stat boards ---------- */
+.sb-stat-picks { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+/* (the menu's height: 32 px segments, 4 px padding, 1 px edge) */
+.sb-stat-picks .sb-count button { height: 32px; padding: 0 14px; font-size: 13.5px; }
+
+/* MapPage: the link to this page beside "Best on this map" */
+.map-all-stats { font: 700 13px var(--body); color: var(--ink2); margin-left: 8px; letter-spacing: 0; }
+.map-all-stats:hover { color: var(--ink); }

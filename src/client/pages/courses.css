@@ -1,0 +1,101 @@
+/* The course picker (pages/Courses.tsx) and the bar over a course played alone (pages/CoursePlay.tsx). The Store's
+   measures (PAGE-LOOK pattern): title row h1 26 px, cards about 218 px with 14 px gaps, name 16 px bold, facts 12.5 px
+   muted, one yellow accent, a 1 px lift on hover and nothing else moving. Every box is sized before its data. */
+.page.courses { max-width: 1412px; }
+.cp-actions { display: flex; gap: 8px; }
+.cp-actions .btn { display: inline-flex; align-items: center; gap: 6px; }
+/* Start here: the featured course (pages/Courses.tsx Featured) */
+.cp-feat { display: flex; align-items: center; gap: 18px; padding: 14px; margin: 0 0 16px; }
+.cp-feat-pic { flex: 0 0 236px; height: 132px; border-radius: var(--r-sm, 8px); overflow: hidden; background: rgba(0, 0, 0, 0.25); }
+.cp-feat-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cp-feat-name { font-size: 22px; margin: 0; }
+.cp-feat .cp-kind { margin: 0; }
+.cp-feat-go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.cp-feat-go .btn { display: inline-flex; align-items: center; gap: 7px; }
+.cp-feat-go .btn.lg { height: 44px; padding: 0 22px; font-size: 17px; }
+@media (max-width: 560px) { .cp-feat { flex-direction: column; align-items: stretch; } .cp-feat-pic { flex-basis: auto; height: 132px; } }
+.cp-bar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; min-height: 36px; }
+.cp-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.cp-tab { border: 1px solid var(--line); background: transparent; color: var(--ink2); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; line-height: 1.2; }
+.cp-tab:hover { color: var(--ink); border-color: var(--line2, var(--line)); }
+.cp-tab.on { background: var(--yellow); border-color: var(--yellow); color: #1b1600; font-weight: 600; }
+/* levels: the marks' colours and the chips' layout are ui/levelMark.css */
+.cp-lvtab.on::before { box-shadow: 0 0 0 1.5px #1b1600; }
+.cp-find { display: flex; gap: 8px; }
+.cp-find input { width: 200px; }
+/* (Difficulty and Sort keep their words: the bar's selects never shrink, sweep SW-16) */
+.cp-find select { flex: none; width: auto; }
+.cp-find .input { height: 36px; padding-top: 0; padding-bottom: 0; }
+.cp-note { margin: -4px 0 12px; }
+
+.cp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+.cp-card { display: flex; flex-direction: column; text-align: left; padding: 0; border: 1px solid var(--panel-border); border-radius: var(--r-md, 12px); background: var(--panel); color: var(--ink); cursor: pointer; overflow: hidden; font: inherit; transition: border-color 0.12s var(--ease, ease); }
+.cp-card:hover { border-color: var(--line2); }
+.cp-card:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.cp-pic { display: block; aspect-ratio: 236 / 132; background: radial-gradient(ellipse at 50% 40%, var(--card2), var(--card) 75%); overflow: hidden; }
+.cp-pic canvas, .cp-sheet-pic canvas { display: block; width: 100%; height: 100%; }
+.cp-card-body { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px 12px; min-width: 0; }
+.cp-name { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp-kind { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
+.cp-stats { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12.5px; color: var(--ink2); min-height: 18px; font-variant-numeric: tabular-nums; }
+.cp-best { font-weight: 700; color: var(--ink); }
+.cp-cleared { color: var(--green, #3ba55d); }
+.cp-par { font-style: normal; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--yellow); color: #1b1600; font-size: 11px; font-weight: 700; }
+.cp-skel { cursor: default; }
+.cp-skel .cp-name, .cp-skel .cp-kind { background: var(--card2); border-radius: 4px; width: 70%; }
+.cp-skel .cp-kind { width: 50%; }
+.cp-skel:hover { border-color: var(--panel-border); }
+.cp-blank { padding: 28px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.cp-blank p { margin: 0; }
+.courses .pager { margin-top: 18px; }
+
+/* the sheet */
+.cp-shade { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.5); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.cp-sheet { position: relative; background: var(--panel), var(--bg2); width: min(520px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 16px 18px 18px; }
+.cp-sheet h2 { margin: 12px 0 2px; font-size: 22px; }
+.cp-sheet-pic { aspect-ratio: 480 / 220; border-radius: var(--r-sm, 8px); overflow: hidden; background: radial-gradient(ellipse at 50% 40%, var(--card2), var(--card) 75%); }
+.cp-sheet-x { position: absolute; top: 8px; right: 10px; z-index: 2; width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, 0.55); color: #fff; font-size: 18px; line-height: 1; cursor: pointer; }
+.cp-times { display: grid; grid-template-columns: 1fr 1.4fr; gap: 14px; margin: 14px 0; font-variant-numeric: tabular-nums; }
+.cp-times b { font-size: 18px; }
+.cp-label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 4px; }
+.cp-sheet-top { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.cp-sheet-top li { display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; min-height: 20px; }
+.cp-sheet-top li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-sheet-top li b { font-size: 13.5px; }
+.cp-skel-line { background: var(--card2); border-radius: 4px; }
+.cp-sheet-go { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+.cp-sheet-go > div { display: flex; flex-direction: column; gap: 6px; }
+.cp-sheet-go .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; }
+
+/* over a course played alone */
+.cp-bar { position: fixed; top: calc(var(--nav-h, 56px) + 10px); left: 50%; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 999px; background: rgba(12, 14, 20, 0.86); color: #fff; font-size: 13.5px; font-variant-numeric: tabular-nums; max-width: calc(100vw - 32px); flex-wrap: wrap; justify-content: center; }
+.cp-bar .muted { color: #c9cbd3; }
+
+@media (max-width: 900px) {
+  .cp-find { width: 100%; }
+  .cp-find input { flex: 1 1 auto; width: auto; min-width: 0; }
+  .cp-find select { flex: 0 0 auto; width: auto; }
+  .cp-find { flex-wrap: wrap; }
+  .cp-find input { flex-basis: 100%; }
+}
+@media (max-width: 520px) {
+  .cp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cp-card-body { padding: 8px 9px 10px; }
+  .cp-name { font-size: 14.5px; }
+  .cp-shade { align-items: flex-end; padding: 0; }
+  .cp-sheet { width: 100%; border-radius: 14px 14px 0 0; max-height: 88vh; }
+  .cp-times, .cp-sheet-go { grid-template-columns: 1fr; }
+  .cp-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: 100%; }
+  .cp-tab { flex: none; }
+}
+@media (max-width: 520px) {
+  .cp-bar { border-radius: 14px; width: calc(100vw - 32px); }
+}
+/* Play alone's pause (pages/CoursePlay.tsx, lib/coursePause.ts): a card over the frozen field, the 3-2-1 after Resume; under the course bar (z 40), whose buttons keep working */
+.cp-pause { position: fixed; inset: 0; z-index: 35; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: rgba(8, 10, 14, 0.55); color: #fff; padding: 16px; }
+.cp-pause > b { font-size: 28px; font-weight: 700; }
+.cp-pause .cp-pause-count { font-size: 64px; font-variant-numeric: tabular-nums; }
+.cp-pause-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+/* a course nobody has cleared yet; the sheet's link to its records (Records place) */
+.cp-unc { color: rgba(255,255,255,.62); }
+.cp-sheet-rec { display: inline-block; margin-top: 6px; }

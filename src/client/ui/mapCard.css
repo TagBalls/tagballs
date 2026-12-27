@@ -1,0 +1,59 @@
+/* The Maps page's map card (ui/mapCard.tsx): fixed sizes, so a grid never jumps while pictures load */
+.mc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.mc { position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: var(--r-md); background: var(--panel); border: 1px solid var(--panel-border); overflow: hidden; transition: border-color .15s var(--ease); }
+.mc:hover { border-color: var(--line2); }
+.mc-art { position: relative; height: 150px; background: #05070d; border-bottom: 1px solid var(--line); }
+.mc-art-link { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 12px; }
+.mc-art .map-preview { max-width: 100%; max-height: 100%; width: auto !important; height: auto !important; border-radius: 4px; }
+.mc-marks { position: absolute; top: 10px; left: 10px; right: 44px; display: flex; gap: 6px; flex-wrap: nowrap; overflow: hidden; }
+.mc-mark { backdrop-filter: blur(6px); white-space: nowrap; cursor: default; }
+/* the badges' colors (shared/mapStats.ts badgesOf): Top rated gold, Hot orange, Popular violet, New blue */
+.pill.mc-orange { background: rgba(255, 140, 66, .16); color: #ffab70; }
+.pill.mc-purple { background: rgba(168, 128, 255, .16); color: #c3a8ff; }
+/* over the picture (drawn with the player's pack, maybe a pale floor): each mark's own tint on the dark backing, so it reads
+   on any floor */
+.mc-marks > .pill.mc-mark { background: color-mix(in srgb, currentColor 16%, var(--over-art)); }
+/* text for screen readers only (a number's words, a badge's reason) */
+.mc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mc-tick { position: absolute; top: 10px; right: 10px; z-index: 1; }
+/* Play on the picture: on hover or keyboard focus; touch screens open the map's page, which has Play */
+.mc-play { position: absolute; right: 10px; bottom: 10px; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s var(--ease); }
+.mc:hover .mc-play, .mc-play:focus-visible { opacity: 1; transform: none; }
+@media (hover: none) { .mc-play { display: none; } }
+.mc-body { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px 12px; min-width: 0; }
+.mc-name { font: 700 16px/22px var(--display); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mc-name:hover { text-decoration: underline; }
+.mc-by, .mc-facts, .mc-stats { font-size: var(--fs-sm); line-height: 18px; height: 18px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mc-by { color: var(--ink2); }
+/* the list's numbers: always one line high, so cards keep one height with or without them */
+.mc-stats { display: flex; gap: 10px; align-items: center; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.mc-stat { display: inline-flex; align-items: center; gap: 4px; flex: none; white-space: nowrap; }
+/* the numbers' icons: one CSS mask each (the same drawings as ui/icons.tsx), not an SVG per number, drawn by the number's
+   own ::before, so 200 cards add no icon nodes (scripts/map-stats-render-bench.tsx) */
+.mc-stat::before { content: ''; flex: none; width: 13px; height: 13px; background: currentColor; opacity: .75; -webkit-mask: var(--mc-i) center / contain no-repeat; mask: var(--mc-i) center / contain no-repeat; }
+.mc-i-play { --mc-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l10.5-6.5z'/%3E%3C/svg%3E"); }
+.mc-i-up { --mc-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 17l5.5-5.5 3.5 3.5L20 8'/%3E%3Cpath d='M14.5 8H20v5.5'/%3E%3C/g%3E%3C/svg%3E"); }
+.mc-i-flame { --mc-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M12 20.5c-3.6 0-6-2.4-6-5.6 0-3.4 2.6-5.2 3.4-8.4 1.9 1.2 2.6 3.1 2.6 4.6.8-.6 1.4-1.6 1.6-2.8 2 1.6 4.4 3.8 4.4 6.6 0 3.2-2.4 5.6-6 5.6z'/%3E%3C/svg%3E"); }
+.mc-i-clock { --mc-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 7.5V12l3 2'/%3E%3C/g%3E%3C/svg%3E"); }
+.mc-i-thumb { --mc-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 10.5v9.5H4.5a1 1 0 0 1-1-1v-7.5a1 1 0 0 1 1-1z'/%3E%3Cpath d='M7.5 10.5 11 3.5a2.3 2.3 0 0 1 2.5 2.4L13 9.5h5.4a2 2 0 0 1 2 2.3l-1.2 6.5a2 2 0 0 1-2 1.7H7.5'/%3E%3C/g%3E%3C/svg%3E"); }
+.mc-i-heart { --mc-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z'/%3E%3C/svg%3E"); }
+.mc-i-people { --mc-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8.5' r='3.5'/%3E%3Cpath d='M2.5 20c1-3.5 3.6-5 6.5-5s5.5 1.5 6.5 5'/%3E%3Cpath d='M16 5.2a3.5 3.5 0 0 1 0 6.6M18 15.3c1.8.6 3 2 3.5 4.7'/%3E%3C/g%3E%3C/svg%3E"); }
+.mc-stat.muted { color: var(--muted); }
+/* select mode: the whole card is the button */
+.mc-select { position: absolute; inset: 0; z-index: 3; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.mc-select:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+.mc.ticked { border-color: rgba(79, 214, 138, 0.6); box-shadow: 0 0 0 1px rgba(79, 214, 138, 0.3); }
+.mc-skel { height: 256px; border-radius: var(--r-md); }
+@media (max-width: 520px) {
+  .mc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .mc-art { height: 96px; }
+  .mc-art-link { padding: 8px; }
+  .mc-body { padding: 8px 10px 10px; }
+  .mc-name { font-size: 14px; line-height: 20px; }
+  .mc-by, .mc-facts, .mc-stats { font-size: 12px; }
+  .mc-stats { gap: 8px; }
+  /* (a phone's card is half the width: the list's own number only) */
+  .mc-stat:nth-child(n + 2) { display: none; }
+  .mc-marks { top: 6px; left: 6px; right: 6px; gap: 4px; }
+  .mc-skel { height: 196px; }
+}

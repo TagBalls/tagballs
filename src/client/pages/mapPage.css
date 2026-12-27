@@ -1,0 +1,28 @@
+/* A map's page (pages/MapPage.tsx): the More row and Map details */
+.map-hero-text .map-actions { align-items: center; }
+.map-actions.map-more { padding-top: 0; }
+.map-more .btn { height: 34px; padding: 0 13px; font-size: 13px; border-radius: 10px; }
+.map-more-btn[aria-expanded='true'] { background: rgba(255, 255, 255, 0.08); }
+.map-details { margin-top: 16px; padding: 0; }
+.map-details > summary { cursor: pointer; padding: 14px 22px; font: 700 15px var(--display); color: var(--ink2); list-style: none; display: flex; align-items: center; gap: 8px; }
+.map-details > summary::-webkit-details-marker { display: none; }
+.map-details > summary::before { content: '+'; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 6px; border: 1px solid var(--line2); font-size: 13px; line-height: 1; }
+.map-details[open] > summary::before { content: '−'; }
+.map-details > summary:hover { color: var(--ink); }
+.map-details-body { display: flex; flex-direction: column; gap: 10px; padding: 0 22px 18px; }
+.map-details-body p { margin: 0; }
+.map-page .stat-tiles.map-stat-tiles { margin-top: 16px; }
+.map-two.one { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1000px) { .map-page .stat-tiles.map-stat-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+@media (max-width: 760px) { .map-page .stat-tiles.map-stat-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .map-actions .rate { margin-left: 0; } }
+/* the votes sit with the actions, on the next line when they don't fit */
+.map-hero-text .map-actions .rate { margin-left: 0; }
+.map-manage .map-details-body > .panel { box-shadow: none; }
+.map-hero-open { position: relative; display: block; max-width: 100%; padding: 0; border: 0; border-radius: 6px; background: none; cursor: pointer; line-height: 0; }
+.map-hero-open canvas { display: block; max-width: 100%; height: auto; }
+.map-hero-expand { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: rgba(8, 11, 20, 0.78); color: #fff; opacity: 0.8; transition: opacity .15s; }
+.map-hero-open:hover .map-hero-expand, .map-hero-open:focus-visible .map-hero-expand { opacity: 1; }
+.map-hero-open:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 2px; }
+.map-earned { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 0 0 12px; }
+.map-earned b { color: var(--ink); }
+.map-actions .vote-thanks { align-self: center; margin-left: 0; }

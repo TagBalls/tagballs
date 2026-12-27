@@ -1,0 +1,73 @@
+.profile .career { position: relative; }
+.career-main { min-width: 0; }
+.career-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 18px; }
+.career-who { min-width: 0; }
+.career-who h1 { margin-top: 0; }
+.profile-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; flex: none; }
+.profile-actions .career-social, .profile-actions .profile-more, .profile-actions .profile-staff { display: contents; }
+.profile-actions .btn { height: 34px; padding: 0 14px; gap: 7px; border-radius: 10px; font: 700 13px/1 var(--body); box-shadow: none; }
+.profile-actions .btn:active { box-shadow: none; }
+.profile-actions .btn.primary { box-shadow: 0 10px 24px -14px rgba(255, 77, 109, 0.85); }
+/* (icons and carets sit on the label's x-height, 1 px under the box's middle at 13 px: the same for every control) */
+.profile-actions .btn .ico { flex: none; display: block; width: 15px; height: 15px; translate: 0 1px; }
+.profile-actions .btn .profile-chev { width: 14px; height: 14px; margin: 0 -4px 0 -2px; opacity: .7; }
+.profile-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 0; margin: 12px 0 14px; color: var(--ink2); font-size: 13.5px; }
+.profile-facts > * + *::before { content: '·'; margin: 0 9px; color: var(--muted); }
+.profile-facts .pill { padding: 0; height: auto; border: 0; background: none; color: inherit; font: inherit; }
+.profile-facts .seen-pill i { margin-right: 5px; }
+.profile-fact-link { padding: 0; border: 0; background: none; color: var(--ink2); font: inherit; cursor: pointer; text-decoration: none; }
+.profile-fact-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.profile-facts .classicgame-pill { color: var(--blue-ink); }
+.profile .xp-row span:last-child { color: var(--ink2); }
+/* staff only: Staff, last in the action row, its box on the page's body */
+.profile-actions .profile-staff-chip { border-color: rgba(110, 168, 255, 0.35); background: rgba(63, 167, 255, 0.1); color: var(--blue-ink); }
+.profile-staff-pop { position: fixed; z-index: 60; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 200px; padding: 10px; border-radius: 12px; box-shadow: var(--shadow); background: linear-gradient(180deg, #1c2640, #121a2b); }
+/* the More menu, on the page's body (the header clips what overflows it) */
+.profile-more-menu { position: fixed; z-index: 60; min-width: 210px; display: flex; flex-direction: column; gap: 2px; padding: 6px; border-radius: 14px; box-shadow: var(--shadow); background: linear-gradient(180deg, #1c2640, #121a2b); }
+.profile-more-menu[hidden] { display: none; }
+.profile-more-item, .profile-more-menu .title-switch, .profile-more-menu .btn { display: flex; align-items: center; justify-content: flex-start; gap: 9px; width: 100%; height: auto; padding: 9px 10px; border: 0; border-radius: 10px; background: transparent; box-shadow: none; color: var(--ink); font: 600 13.5px var(--body); text-align: left; text-decoration: none; cursor: pointer; }
+.profile-more-item:hover, .profile-more-menu .title-switch:hover, .profile-more-menu .btn:hover { background: rgba(255, 255, 255, 0.06); }
+.profile-more-item .ico { color: var(--ink2); }
+.profile-more-menu .title-switch input { margin: 0 1px; }
+.profile-more-voice { padding: 0; }
+/* Overview */
+.profile-wearing, .profile-ach-line { display: flex; align-items: center; gap: 16px; width: 100%; margin: 0 0 16px; padding: 12px 18px; text-align: left; color: var(--ink); font: inherit; cursor: pointer; }
+.profile-wearing:hover, .profile-ach-line:hover { border-color: rgba(140, 165, 220, 0.32); }
+.profile-wearing-ball { flex: none; display: grid; place-items: center; width: 64px; height: 64px; }
+.profile-wearing-ball .store-canvas { width: 64px; height: 64px; }
+.profile-wearing-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.profile-wearing-text .k { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.profile-wearing-list { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 13.5px; color: var(--ink); }
+.profile-wearing-list b { color: var(--muted); font-weight: 600; margin-right: 4px; }
+.profile-ach-line { margin-top: 16px; font-size: 14px; color: var(--ink2); }
+.profile-ach-line b { color: var(--ink); font-size: 16px; margin-right: 3px; }
+.profile-ach-go { margin-left: auto; flex: none; font-size: 13px; font-weight: 700; color: var(--blue-ink); }
+.profile-key-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.profile-serials { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.profile-hint { margin: 12px 0 0; }
+.profile-hint + .section-head { margin-top: 28px; }
+/* a part one click down */
+.profile-morebar { display: flex; align-items: center; justify-content: space-between; width: 100%; margin: 18px 0 4px; padding: 12px 16px; border-radius: 14px; border: 1px dashed var(--line2); background: rgba(6, 9, 18, 0.35); color: var(--ink2); font: 700 14px var(--body); cursor: pointer; }
+.profile-morebar:hover, .profile-morebar.on { color: var(--ink); border-style: solid; }
+.profile-morestats-body { display: flex; flex-direction: column; gap: 16px; margin-top: 12px; }
+/* the Locker: Yours or Everything */
+.lk-show { margin-bottom: 12px; }
+/* the Locker's ground tag tint (locker.tsx): a dot of each tint; team color is red and blue halves */
+.lk-tints { display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%; margin: 0 0 12px; }
+.lk-tints button { display: inline-flex; align-items: center; gap: 6px; }
+.lk-tint-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(90deg, var(--red, #f0505a) 50%, var(--blue, #4d8dff) 50%); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25); }
+.lk-more { display: flex; justify-content: center; margin-top: 14px; }
+/* the stash: Make one click down */
+.stash-makebtn { margin-top: 16px; }
+@media (max-width: 760px) {
+  .career-top { flex-direction: column; align-items: center; }
+  .profile-actions { justify-content: center; }
+  .profile-facts { justify-content: center; }
+  .profile-key-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .profile-ach-line { flex-wrap: wrap; gap: 6px 14px; }
+}
+
+.career-who .plus-mark.has-tip[data-tip]::after, .career-who .staff-mark.has-tip[data-tip]::after { top: calc(100% + 6px); bottom: auto; letter-spacing: normal; }
+.career-who .plus-mark.has-tip { border-radius: 50%; }
+.staff-mark { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: -4px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--blue-ink); opacity: .7; cursor: pointer; align-self: center; }
+.staff-mark:hover, .staff-mark:focus-visible { opacity: 1; background: rgba(63, 167, 255, 0.12); }

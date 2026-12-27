@@ -1,0 +1,30 @@
+/* A course's card (courseCard.tsx): first clear, record, your place. In the game it sits under the run clock; on the
+   end screen and the map page it is a panel of its own. One soft glow for a new best or record, none with reduced
+   motion. */
+.course-card { display: grid; gap: 6px; padding: 10px 14px; border-radius: 14px; background: rgba(12, 16, 26, 0.82); color: #f3f5fa; border: 1px solid rgba(255, 255, 255, 0.12); font-size: 13px; line-height: 1.35; min-width: 0; max-width: 420px; text-align: left; }
+.course-card.v-game { margin: 8px auto 0; pointer-events: auto; box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.6); }
+.course-card.v-end { max-width: none; margin: 0 0 12px; }
+.course-card.v-page { max-width: none; background: var(--panel-2, rgba(127, 127, 127, 0.08)); color: inherit; border-color: var(--line, rgba(127, 127, 127, 0.25)); margin: 0 0 12px; }
+.course-first { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.course-first .course-k { font-weight: 600; }
+.course-when { opacity: 0.7; font-size: 12px; white-space: nowrap; }
+.course-row { display: grid; grid-template-columns: 64px auto 1fr; align-items: baseline; gap: 4px 10px; }
+.course-row .course-k { opacity: 0.7; font-size: 12px; }
+.course-time { font-variant-numeric: tabular-nums; font-size: 15px; }
+.course-sub { min-width: 0; overflow-wrap: anywhere; }
+.course-row.you .course-time { color: #7fd6ff; }
+.v-page .course-row.you .course-time { color: var(--accent, #2a78d6); }
+.course-note { margin: 0; opacity: 0.65; font-size: 12px; }
+.course-card a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.course-badge { justify-self: start; padding: 2px 10px; border-radius: 99px; font-weight: 700; font-size: 12px; letter-spacing: 0.01em; background: #7fd6ff; color: #08131c; }
+.course-badge.wr { background: #f5c542; color: #1d1503; }
+.course-card.cheer { animation: course-glow 1.6s ease-out 1; }
+.course-card.cheer .course-badge { animation: course-pop 0.5s cubic-bezier(.2, 1.4, .4, 1) 1; }
+@keyframes course-glow { 0% { box-shadow: 0 0 0 0 rgba(245, 197, 66, 0.55); } 100% { box-shadow: 0 0 0 14px rgba(245, 197, 66, 0); } }
+@keyframes course-pop { 0% { transform: scale(0.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .course-card.cheer, .course-card.cheer .course-badge { animation: none; } }
+@media (max-width: 640px) { .course-row { grid-template-columns: 56px auto 1fr; } .course-card.v-game { max-width: calc(100vw - 32px); } }
+/* the map page: Watch beside the record */
+.v-page .course-row { grid-template-columns: 64px auto 1fr auto; }
+.course-watch { align-self: baseline; padding: 2px 10px; min-height: 0; font-size: 12px; line-height: 1.5; }
+@media (max-width: 640px) { .v-page .course-row { grid-template-columns: 56px auto 1fr auto; } }

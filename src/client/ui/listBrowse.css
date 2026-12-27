@@ -1,0 +1,47 @@
+/* public lists: the Maps page's Lists tab, list cards and the star button (ui/listBrowse.tsx), the list page's details */
+.lb-bar { display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.lb-search { position: relative; flex: 1 1 260px; min-width: 0; max-width: 420px; display: flex; align-items: center; }
+.lb-search .ico { position: absolute; left: 12px; color: var(--muted); pointer-events: none; }
+.lb-search input { width: 100%; padding-left: 36px; }
+.lb-sorts { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.lb-sorts button { white-space: nowrap; }
+.lb-total { margin-left: auto; }
+.lb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.lb-card { display: flex; flex-direction: column; overflow: hidden; min-width: 0; transition: border-color .2s; }
+.lb-card:hover { border-color: rgba(140, 165, 220, 0.3); }
+.lb-art { display: block; background: #05070d; border-bottom: 1px solid var(--line); }
+.lb-mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 80px 80px; gap: 2px; padding: 2px; }
+.lb-mosaic.empty { display: flex; align-items: center; justify-content: center; height: 164px; color: var(--muted); }
+.lb-cell { display: flex; align-items: center; justify-content: center; overflow: hidden; background: #080b14; border-radius: 4px; }
+.lb-cell canvas { max-width: 100%; max-height: 100%; }
+.lb-body { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px; min-width: 0; }
+.lb-title-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.lb-title { flex: 1; min-width: 0; font-weight: 700; font-size: 16px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-title:hover { color: var(--ink); text-decoration: underline; }
+.lb-title-row .fav-btn { height: 30px; padding: 0 9px; font-size: 12.5px; }
+.lb-meta { overflow-wrap: anywhere; }
+.lb-desc { margin: 0; font-size: 13px; color: var(--ink2); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.lb-tags { max-height: 22px; overflow: hidden; }
+.star-btn.on { color: #ffd166; border-color: rgba(255, 209, 102, 0.55); background: rgba(255, 209, 102, 0.12); }
+.star-btn.on svg { fill: currentColor; }
+.star-btn:disabled { opacity: .75; }
+
+/* the list page: stars, remix, credit, description and tags (pages/Lists.tsx) */
+.list-social { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; margin: -6px 0 16px; }
+.list-social .muted { font-size: 13px; }
+.list-credit { font-size: 13px; color: var(--muted); }
+.list-credit a { color: var(--ink2); }
+.list-about { display: flex; flex-direction: column; gap: 8px; margin: 0 0 18px; max-width: 760px; }
+.list-about p { margin: 0; color: var(--ink2); line-height: 1.45; overflow-wrap: anywhere; }
+.list-edit { display: flex; flex-direction: column; gap: 10px; padding: 14px; margin: 0 0 18px; max-width: 760px; }
+.list-edit textarea { width: 100%; min-height: 64px; resize: vertical; font: inherit; }
+.list-edit-k { font-size: 13px; font-weight: 700; color: var(--ink2); }
+.list-edit .mtag:disabled { opacity: .45; cursor: default; }
+.list-edit-custom { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.list-edit-custom input { height: 26px; width: 140px; font-size: 13px; padding: 0 8px; }
+.list-edit-act { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .lb-total { margin-left: 0; }
+  .lb-search { max-width: none; }
+  .lb-sorts { flex-wrap: wrap; }
+}

@@ -1,0 +1,38 @@
+.htp { max-width: 1180px; margin: 0 auto; padding-top: 18px; padding-bottom: 24px; }
+.htp h1 { font-size: clamp(34px, 3.6vw, 48px); line-height: 1; letter-spacing: -.04em; margin: 0 0 12px; }
+.htp-lead { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 18px; }
+.htp-lead p { margin: 0; font-size: 17px; color: var(--ink); }
+.htp-short { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.htp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.htp-card { overflow: hidden; display: flex; flex-direction: column; }
+.htp-art { display: grid; place-items: center; height: 128px; padding: 8px; background: #05070d; border-bottom: 1px solid var(--line); }
+.htp-art .learn-canvas { width: 100%; height: 112px; object-fit: contain; }
+.htp-arena { display: block; width: 100%; height: 112px; }
+.htp-body { padding: 12px 16px 14px; }
+.htp-body h2 { margin: 0 0 4px; font-size: 19px; line-height: 1.2; }
+.htp-body p { margin: 0; color: var(--ink2); font-size: 15px; line-height: 1.4; }
+.htp-keys { display: flex; gap: 26px; }
+.htp-cluster { display: grid; grid-template-columns: repeat(3, 44px); grid-template-rows: 44px 44px; gap: 6px; }
+.htp-key { display: grid; place-items: center; width: 100%; height: 100%; min-width: 0; padding: 0; border-radius: 10px; font: 700 15px/1 var(--body); }
+.htp-key:nth-child(1) { grid-area: 1 / 2; }
+.htp-key:nth-child(2) { grid-area: 2 / 1; }
+.htp-key:nth-child(3) { grid-area: 2 / 2; }
+.htp-key:nth-child(4) { grid-area: 2 / 3; }
+.htp-more { margin: 16px 0 0; color: var(--muted); font-size: 14px; }
+.htp-more a { color: var(--ink2); }
+
+@media (min-width: 1700px) {
+  .htp { max-width: 1320px; padding-top: 40px; }
+  .htp-art { height: 200px; }
+  .htp-art .learn-canvas, .htp-arena { height: 180px; }
+}
+@media (max-width: 960px) {
+  .htp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .htp-grid { grid-template-columns: minmax(0, 1fr); }
+  .htp-art { height: 130px; }
+  .htp-art .learn-canvas, .htp-arena { height: 110px; }
+  .htp-keys { gap: 16px; }
+  .htp-cluster { grid-template-columns: repeat(3, 38px); grid-template-rows: 38px 38px; }
+}

@@ -1,0 +1,90 @@
+/* The Map art tool's panel (artTool.tsx), on top of the Draw wall tool's panel styles (cad.css): the tools in four
+   groups, then Style (with a preview), then folding sections (Fill style, Effects, Animation, Layers). */
+.art-panel { width: min(316px, calc(100% - 24px)); gap: 0; }
+.art-panel > .cad-sec { padding: 10px 0; gap: 8px; }
+.art-panel > .cad-sec:last-of-type { border-bottom: 0; }
+
+/* tools: four groups in pill trays */
+.art-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.art-tgroup { display: flex; gap: 2px; padding: 2px; border-radius: 10px; background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.05); }
+.art-tgroup .cad-tb { width: 30px; height: 30px; background: transparent; }
+.art-tgroup .cad-tb.on { background: linear-gradient(180deg, #2a375c, #212c4a); }
+.art-tgroup .cad-tb.off { opacity: .35; cursor: not-allowed; }
+
+/* section titles and folding headers */
+.art-sec-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 22px; }
+.art-sec-title > div { display: flex; flex-direction: column; gap: 1px; }
+.art-sec-title b, .art-sec-h b { font-size: 13px; font-weight: 700; color: var(--ink); }
+.art-sec { padding: 0 !important; gap: 0 !important; }
+.art-sec-h { display: flex; align-items: center; gap: 7px; width: 100%; min-height: 38px; padding: 0 2px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.art-sec-h .muted { margin-left: auto; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.art-sec-h:hover b { color: var(--yellow); }
+.art-chev { flex: none; color: var(--muted); transition: transform .15s ease; }
+.art-sec-h[aria-expanded=true] .art-chev { transform: rotate(90deg); }
+.art-sec-b { display: grid; gap: 8px; padding: 0 0 12px; }
+.art-sub-h { min-height: 26px; color: var(--ink2); }
+
+/* style */
+.art-preview { flex: none; border-radius: 9px; background: repeating-conic-gradient(#141b30 0 25%, #10172a 0 50%) 0 0 / 10px 10px; border: 1px solid rgba(255, 255, 255, 0.07); }
+.art-colors { display: flex; align-items: center; gap: 10px; }
+.art-colors .art-drop { margin-left: auto; }
+.art-swatch { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; color: var(--ink2); font-size: 12px; font-weight: 600; }
+.art-swatch input[type=color] { width: 34px; height: 28px; padding: 2px; border-radius: 8px; border: 1px solid var(--line2); background: #0a0f1f; cursor: pointer; }
+.art-swatch input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+.art-swatch input[type=color]::-webkit-color-swatch { border: 0; border-radius: 5px; }
+.art-swatch.small input[type=color] { width: 28px; height: 24px; }
+.art-recent { display: flex; flex-wrap: wrap; gap: 5px; }
+.art-recent button { width: 18px; height: 18px; padding: 0; border-radius: 5px; border: 1px solid rgba(255, 255, 255, 0.22); cursor: pointer; }
+.art-recent button:hover { outline: 2px solid var(--yellow); outline-offset: 1px; }
+.art-chips { display: flex; gap: 6px; }
+.art-chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px 0 8px; border-radius: 999px; border: 1px solid var(--line2); background: rgba(255, 255, 255, 0.03); color: var(--ink2); font: 600 12px var(--body); cursor: pointer; user-select: none; }
+.art-chip input { width: 14px; height: 14px; margin: 0; accent-color: var(--yellow); }
+.art-chip.on { border-color: rgba(255, 210, 63, 0.45); color: var(--ink); }
+.art-play { justify-self: start; }
+.art-text { display: grid; gap: 8px; }
+
+/* sliders: label, track, value on one line */
+.art-slider { display: grid; grid-template-columns: 58px minmax(0, 1fr) 42px; align-items: center; gap: 8px; min-height: 24px; color: var(--ink2); font-size: 12px; font-weight: 600; }
+.art-slider input[type=range] { width: 100%; min-width: 0; }
+.art-slider em { font-style: normal; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; font-size: 11.5px; }
+.art-fx { display: grid; gap: 8px; }
+.art-lab { color: var(--muted); font-size: 11px; font-weight: 700; margin-top: 2px; }
+
+/* picked pieces */
+.art-acts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.art-acts .btn.sm { justify-content: center; padding: 0 4px; }
+.btn.sm.danger-ghost:hover { color: var(--red-ink); border-color: rgba(255, 90, 90, 0.45); }
+
+/* layers */
+.art-layers { max-height: none; gap: 3px; }
+.art-li { flex-direction: column; align-items: stretch; gap: 4px; padding: 3px 4px; background: rgba(255, 255, 255, 0.025); }
+.art-li-top { display: flex; align-items: center; gap: 3px; min-height: 28px; }
+.art-li .cad-li-name { display: flex; align-items: baseline; gap: 6px; }
+.art-li-at { font-style: normal; color: var(--muted); font-size: 11px; font-weight: 600; }
+.art-li-n { min-width: 18px; text-align: right; font-variant-numeric: tabular-nums; }
+.art-li-acts { display: inline-flex; opacity: .55; }
+.art-li:hover .art-li-acts, .art-li.on .art-li-acts { opacity: 1; }
+.art-li-props { display: grid; gap: 8px; padding: 6px 4px 6px; cursor: default; color: var(--ink); border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.art-li-sel { display: flex; gap: 6px; }
+.art-li-sel .cad-add { margin: 0; flex: 1 1 0; }
+.art-add { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.art-add .muted { margin-right: 4px; }
+.art-foot { display: flex; justify-content: flex-end; padding: 8px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.art-panel .btn.sm.on { color: var(--yellow); border-color: rgba(255, 210, 63, 0.5); background: rgba(255, 210, 63, 0.07); }
+.art-panel .cad-seg.art-seg2, .art-panel .cad-seg.art-seg3, .art-panel .cad-seg.art-seg5 { display: grid; gap: 4px; }
+.art-panel .cad-seg.art-seg2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.art-panel .cad-seg.art-seg3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.art-panel .cad-seg.art-seg5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.art-panel .cad-seg.art-seg5 button { padding: 0 2px; font-size: 11.5px; }
+.art-panel .cad-seg .btn.sm { justify-content: center; }
+/* the Photo upload dialog (artImage.tsx) */
+.ai-back { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; background: rgba(4, 8, 18, 0.6); padding: 16px; }
+.ai-box { width: min(480px, 100%); display: grid; gap: 10px; padding: 16px 18px; }
+.ai-box h3 { margin: 0; }
+.ai-drop { display: grid; gap: 4px; place-items: center; height: 180px; border: 2px dashed var(--line2); border-radius: 12px; background: rgba(255, 255, 255, 0.03); color: var(--ink); cursor: pointer; }
+.ai-drop:hover { border-color: var(--yellow); }
+.ai-prev { max-width: 100%; border-radius: 10px; background: repeating-conic-gradient(#1a2135 0 25%, #121828 0 50%) 0 0 / 16px 16px; cursor: crosshair; touch-action: none; justify-self: center; }
+.ai-tip { margin: -4px 0 0; text-align: center; }
+.ai-row { flex-wrap: wrap; }
+.ai-btns { display: flex; justify-content: flex-end; gap: 8px; }
+.art-photo { display: grid; gap: 6px; }

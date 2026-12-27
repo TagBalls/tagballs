@@ -1,0 +1,140 @@
+/* The emote wave (shared/emotesWave.ts): drawn emotes, two pages of keys, search and pages in the loadout, the
+   wheel's outer ring. */
+.emote-cv { display: block; flex: none; }
+
+.emote-pages { display: grid; gap: 10px; }
+.emote-page { display: grid; gap: 5px; }
+.emote-page-tag { font: 700 11px/1 var(--body); color: var(--muted); letter-spacing: .02em; }
+.emote-page + .emote-page .emote-slot { min-height: 48px; }
+
+.emote-find { display: flex; align-items: center; gap: 10px; margin: 2px 0 2px; }
+.emote-find .emote-search { flex: 1; min-width: 0; max-width: 340px; }
+.emote-panel .pager { margin-top: 10px; }
+
+/* the game menu's entry: page 2's count after the first nine */
+.gm-emote-more { flex: none; font-weight: 700; padding: 0 2px; }
+
+/* the wheel with an outer ring for page 2 */
+.emote-wheel.two::before {
+  left: -168px; top: -168px; width: 336px; height: 336px;
+  background: radial-gradient(circle, rgba(10,14,24,.5) 0 23%, rgba(10,14,24,.74) 23.5% 57%, rgba(255,255,255,.08) 57.3% 57.8%, rgba(10,14,24,.82) 58.2% 100%);
+}
+.emote-wheel-item.outer { width: 48px; height: 48px; }
+.emote-wheel-item.outer b { font-size: 9.5px; min-width: 22px; }
+@media (max-width: 520px) {
+  .emote-page + .emote-page .emote-slot { min-height: 0; }
+  .emote-find .emote-search { max-width: none; }
+}
+
+/* group headings in the emote grid (shared/emotes.ts EMOTE_GROUPS): a full row each */
+.emote-grid > .emote-group { grid-column: 1 / -1; margin: 10px 0 0; font: 700 13px/1.2 var(--body); color: var(--muted); letter-spacing: .01em; }
+.emote-grid > .emote-group:first-child { margin-top: 0; }
+
+.emote-keycap { white-space: nowrap; font-weight: 700; }
+.emote-wheel-item.outer .emote-keycap { right: -8px; }
+.emote-wheel-note {
+  position: absolute; left: 0; transform: translateX(-50%); width: max-content; max-width: 300px; margin: 0;
+  padding: 6px 12px; border-radius: 10px; background: rgba(10,14,24,.88); border: 1px solid rgba(255,255,255,.12);
+  font: 600 12.5px/1.35 var(--body); color: var(--ink); text-align: center; pointer-events: none; animation: emote-fade .12s ease-out;
+}
+.emote-strip {
+  position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 30; display: flex; gap: 6px;
+  padding: 6px 8px; border-radius: 14px; background: rgba(10,14,24,.84); border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 8px 24px rgba(0,0,0,.35); pointer-events: none; animation: emote-fade .1s ease-out;
+}
+.emote-strip-item { position: relative; display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 4px; }
+.emote-strip-item .emote-keycap {
+  position: absolute; right: -3px; bottom: -3px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px;
+  background: rgba(10,14,24,.95); border: 1px solid rgba(255,255,255,.18); font: 700 10px/14px var(--body); color: var(--ink2); text-align: center;
+}
+@keyframes emote-fade { from { opacity: 0; } }
+/* going: a short fade, not a cut (lib/emoteLegend.ts FADE_MS) */
+.emote-strip.out { animation: emote-out .4s ease-in forwards; }
+@keyframes emote-out { from { opacity: 1; } to { opacity: 0; } }
+/* the legend key pressed (game/emoteLegendUi.tsx): both rings on one grid, one row each, the columns (set there) shared,
+   so each emote sits in its key's column, centred; the outer row starts with the key that reaches it; the armed ring
+   lit, the other dimmed (the rows are only groups: their cells are the grid's) */
+.emote-strip.emote-legend { display: grid; width: max-content; column-gap: 6px; row-gap: 4px; align-items: center; }
+.emote-legend-row { display: contents; }
+.emote-legend-row > * { transition: opacity .12s, background .1s, border-color .1s; }
+.emote-legend-row.dim > * { opacity: .45; }
+.emote-legend .emote-strip-item { min-width: 0; padding: 0; }
+.emote-legend-mod, .emote-legend-sep { justify-self: center; }
+.emote-legend-mods .emote-legend-mod { box-sizing: border-box; }
+.emote-legend-row.on .emote-strip-item { background: rgba(255,255,255,.07); border-radius: 10px; }
+.emote-legend-mod {
+  min-width: 26px; height: 20px; padding: 0 6px; border-radius: 6px; background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.18); font: 700 11px/18px var(--body); color: var(--ink2); text-align: center;
+}
+/* (both keys that reach the outer row, stacked in its one cell: the column keeps one key's width, the row its 40 px) */
+.emote-legend-mods { display: flex; flex-direction: column; align-items: stretch; gap: 2px; justify-self: center; }
+.emote-legend-mods.two .emote-legend-mod { height: 17px; font-size: 10.5px; line-height: 15px; }
+/* how to close it: one quiet line along the bottom edge, its height fixed so the key's name never moves the rows */
+.emote-legend-hint {
+  grid-column: 1 / -1; justify-self: center;
+  display: flex; align-items: center; gap: 4px; height: 16px; margin-top: 1px; padding: 0 6px; border-radius: 8px;
+  background: var(--over-art); font: 600 10.5px/16px var(--body); color: var(--muted); opacity: .85; white-space: nowrap;
+}
+.emote-legend-cap {
+  min-width: 14px; height: 14px; padding: 0 4px; border-radius: 4px; background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.18); font: 700 9.5px/12px var(--body); color: var(--ink2); text-align: center; box-sizing: border-box;
+}
+/* the legend key's legend takes clicks (game/emoteLegendUi.tsx): its buttons only, the rest lets the map have the mouse;
+   an emote is its 40 px cell, the fun ones a pill of the same height; the name and key above on hover */
+.emote-legend.click .emote-legend-btn { pointer-events: auto; }
+.emote-legend-btn {
+  position: relative; margin: 0; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--ink);
+  cursor: pointer; font: inherit; transition: background .1s, border-color .1s;
+}
+.emote-legend-btn:hover, .emote-legend-btn:focus-visible { background: rgba(255,255,255,.12); border-color: rgba(140,165,220,.55); outline: none; }
+.emote-legend-btn:active { background: rgba(255,255,255,.2); }
+.emote-legend-btn[data-tip]::after {
+  content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translate(-50%, 3px); z-index: 2;
+  width: max-content; max-width: 220px; padding: 5px 9px; border-radius: 8px; background: rgba(10,14,24,.95);
+  border: 1px solid rgba(255,255,255,.14); font: 600 12px/1.3 var(--body); color: var(--ink); white-space: nowrap;
+  pointer-events: none; opacity: 0; transition: opacity .08s, transform .08s;
+}
+.emote-legend-btn:hover::after, .emote-legend-btn:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+.emote-legend-fun { height: 40px; min-width: 52px; padding: 0 12px; background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.1); font: 700 12.5px/1 var(--body); white-space: nowrap; }
+.emote-legend-sep { width: 1px; height: 26px; margin: 0 2px; background: rgba(255,255,255,.14); }
+@media (max-width: 520px) { .emote-strip { display: none; } }
+
+/* an emote key held past a tap: that ring above your ball, the one to be sent picked (ui/emotePreview.tsx) */
+.emote-preview {
+  position: fixed; left: 0; top: 0; z-index: 35; visibility: hidden; pointer-events: none; display: grid; justify-items: center; gap: 3px;
+  padding: 5px 6px 4px; border-radius: 12px; background: rgba(10,14,24,.86); border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 6px 18px rgba(0,0,0,.35); animation: emote-fade .1s ease-out;
+}
+.emote-preview-row { display: flex; gap: 3px; }
+.emote-preview-item {
+  position: relative; display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 3px; border-radius: 8px;
+  border: 1px solid transparent; opacity: .72;
+}
+.emote-preview-item.on { opacity: 1; transform: scale(1.12); background: rgba(255,255,255,.14); border-color: rgba(140,165,220,.7); }
+.emote-preview-item .emote-keycap {
+  position: absolute; right: -3px; bottom: -4px; min-width: 14px; height: 14px; padding: 0 3px; border-radius: 7px;
+  background: rgba(10,14,24,.95); border: 1px solid rgba(255,255,255,.18); font: 700 9.5px/12px var(--body); color: var(--ink2); text-align: center;
+}
+.emote-preview-item.on .emote-keycap { color: var(--ink); border-color: rgba(140,165,220,.8); }
+.emote-preview-say { margin: 0; font: 600 11px/1.2 var(--body); color: var(--ink2); white-space: nowrap; }
+
+/* your keys stay in view over the list, so a change shows at once (under the top bar on a page, at the top in the game menu) */
+.emote-keys { position: sticky; top: var(--nav-h); z-index: 3; display: flex; flex-direction: column; gap: 14px; margin: -10px; padding: 10px; border-radius: 16px; background: var(--freeze-bg); }
+.emote-keys:is(.game-menu *) { top: 0; }
+/* the Locker's panel clips its corners with overflow hidden, which would hold the keys to the panel instead of the page:
+   clip does the same without that (older browsers: the keys just scroll) */
+.panel.locker .emote-keys { top: 0; }
+@supports selector(:has(a)) and (overflow: clip) {
+  .panel.locker:has(.emote-keys) { overflow: clip; }
+  .panel.locker .emote-keys { top: var(--nav-h); }
+}
+.emote-mine button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; }
+/* phones: the keys scroll with the page (held in view they'd cover half the screen) */
+@media (max-width: 640px) {
+  .emote-keys { position: static; }
+  .emote-mine { padding: 2px; }
+  .emote-mine button { padding: 6px 9px; }
+}
+/* (the backtick is a speck at the keycap size: drawn bigger, its line set so it sits in the middle) */
+.emote-legend-mod[data-key=Backquote] { font-size: 19px; line-height: 28px; overflow: hidden; }
+.emote-legend-mods.two .emote-legend-mod[data-key=Backquote] { font-size: 19px; line-height: 27px; }

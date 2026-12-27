@@ -1,0 +1,117 @@
+.home-hero { flex-direction: column; min-height: 0; padding-top: 56px; padding-bottom: 36px; }
+/* the picture shows: dark only behind the words on the left, clear on the right, fading into the page at the bottom */
+.home-hero .hero-shade {
+  background:
+    linear-gradient(90deg, rgba(6, 8, 15, 0.92) 0%, rgba(6, 8, 15, 0.7) 32%, rgba(6, 8, 15, 0.12) 58%, rgba(6, 8, 15, 0) 72%),
+    linear-gradient(180deg, rgba(8, 11, 20, 0.55) 0%, transparent 16%, transparent 52%, var(--bg) 100%);
+}
+.home-hero .hero-copy.home-pitch { max-width: 680px; }
+.home-eyebrow { line-height: 16px; color: #c9d4ec; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6); }
+.home-hero h1.home-title { margin: 14px 0 0; font-size: 64px; line-height: 1.0; letter-spacing: -.045em; color: #fff; }
+.home-hero h1 .home-accent {
+  background: linear-gradient(90deg, var(--red-ink), var(--blue-ink)); -webkit-background-clip: text; background-clip: text;
+  color: transparent; text-shadow: none; white-space: nowrap;
+}
+.home-lede { margin: 18px 0 0; max-width: 540px; font-size: 20px; line-height: 1.45; color: #d6deee; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6); }
+/* Play now: the one primary button on Home, big; Watch a game beside it, plain */
+.home-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+.home-cta .btn.home-go2:hover { background: rgba(20, 27, 46, 0.8); }
+/* the Ranked entry (ui/homeRanked.tsx): on Play's row beside Watch a game, so nothing under the row moves; its width
+   comes from the row (12rem to 18rem: it fits beside the two buttons in the 680px words, wraps only on a phone) and its
+   height is the buttons', so its status arriving or changing and its file loading never move anything; the button in
+   Watch a game's quiet style, the "?" beside it, a refusal floating under it */
+.home-rk { position: relative; display: flex; align-items: center; flex: 1 1 12rem; min-width: 0; max-width: 18rem; height: 64px; }
+.home-rk .rk-play { flex-wrap: nowrap; gap: 8px; min-width: 0; }
+.home-rk .rk-play-btn { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* three lines, the button filling the box beside its "?": Ranked and its status ("Ranked · 1 v 1 forming"), how many
+   are in line ("3 in line"), what the next match needs ("1 more for a 2 v 2"); each keeps its height while the poll's
+   first answer comes and the button's width is the box's, so nothing moves when they do */
+.home-rk .rk-play { flex: 1 1 auto; }
+/* (over Watch a game's .home-cta .btn.home-go2 gap and padding, which the button also wears) */
+.home-cta .home-rk .btn.rk-play-btn { flex: 1 1 auto; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; padding: 0 16px; }
+.home-rk .rk-play-btn .rk-t, .home-rk .rk-play-btn .rk-st { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.home-rk .rk-play-btn .rk-t { line-height: 18px; }
+.home-rk .rk-play-btn .rk-lead { font-weight: 500; color: #c9d4ec; }
+.home-rk .rk-play-btn .rk-st::first-letter { text-transform: uppercase; }
+.home-rk .rk-play-btn .rk-st { min-height: 15px; font-size: 12.5px; line-height: 15px; font-weight: 500; color: #c9d4ec; }
+.home-rk .rk-play-btn .rk-more { color: #aab5cc; }
+/* (the "?" over the picture: a solid back like the buttons beside it, so it reads on every scene) */
+.home-rk .explain-q { background: rgba(10, 14, 26, 0.9); color: #c9d4ec; }
+.home-rk .explain-q:hover, .home-rk .explain-q:focus-visible { background: rgba(24, 36, 62, 0.95); color: var(--ink); }
+.home-rk .rk-err { position: absolute; left: 0; top: calc(100% + 6px); z-index: 3; white-space: nowrap; padding: 4px 8px; border-radius: 6px; background: rgba(12, 16, 28, .92); }
+.home-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; min-height: 26px; margin: 16px 0 0; font-size: 14px; line-height: 20px; color: #aab5cc; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
+.home-pitch { position: relative; }
+.home-day { position: absolute; left: 0; top: calc(100% + 6px); margin: 0; font-size: 13px; line-height: 18px; color: #c9d4ec; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); white-space: nowrap; }
+/* (with the news line right under the words, ui/newsCards.css, the space under them is taken, so nothing moves: on a
+   phone the day's line sits above the words, in the hero's tall top padding; wider, under the news line (40 px), in the
+   gap above the cards; beside the words on a wide screen, the news leaves the space under them free) */
+@media (max-width: 640px) { .home-pitch:has(+ .ann) > .home-day { top: auto; bottom: calc(100% + 8px); } }
+@media (min-width: 641px) { .home-pitch:has(+ .ann) > .home-day { top: calc(100% + 57px); } }
+@media (min-width: 641px) and (max-height: 820px) { .home-pitch:has(+ .ann) > .home-day { top: calc(100% + 49px); font-size: 12px; line-height: 14px; } }
+@media (min-width: 1180px) { .home-pitch:has(+ .ann.side) > .home-day { top: calc(100% + 6px); font-size: 13px; line-height: 18px; } }
+/* (the line takes most of the gap above the cards, so they move as little as it can) */
+.home-hero > .ann + .home-launch { margin-top: 24px; }
+@media (min-width: 1180px) { .home-hero > .ann.side { margin: 0; } .home-hero > .ann.side + .home-launch { margin-top: 40px; } }
+/* (a wide screen, signed in: your progress holds the place beside the words, so the news line follows the game cards
+   and their row; the cards sit where a guest has them and still end on the first screen at 1366 x 768) */
+@media (min-width: 1180px) {
+  .home-hero > .ann:not(.side) { order: 1; margin-top: 8px; }
+  .home-hero > .ann:not(.side) + .home-launch { margin-top: 40px; }
+  .home-pitch:has(+ .ann:not(.side)) > .home-day { top: calc(100% + 6px); font-size: 13px; line-height: 18px; }
+}
+/* people on now: the top bar's own numbers, only when there are enough to say so (Home.tsx LIVE_MIN) */
+.home-live { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 11px; border-radius: 999px; background: rgba(79, 214, 138, 0.1); color: var(--ink2); font-size: 13px; text-shadow: none; }
+.home-live b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.home-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(79, 214, 138, 0.2); }
+
+/* the game cards and the quiet row, at the bottom of the first screen, over the picture: solid enough to read */
+.home-launch { position: relative; width: 100%; margin-top: 40px; display: flex; flex-direction: column; gap: 12px; }
+.home-launch .km-card:hover, .home-launch .km-card:focus-visible, .home-launch .km-card.on { background: rgba(18, 25, 44, 0.95); }
+.home-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+.home-games-n { margin-left: 2px; color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (min-width: 1200px) {
+  .home-launch .km-art { aspect-ratio: 16 / 7; }
+}
+
+.home-hero .hp { position: relative; width: 100%; max-width: 560px; margin-top: 16px; }
+@media (min-width: 1180px) {
+  .home-hero .hp { position: absolute; top: 56px; right: max(24px, calc(50vw - 576px)); width: 360px; margin: 0; }
+}
+@media (min-width: 1180px) and (max-height: 820px) {
+  .home-hero .hp { top: 32px; }
+}
+
+
+/* a short laptop screen (1366 x 768): a little less air, so the cards still end on the first screen */
+@media (min-width: 641px) and (max-height: 820px) {
+  .home-hero { padding-top: 32px; }
+  .home-cta { margin-top: 22px; }
+  .home-launch { margin-top: 26px; }
+  .home-pitch + .ann { margin-top: 8px; }
+  .home-hero > .ann + .home-launch { margin-top: 16px; }
+}
+@media (min-width: 1180px) and (max-height: 820px) {
+  .home-hero > .ann.side + .home-launch, .home-hero > .ann:not(.side) + .home-launch { margin-top: 26px; }
+}
+@media (max-width: 900px) {
+  .home-hero h1.home-title { font-size: 48px; }
+}
+@media (max-width: 640px) {
+  .home-hero { padding: 168px 16px 28px; }
+  .home-hero .hero-shade { background: linear-gradient(180deg, rgba(6, 8, 15, 0.1) 0%, rgba(6, 8, 15, 0.15) 110px, rgba(6, 8, 15, 0.8) 230px, var(--bg) 330px, var(--bg) 100%); }
+  .home-hero h1.home-title { font-size: 38px; line-height: 1.04; }
+  .home-lede { font-size: 17px; margin-top: 12px; }
+  .home-cta { width: 100%; margin-top: 20px; }
+  .home-meta { font-size: 13px; }
+  .home-launch { margin-top: 24px; }
+}
+
+/* the personal Home (ui/pinnedHome.tsx, its pinnedHome.css): its box held while its file loads, the size it takes then */
+.home-you .hy-hold { width: 100%; max-width: 680px; height: 344px; margin-top: 22px; }
+@media (min-width: 641px) and (max-height: 820px) { .home-you .hy-hold { height: 304px; margin-top: 16px; } }
+@media (max-width: 640px) { .home-you .hy-hold { height: 340px; margin-top: 18px; } }
+.hy-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.home-you .home-hero > .ann { margin-top: 18px; }
+/* (its news line stays under its pins and cards on a wide screen too, not after the game cards as on the general Home) */
+@media (min-width: 1180px) { .home-you .home-hero > .ann:not(.side) { order: 0; } .home-you .home-hero > .ann:not(.side) + .home-launch { margin-top: 24px; } }
+@media (min-width: 1180px) and (max-height: 820px) { .home-you .home-hero > .ann:not(.side) + .home-launch { margin-top: 16px; } }

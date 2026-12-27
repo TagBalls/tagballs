@@ -1,0 +1,46 @@
+/* farSeat.tsx: the far-seat line in a game, and the waiting screen before one */
+.far-line {
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* (its own width up to the frame's, not half of it: an absolute box at left 50% would wrap at the middle) */
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 6px 10px 6px 14px;
+  border-radius: 999px;
+  background: var(--panel, rgba(20, 24, 32, 0.88));
+  color: var(--text, #f2f4f8);
+  font-size: 13px;
+  line-height: 1.3;
+  pointer-events: auto;
+}
+.far-line-x {
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: 0.7;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+.far-line-x:hover { opacity: 1; }
+.near-wait {
+  margin: 12vh auto 0;
+  max-width: 420px;
+  padding: 24px 16px;
+  text-align: center;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+.near-wait h2 { margin: 0; font-size: 22px; }
+.near-wait p { margin: 0; }
+/* (ready: your region's server takes rooms; a calm accent, never an error color) */
+.far-line.ready { box-shadow: inset 0 0 0 1px var(--accent, #4fb3ff); }
+.far-line-stay { flex: none; }

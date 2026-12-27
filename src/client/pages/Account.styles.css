@@ -1,0 +1,79 @@
+.feat-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+.feat-ico.green { background: rgba(79, 214, 138, .14); color: var(--green); }
+.feat-ico.purple { background: rgba(180, 140, 255, .14); color: #c9adff; }
+.auth-wrap { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 940px; overflow: hidden; padding: 0; }
+.auth-side { position: relative; padding: 36px 34px; display: flex; flex-direction: column; gap: 28px; background: radial-gradient(ellipse at 0% 0%, rgba(255, 77, 109, 0.3), transparent 60%), radial-gradient(ellipse at 100% 100%, rgba(63, 167, 255, 0.3), transparent 60%), rgba(6, 9, 18, 0.5); border-right: 1px solid var(--line); overflow: hidden; }
+.auth-side h2 { font-size: 34px; line-height: 1.04; margin: 14px 0 10px; letter-spacing: -.03em; }
+.auth-side p { color: var(--ink2); margin: 0; }
+.perks .feat-ico { width: 36px; height: 36px; border-radius: 11px; }
+.auth-form { padding: 34px; display: flex; flex-direction: column; gap: 16px; }
+.auth-form h1 { font-size: 30px; margin: 0; }
+.auth-form .seg button { flex: 1; padding: 9px 12px; font-size: 14px; }
+.field-input { position: relative; }
+.field-input input { padding-left: 42px; height: 50px; font-size: 16px; }
+.auth-form .btn.big { margin-top: 4px; }
+.auth-alt { font-size: 13px; color: var(--muted); text-align: center; }
+.ball-avatar { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; flex: none; background: radial-gradient(circle at 32% 28%, #ffffff 0 6%, #ff6d86 24%, #b3243f 100%); box-shadow: inset -6px -8px 0 rgba(0, 0, 0, 0.2), 0 10px 30px -8px rgba(255, 77, 109, 0.7); }
+.ball-avatar.blue { background: radial-gradient(circle at 32% 28%, #ffffff 0 6%, #6cc0ff 24%, #1b62b8 100%); box-shadow: inset -6px -8px 0 rgba(0, 0, 0, 0.2), 0 10px 30px -8px rgba(63, 167, 255, 0.7); }
+@media (max-width: 960px) {
+  .auth-wrap { grid-template-columns: 1fr; max-width: 480px; }
+  .auth-side { border-right: 0; border-bottom: 1px solid var(--line); padding: 26px; }
+}
+@media (max-width: 640px) {
+  .feat-ico { width: 34px; height: 34px; }
+  .auth-form { padding: 24px 20px; }
+}
+
+/* account deletion */
+button.link.danger-link { color: var(--muted); font-size: 13px; font-weight: 600; margin-top: 4px; }
+button.link.danger-link:hover { color: var(--red-ink); }
+.delete-account { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); text-align: left; }
+.delete-account p { margin: 0; font-size: 13px; color: var(--ink2); }
+.delete-account .delete-google { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
+.delete-account .or-line { margin: 2px 0; }
+.delete-account .delete-browser { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-weight: 400; }
+.delete-account .delete-code { padding: 8px 14px; border-radius: 10px; background: var(--card2); border: 1px solid var(--line2); font: 700 22px/1 var(--display); letter-spacing: .12em; }
+.delete-account .delete-link { display: flex; gap: 6px; width: 100%; }
+.delete-account .delete-link input { flex: 1; min-width: 0; }
+
+/* Google sign-in */
+.google-wrap.off { display: none; }
+.google-btn { display: flex; justify-content: center; min-height: 44px; }
+.or-line { display: flex; align-items: center; gap: 10px; margin: 14px 0 4px; color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.or-line::before, .or-line::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.google-name { display: flex; flex-direction: column; gap: 12px; }
+/* 13 and over only: the sign-up tick (Account.tsx Over13) */
+.over13 { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink2); cursor: pointer; }
+.over13 input { margin: 0; width: 16px; height: 16px; accent-color: var(--blue); flex: none; }
+.connect-google { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 4px; }
+.connect-google.off { display: none; }
+.connect-google input { width: 100%; max-width: 280px; }
+.disconnect-google { width: 100%; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.disconnect-google input { flex: 1; min-width: 160px; }
+.disconnect-google .err { flex-basis: 100%; }
+.display-name { width: 100%; display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 6px; text-align: left; }
+.display-name > span { flex-basis: 100%; }
+/* Account's flag picker (Account.tsx FlagPicker, ui/countryFlag.tsx) */
+.flag-pick { width: 100%; display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 6px; text-align: left; }
+.flag-pick select { width: 100%; }
+.flag-pick .flag-pick-now { font-size: 26px; margin: 0 0 10px; }
+.flag-pick .btn .cflag { margin-left: 0; }
+.flag-pick > span:last-child:not(.cflag) { flex-basis: 100%; }
+.classicgame-timer { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--yellow) !important; }
+.classicgame-actions { display: flex; gap: 8px; }
+.google-only { justify-content: center; text-align: center; }
+.google-only .google-wrap { display: flex; flex-direction: column; gap: 22px; }
+
+/* ---------- google button ---------- */
+/* Google's button is an iframe; under the page's dark color scheme browsers give it a white backdrop. Light here
+   keeps it transparent, so only the pill shows. */
+.google-btn { color-scheme: light; }
+.google-btn iframe { color-scheme: light; }
+.royalty-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.royalty-row { display: flex; align-items: center; gap: 10px; }
+.royalty-amt { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.royalty-got { color: var(--yellow); }
+.royalty-next { list-style: none; margin: 6px 0 2px; padding: 0; display: grid; gap: 6px; }
+.royalty-next li { display: grid; grid-template-columns: 18px minmax(0, 1fr) 90px auto; align-items: center; gap: 8px; font-size: 13px; }
+.royalty-next-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 520px) { .royalty-next li { grid-template-columns: 18px minmax(0, 1fr) auto; } .royalty-next li .ach-bar { grid-column: 2 / -1; grid-row: 2; } }

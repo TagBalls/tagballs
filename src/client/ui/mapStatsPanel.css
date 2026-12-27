@@ -1,0 +1,11 @@
+/* A map's numbers on its page (ui/mapStatsPanel.tsx) */
+.msp { margin-top: 16px; }
+.msp .msp-tiles { margin-top: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.msp .msp-sub { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.msp .msp-facts, .msp .msp-places { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 2px 0; font-size: var(--fs-sm); color: var(--ink2); }
+.msp .msp-place { color: var(--ink); font-weight: 700; }
+.msp .msp-place:hover { text-decoration: underline; }
+.msp .msp-wait { color: var(--muted); }
+.msp-badges { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.msp-badges .pill { cursor: default; }
+@media (max-width: 760px) { .msp .msp-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .msp .msp-tiles > :first-child { grid-column: 1 / -1; } }

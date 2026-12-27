@@ -1,0 +1,27 @@
+# TagBalls: search engines welcome. Private and account pages stay out. Group and game invite links and shared replays
+# stay crawlable so link previews work; their pages say noindex (src/server/seo.ts).
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /account
+Disallow: /settings
+Disallow: /friends
+Disallow: /messages
+Disallow: /forum
+Disallow: /wait
+# (/play and /watch exactly: a plain prefix would also hide /players)
+Disallow: /play$
+Disallow: /play?
+Disallow: /watch$
+Disallow: /watch?
+Disallow: /replays/
+Disallow: /practice
+Disallow: /bots
+Disallow: /ws
+Disallow: /setup/
+Disallow: /desktop-signin
+Disallow: /maps/mine
+Disallow: /dev/
+
+Sitemap: https://tagballs.example/sitemap.xml

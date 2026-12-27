@@ -1,0 +1,19 @@
+/* abilities' key line (ui/abilityHud.tsx): top center, clear of the score bar and the run clock; under the top corners'
+   rows when it would meet them (game/hudStack.ts --hud-ab-y) */
+.ability-hud {
+  position: absolute; left: 50%; top: var(--hud-ab-y, 58px); transform: translateX(-50%); z-index: 5; pointer-events: none;
+  padding: 6px 14px; border-radius: 999px; background: rgba(8, 11, 20, 0.72); border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 13px; color: var(--ink2, #c9d1e4); white-space: nowrap; transition: opacity 0.6s ease;
+}
+.ability-hud b { color: #e6c07b; font-weight: 800; margin-right: 4px; }
+.ability-hud.quiet { opacity: 0.45; }
+/* (a phone: the line wraps inside the screen rather than running off it) */
+@media (max-width: 480px) { .ability-hud { white-space: normal; width: max-content; max-width: calc(100vw - 32px); text-align: center; border-radius: 14px; } }
+/* the Grapple meter (shared/grappleMeterLive.ts): a small bar after grapple; red while you can't grapple */
+.ability-hud .ab-meter {
+  display: inline-block; position: relative; width: 42px; height: 6px; margin-left: 7px; vertical-align: middle;
+  border-radius: 3px; background: rgba(255, 255, 255, 0.14); overflow: hidden;
+}
+.ability-hud .ab-meter > i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: #e6c07b; transition: width 0.1s linear; }
+.ability-hud .ab-down { color: #ff6b5a; }
+.ability-hud .ab-down .ab-meter > i { background: #ff5a4a; }

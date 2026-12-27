@@ -1,0 +1,10 @@
+/* rank then player: both stay (Map stats fastest caps) */
+.freeze.rank1 :is(th, td):first-child { width: 36px; min-width: 36px; max-width: 36px; }
+.freeze.rank1 :is(th, td):first-child::after { content: none; }
+.freeze.rank1 :is(th, td):nth-child(2) { position: sticky; left: 36px; z-index: 1; background-color: var(--freeze-bg) !important; }
+.freeze.rank1 :is(th, td):nth-child(2)::after {
+  content: ''; position: absolute; top: 0; bottom: 0; right: -12px; width: 12px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.45), transparent); opacity: 0; transition: opacity .15s;
+}
+.freeze.rank1[data-sx] :is(th, td):nth-child(2)::after { opacity: 1; }
+.st-scroll.freeze.rank1 :is(th, td):nth-child(2) { left: 30px; }

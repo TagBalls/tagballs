@@ -1,0 +1,5 @@
+/* the featured mode chip (ui/featuredChip.tsx), in the home page's chip row */
+.home-chips > .btn.feat-chip { border-color: rgba(255, 201, 60, 0.45); background: rgba(255, 201, 60, 0.08); }
+.home-chips > .btn.feat-chip:hover { background: rgba(255, 201, 60, 0.14); }
+.feat-chip .feat-k { color: var(--muted); font-weight: 600; }
+.feat-chip .feat-xp { margin-left: 2px; padding: 1px 7px; border-radius: 999px; background: rgba(255, 201, 60, 0.18); color: #ffd66b; font-size: 12px; font-weight: 700; }

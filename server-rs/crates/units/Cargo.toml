@@ -1,0 +1,11 @@
+[package]
+name = "tb-units"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "#[tb_units::units]: a game mode's impl Room methods compiled in the mode's own codegen unit in the fast and dev builds (server-rs/tools/room-units.py); release unchanged"
+
+[lib]
+proc-macro = true
+path = "src/lib.rs"
+doctest = false

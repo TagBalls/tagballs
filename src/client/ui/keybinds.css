@@ -1,0 +1,48 @@
+/* key editor extras (the rows themselves are .binds / .bind-row in styles.css) */
+.kb-clash { grid-column: 1 / -1; margin-top: -2px; font-size: 12px; font-weight: 700; color: #ff8a8d; }
+.kb-emote-label { display: inline-flex; align-items: center; gap: 8px; }
+/* the groups (Move, Play, Chat, View, Other, Emote keys): two columns when there's room */
+.bind-groups { display: block; columns: 2 380px; column-gap: 36px; }
+.bind-group { display: grid; min-width: 0; break-inside: avoid; margin-bottom: 22px; }
+.bind-group:last-child { margin-bottom: 0; }
+.bind-group .bind-row { grid-template-columns: minmax(0, 1fr) 96px 96px; }
+/* (a row in the groups: the name, the main and alt keys, its reset) */
+.bind-group .kb-row { grid-template-columns: minmax(0, 1fr) 96px 96px 22px; }
+.bind-group .bind-head { padding: 0 0 6px; border-top: 0; }
+.bind-group .bind-head span:first-child { text-align: left; color: var(--ink2); }
+.bind-group .bind-head + .bind-row { border-top: 1px solid rgba(34, 45, 72, 0.7); }
+.kb-detail { display: block; margin-top: 1px; font-size: 12px; font-weight: 500; color: var(--muted); line-height: 1.35; }
+.kb-emote-label .emote-bubble { font-size: 9px !important; padding: 2px 5px; }
+.kb-hint { margin-left: 8px; padding: 1px 6px; border-radius: 5px; border: 1px solid var(--line2); background: rgba(6, 9, 18, 0.5); font: 700 11px/1.4 var(--body); color: var(--muted); }
+.kb-game .binds { margin: 0; }
+.kb-game .bind-row { padding: 6px 0; }
+.kb-game .keycap { height: 34px; font-size: 13px; }
+.key-loadouts .kl-note { display: block; }
+.preset .preset-x.kl-edit { padding-right: 4px; font-size: 13px; }
+
+/* "Esc shows your cursor" under the switches (game/escHint.tsx) */
+.kb-esc { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+.kb-esc .kb-hint { margin: 0 4px 0 0; }
+.kb-fixed { margin: 10px 2px 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.kb-fixed .kb-hint { margin-left: 0; }
+
+/* a row's reset (only once it differs from the default; the empty cell keeps the columns) and the line above the list:
+   what the last change did with its Undo, the save, Reset all. One line at a fixed height, so nothing moves when it
+   fills or empties */
+.kb-reset { width: 22px; height: 22px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--muted); font: 700 15px/1 var(--body); cursor: pointer; }
+.kb-reset:hover, .kb-reset:focus-visible { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+.kb-row .keycap { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.kb-row .keycap.listening.refused { border-color: #ff8a8d; color: #ff8a8d; }
+.kb-note { display: flex; align-items: center; gap: 10px; min-height: 26px; margin: 0 0 8px; font-size: 13px; color: var(--ink2); }
+.kb-note-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.kb-note .kb-undo { flex: none; font-size: 13px; font-weight: 700; }
+.kb-save { margin-left: auto; flex: none; font-size: 12px; color: var(--muted); }
+.kb-save.failed { color: #ffb86b; }
+.kb-note .gm-mini { flex: none; }
+.kb-note.kb-in-list { grid-column: 1 / -1; margin: 4px 0 0; }
+.kb-gm .binds.bind-groups { margin: 0; }
+/* (in the game menu the long Play group flows on into the second column beside Move, so the first view holds more) */
+.kb-gm .bind-group { display: block; break-inside: auto; }
+.kb-gm .bind-group .bind-row { break-inside: avoid; }
+.kb-gm .bind-head { break-after: avoid; }
+@media (max-width: 640px) { .bind-group .kb-row { grid-template-columns: minmax(0, 1fr) 84px 84px 22px; gap: 6px; } }

@@ -1,0 +1,10 @@
+/* My maps file manager (ui/mapFiles.tsx) */
+.mf { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.mf-nav-btn:hover { background: rgba(140, 165, 220, .08); color: var(--ink); }
+.mf-nav-btn.on { background: rgba(63, 167, 255, .14); color: var(--ink); border-color: rgba(63, 167, 255, .3); }
+.mf-nav-btn.drop, .mf-card.drop, .mf-crumbs .drop { outline: 2px dashed var(--blue); outline-offset: 2px; background: rgba(63, 167, 255, .12); }
+.mf-crumbs .link { padding: 2px 4px; border-radius: 6px; }
+.btn.danger { color: var(--red-ink); }
+.mf-move > .btn { margin-top: 6px; align-self: flex-end; }
+.mf-tags .pill { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; }
+.mf-menu button.danger { color: var(--red-ink); }

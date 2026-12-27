@@ -1,0 +1,19 @@
+/* Nominate for rotation (ui/mapNominate.tsx), beside the hot maps box (.map-test) */
+.nom { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; margin-top: 12px; border-radius: 14px; }
+.nom.wait { border-color: rgba(255, 201, 60, 0.4); background: rgba(255, 201, 60, 0.05); }
+.nom.compact { margin-top: 14px; padding: 12px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }
+.nom-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.nom-head b { font: 700 15px var(--display); }
+.nom-meters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.nom-m { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line); overflow: hidden; }
+.nom-m-k { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.nom-m b { font: 700 16px var(--display); font-variant-numeric: tabular-nums; color: var(--ink); }
+.nom-m-need { font-size: 11px; color: var(--muted); }
+.nom-m i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--gold); border-radius: 0 2px 2px 0; }
+.nom-m.ok i { background: var(--green); }
+.nom-m.ok b { color: var(--green); }
+.nom-note { color: var(--ink2); }
+.nom-slots { font-size: 12px; }
+@media (max-width: 560px) {
+  .nom-meters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

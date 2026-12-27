@@ -1,0 +1,107 @@
+{
+    "info": {
+        "name": "Split Rail",
+        "author": "Anonymous"
+    },
+    "switches": {
+        "19,5": {
+            "toggle": [
+                {
+                    "pos": {
+                        "x": 23,
+                        "y": 4
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 23,
+                        "y": 5
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 23,
+                        "y": 6
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 23,
+                        "y": 7
+                    }
+                }
+            ]
+        },
+        "24,20": {
+            "toggle": [
+                {
+                    "pos": {
+                        "x": 20,
+                        "y": 21
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 20,
+                        "y": 20
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 20,
+                        "y": 19
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 20,
+                        "y": 18
+                    }
+                }
+            ]
+        }
+    },
+    "fields": {
+        "23,4": {
+            "defaultState": "off"
+        },
+        "23,5": {
+            "defaultState": "off"
+        },
+        "23,6": {
+            "defaultState": "off"
+        },
+        "23,7": {
+            "defaultState": "off"
+        },
+        "20,18": {
+            "defaultState": "off"
+        },
+        "20,19": {
+            "defaultState": "off"
+        },
+        "20,20": {
+            "defaultState": "off"
+        },
+        "20,21": {
+            "defaultState": "off"
+        }
+    },
+    "portals": {},
+    "spawnPoints": {
+        "red": [
+            {
+                "x": 8,
+                "y": 4,
+                "radius": 1
+            }
+        ],
+        "blue": [
+            {
+                "x": 35,
+                "y": 21,
+                "radius": 1
+            }
+        ]
+    }
+}

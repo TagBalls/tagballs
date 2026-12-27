@@ -1,0 +1,64 @@
+/* The ranked pre-game lobby (ui/rankedLobby.tsx): the ready card (rankedDock.css .rk-card.rk-offer) made wider, with
+   the teams, three map pictures and chat. Colours from the site's tokens (the site is dark); the team colours are the
+   ranked room's own Red and Blue, lightened for text. Desktop first; at phone width everything stays in one column of
+   the screen's width with no sideways scroll. */
+.rk-card.rk-offer.rk-lobby { width: min(520px, calc(100vw - 32px)); gap: 10px; padding: 14px 16px 16px; max-height: calc(100vh - 24px); overflow-y: auto; }
+.rk-lobby .rk-head { align-items: center; }
+.rk-lobby .rkl-go { flex: none; font: 700 18px/1.1 var(--display, inherit); color: var(--green); font-variant-numeric: tabular-nums; }
+.rkl-teams { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rkl-team { list-style: none; margin: 0; padding: 6px 8px; border-radius: 10px; background: color-mix(in srgb, var(--ink) 4%, transparent); border-top: 3px solid #d63b3b; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.rkl-team.blue { border-top-color: #2f6fde; }
+.rkl-seat { display: flex; align-items: center; gap: 7px; font-size: 13.5px; line-height: 1.35; color: var(--ink2); min-width: 0; }
+.rkl-seat .rkl-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rkl-seat.in { color: var(--ink); }
+.rkl-seat.me .rkl-name { font-weight: 700; }
+.rkl-seat.bot { color: var(--ink2); font-style: italic; padding-left: 15px; }
+.rkl-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; border: 1.5px solid var(--ink2); opacity: .6; }
+.rkl-seat.in .rkl-dot { background: var(--green); border-color: var(--green); opacity: 1; }
+.rkl-label { display: block; font-size: 12.5px; color: var(--ink2); margin-bottom: 5px; }
+.rkl-maps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rkl-map {
+  position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 5px 5px 6px; border-radius: 10px; min-width: 0;
+  border: 1.5px solid var(--line, rgba(127, 127, 127, .3)); background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+.rkl-map:hover { border-color: color-mix(in srgb, var(--green) 60%, transparent); }
+.rkl-map:focus-visible { outline: 2px solid var(--accent, #6fb3ff); outline-offset: 2px; }
+.rkl-map.mine { border-color: var(--green); background: color-mix(in srgb, var(--green) 12%, transparent); }
+.rkl-art { display: flex; align-items: center; justify-content: center; height: 74px; border-radius: 6px; overflow: hidden; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.rkl-art canvas { max-width: 100%; max-height: 100%; }
+.rkl-mname { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 22px; }
+.rkl-flag { font-size: 11.5px; color: var(--ink2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rkl-n {
+  position: absolute; right: 6px; bottom: 6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; display: inline-flex;
+  align-items: center; justify-content: center; font: 700 12px/1 var(--body, inherit); font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink);
+}
+.rkl-map.mine .rkl-n { background: var(--green); color: #06210f; }
+/* (the vote closed: the chosen map stays lit, the others fade; nothing takes a click) */
+.rkl-map:disabled { cursor: default; }
+.rkl-map.pick { border-color: var(--green); background: color-mix(in srgb, var(--green) 18%, transparent); }
+.rkl-map.out { opacity: .45; }
+.rkl-chat { display: flex; flex-direction: column; gap: 6px; }
+.rkl-lines { max-height: 92px; min-height: 40px; overflow-y: auto; font-size: 13.5px; line-height: 1.35; padding: 6px 8px; border-radius: 8px; background: color-mix(in srgb, var(--ink) 4%, transparent); overflow-wrap: anywhere; }
+.rkl-line b { font-weight: 700; }
+.rkl-line b.red { color: #ff7a7a; }
+.rkl-line b.blue { color: #7aa8ff; }
+.rkl-line.quick { color: var(--ink2); }
+.rkl-say { display: flex; gap: 6px; }
+.rkl-say input { flex: 1; min-width: 0; height: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line, rgba(127, 127, 127, .3)); background: var(--card, transparent); color: var(--ink); font: inherit; font-size: 14px; }
+.rkl-say .btn { height: 34px; }
+.rkl-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.rkl-err { font-size: 12.5px; color: var(--red, #ff8098); }
+.rkl-pull { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--ink2); }
+.rkl-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: space-between; }
+.rkl-foot .rk-count { font-size: 13.5px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.rk-lobby .rkl-foot .rk-acts { flex-direction: row; gap: 8px; flex: 1; justify-content: flex-end; max-width: 320px; }
+.rk-lobby .rkl-foot .rk-acts .btn { min-height: 42px; flex: 1; }
+.rk-lobby .rkl-foot .rk-acts .btn.primary { flex: 1.6; }
+@media (max-width: 520px) {
+  .rk-card.rk-offer.rk-lobby { padding: 12px; gap: 8px; }
+  .rkl-art { height: 52px; }
+  .rkl-flag { display: none; }
+  .rkl-lines { max-height: 72px; }
+  .rk-lobby .rkl-foot .rk-acts { max-width: none; flex-basis: 100%; }
+}

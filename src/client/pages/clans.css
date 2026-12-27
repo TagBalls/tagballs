@@ -1,0 +1,75 @@
+/* Clans (pages/Clans.tsx, pages/Clan.tsx): one title row, one meta line, then the real content (the list, the members).
+   Colors from the site's tokens so dark and Light both read. */
+.page.clan-page { max-width: 1100px; }
+.clan-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; min-height: 40px; margin: 0 0 8px; }
+.clan-top h1 { display: flex; align-items: baseline; gap: 10px; margin: 0; min-width: 0; font-size: 26px; line-height: 1.15; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.clan-top .page-find { flex: 1 1 260px; max-width: 420px; }
+.clan-top > .btn, .clan-door { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.clan-tagb { font-weight: 800; letter-spacing: .03em; color: #3fa7ff; }
+.clan-h-tag { font-size: .8em; }
+.clan-skel { display: inline-block; width: 240px; height: 26px; border-radius: 8px; }
+.clan-search { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 0 14px; height: 38px; border-radius: 12px; border: 1px solid var(--line2); background: color-mix(in srgb, var(--ink) 4%, transparent); color: var(--muted); }
+.clan-search input, .clan-search input[type='search'] { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; box-shadow: none; background: none; color: var(--ink); font: 500 14px var(--body); outline: none; }
+.clan-search:focus-within { border-color: rgba(63, 167, 255, 0.55); }
+.clan-meta { margin: 0 0 6px; }
+.clan-about { margin: 0 0 12px; color: var(--ink2); font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.clan-what { margin: 0 0 12px; }
+.clan-err { color: var(--red-ink, #e5484d); font-size: 13.5px; margin: 4px 0 10px; }
+.clan-empty { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 18px 20px; color: var(--ink2); }
+
+/* the list: one row a clan */
+.clan-list { display: grid; gap: 8px; }
+.clan-row { display: grid; grid-template-columns: minmax(64px, auto) minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px; border-radius: 12px; border: 1px solid var(--line2); color: var(--ink); text-decoration: none; background: color-mix(in srgb, var(--ink) 3%, transparent); }
+a.clan-row:hover { border-color: color-mix(in srgb, #3fa7ff 45%, var(--line2)); }
+.clan-row.skel { border: 0; }
+.clan-row-t { display: flex; flex-direction: column; min-width: 0; }
+.clan-row-t b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.clan-row-about { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.clan-row-n { white-space: nowrap; }
+.clan-mine, .clan-invite { display: block; padding: 10px 16px; margin: 0 0 12px; color: var(--ink); text-decoration: none; }
+.clan-invites { padding: 4px 0; margin: 0 0 12px; }
+.clan-invites .clan-invite { margin: 0; }
+.clan-pager { padding: 10px 0 2px; }
+
+/* making and editing: a form in the page */
+.clan-form { display: grid; grid-template-columns: minmax(0, 1fr) 110px minmax(0, 1fr); gap: 10px 12px; padding: 14px 16px; margin: 0 0 14px; align-items: end; }
+.clan-sec .clan-form { padding: 0; margin: 0 0 12px; border: 0; background: none; }
+.clan-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--muted); min-width: 0; }
+.clan-form input, .clan-form select { width: 100%; }
+.clan-form-wide { grid-column: 1 / -1; }
+.clan-form-go { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* a clan's page: sections in one scroll */
+.clan-sec { padding: 12px 16px; margin: 0 0 12px; }
+.clan-sec h2 { margin: 0 0 8px; font-size: 16px; display: flex; gap: 8px; align-items: baseline; }
+.clan-members, .clan-teams { list-style: none; margin: 0; padding: 0; display: grid; }
+.clan-mem { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 0; border-top: 1px solid var(--line); }
+.clan-mem:first-child { border-top: 0; }
+.clan-mem-who { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; color: var(--ink); text-decoration: none; }
+.clan-mem-t { display: flex; flex-direction: column; min-width: 0; }
+.clan-mem-t b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.clan-role { font-size: 12px; font-weight: 700; color: var(--ink2); }
+.clan-mem-do { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.clan-team { display: flex; align-items: center; gap: 10px; min-height: 40px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.clan-team:first-child { border-top: 0; }
+.clan-team a { color: var(--ink); text-decoration: none; }
+.clan-team-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.clan-row-form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0 0; }
+.clan-row-form input { flex: 1 1 180px; min-width: 0; }
+.clan-row-form .clan-in-tag { flex: 0 0 90px; }
+.clan-confirm { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 8px 10px; margin: 0 0 8px; border-radius: 10px; background: color-mix(in srgb, #e5484d 10%, transparent); font-size: 13.5px; }
+.clan-confirm input { width: 90px; }
+.clan-foot { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 4px 0 16px; }
+.clan-page .btn.xs { height: 28px; padding: 0 9px; font-size: 12px; border-radius: 8px; }
+.clan-page .linkish { border: 0; background: none; padding: 0; color: #3fa7ff; cursor: pointer; font: inherit; }
+
+@media (max-width: 600px) {
+  .clan-top h1 { font-size: 22px; }
+  .clan-row { grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; }
+  .clan-row-n { grid-column: 2; }
+  .clan-form { grid-template-columns: minmax(0, 1fr) 90px; }
+  .clan-form > label:nth-child(4) { grid-column: 1 / -1; }
+  .clan-mem { flex-wrap: wrap; }
+  .clan-mem-do { width: 100%; justify-content: flex-start; padding-left: 38px; }
+}
+.clan-out { margin: 12px 0 0; }

@@ -1,0 +1,94 @@
+.home-s .home-hero { min-height: calc(100svh - var(--nav-h)); padding-top: clamp(32px, 6.5vh, 96px); padding-bottom: clamp(24px, 4vh, 56px); }
+.home-s .home-hero > .hb-media { bottom: auto; height: calc(100svh - var(--nav-h)); }
+.home-s .home-hero .hero-copy.home-pitch { max-width: 760px; }
+.home-s .home-hero h1.home-title { margin-top: 14px; font-size: 44px; line-height: 1.08; letter-spacing: -.035em; }
+.home-s .home-cta { margin-top: 28px; min-height: 88px; }
+.home-s .home-cta .btn.home-go.home-go-big { height: 88px; padding: 0 46px 0 38px; border-radius: 22px; gap: 14px; font-size: 31px; text-decoration: none; }
+/* the quick links: one quiet row of the site's small ghost buttons, wrapping on a narrow screen */
+.home-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.home-links .btn.sm { gap: 7px; background: rgba(10, 14, 26, 0.6); }
+.home-links .btn.sm:hover, .home-links .btn.sm:focus-visible { background: rgba(24, 36, 62, 0.95); }
+.home-links .region-chip .btn.sm { background: rgba(10, 14, 26, 0.6); }
+.home-s .home-meta { margin-top: 12px; font-variant-numeric: tabular-nums; }
+/* More ways to play: one quiet text link to the Play page */
+.home-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; color: #c9d4ec; font-size: 14px; line-height: 20px; text-decoration: none; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
+.home-more svg { transform: rotate(-90deg); }
+.home-more:hover, .home-more:focus-visible { color: var(--ink); text-decoration: underline; }
+
+.home-low { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; width: 100%; margin-top: clamp(28px, 5.5vh, 72px); }
+.home-side { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.home-s .dsc.compact .dsc-head, .home-side-h, .home-fr-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 12px; min-height: 22px; }
+.home-s .dsc.compact .dsc-title, .home-side-h h2, .home-fr-h { margin: 0; font: 600 16px/22px var(--display); letter-spacing: -.01em; color: var(--ink); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
+.home-s .dsc.compact .dsc-all, .home-side-more, .home-fr-more { padding: 0; font: 500 13px/22px var(--body); color: #aab5cc; text-decoration: none; }
+.home-s .dsc.compact .dsc-all:hover, .home-side-more:hover, .home-fr-more:hover, .home-side-more:focus-visible, .home-fr-more:focus-visible { color: var(--ink); text-decoration: underline; }
+/* More to do: four across, one card size, the name only; two rows, a third on a tall screen, Show all for the rest */
+.home-s .dsc.compact { margin-top: 0; }
+.home-s .dsc.compact .dsc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.home-s .dsc.compact:not(.all) .dsc-grid > li:nth-child(n + 9) { display: none; }
+/* (a third row on a tall screen, or beside a column made tall by friends online) */
+@media (min-height: 1000px) and (min-width: 1101px) { .home-s .dsc.compact:not(.all) .dsc-grid > li:nth-child(n + 9):nth-child(-n + 12) { display: block; } }
+@media (min-width: 1101px) { .home-low:has(.home-fr) .dsc.compact:not(.all) .dsc-grid > li:nth-child(n + 9):nth-child(-n + 12) { display: block; } }
+.home-s .dsc.compact .dsc-card { border-radius: 12px; background: rgba(11, 16, 29, 0.88); border-color: rgba(140, 165, 220, 0.18); }
+.home-s .dsc.compact .dsc-text { padding: 9px 12px 10px; }
+.home-s .dsc.compact .dsc-text b { overflow: hidden; font: 600 14px/18px var(--body); text-overflow: ellipsis; white-space: nowrap; overflow-wrap: normal; }
+
+/* friends online (ui/homeFriends.tsx): one column of rows, solid enough to read over the picture */
+.home-fr { position: relative; width: 100%; }
+.home-fr-h { justify-content: flex-start; }
+.home-fr-h .home-fr-more { margin-left: auto; }
+.home-fr-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.home-fr-row { display: flex; align-items: center; gap: 10px; min-width: 0; height: 52px; padding: 0 10px; border: 1px solid rgba(140, 165, 220, 0.18); border-radius: 12px; background: rgba(11, 16, 29, 0.88); }
+.home-fr-who { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.home-fr-name { overflow: hidden; color: var(--ink); font-size: 14px; font-weight: 600; line-height: 18px; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+.home-fr-name:hover, .home-fr-name:focus-visible { text-decoration: underline; }
+.home-fr-doing { overflow: hidden; color: #aab5cc; font-size: 12.5px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
+.home-fr-row .btn.sm { flex: none; height: 30px; padding: 0 12px; font-size: 13px; }
+.home-nl-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.home-nl-row { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 8px 12px 8px 8px; border: 1px solid rgba(140, 165, 220, 0.18); border-radius: 12px; background: rgba(11, 16, 29, 0.88); color: var(--ink); text-decoration: none; transition: border-color .15s; }
+.home-nl-row:hover, .home-nl-row:focus-visible { border-color: rgba(255, 255, 255, 0.24); }
+.home-nl-row img, .home-nl-pic { flex: none; display: block; width: 72px; height: 45px; border-radius: 8px; object-fit: cover; background: #0d1424; }
+.home-nl-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.home-nl-text b { overflow: hidden; font: 600 14px/18px var(--body); text-overflow: ellipsis; white-space: nowrap; }
+.home-nl-text span { display: -webkit-box; overflow: hidden; color: #aab5cc; font-size: 12.5px; line-height: 16px; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+
+/* How to play (ui/homeKeys.tsx): the goal, then the basic keys as small caps with a word each, two columns */
+.home-keys { position: relative; width: 100%; }
+.home-keys-goal { margin: 0 0 10px; color: #c9d4ec; font-size: 13.5px; line-height: 18px; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
+.home-keys-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin: 0; padding: 12px; border: 1px solid rgba(140, 165, 220, 0.18); border-radius: 12px; background: rgba(11, 16, 29, 0.88); list-style: none; }
+.home-keys-list li { display: flex; align-items: center; gap: 8px; min-width: 0; color: #c9d4ec; font-size: 13px; line-height: 24px; white-space: nowrap; }
+.home-keys-list li > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.home-keys-list li.home-keys-move { grid-column: 1 / -1; }
+.home-keys-caps { display: inline-flex; gap: 4px; flex: none; }
+.home-keys-list kbd {
+  display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border: 1px solid rgba(140, 165, 220, 0.3);
+  border-bottom-width: 2px; border-radius: 6px; background: #151d33; color: var(--ink); font: 650 12px/1 var(--body); letter-spacing: .02em;
+}
+
+/* a short laptop screen (1366 x 768): a little less air */
+@media (min-width: 641px) and (max-height: 820px) {
+  .home-s .home-cta { margin-top: 22px; }
+}
+@media (max-width: 1100px) {
+  .home-low { grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; }
+  .home-s .dsc.compact .dsc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-s .dsc.compact:not(.all) .dsc-grid > li:nth-child(n + 7) { display: none; }
+}
+@media (max-width: 900px) {
+  .home-s .home-hero h1.home-title { font-size: 38px; }
+  .home-low { grid-template-columns: minmax(0, 1fr); }
+  .home-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+}
+@media (max-width: 640px) {
+  .home-s .home-cta .btn.home-go.home-go-big { height: 64px; font-size: 23px; }
+  .home-s .home-hero > .hb-media { height: calc(100svh - var(--nav-h) - var(--tabbar-h, 0px)); }
+  .home-s .home-hero { min-height: calc(100svh - var(--nav-h) - var(--tabbar-h, 0px)); padding: 132px 16px 28px; }
+  .home-s .home-hero h1.home-title { font-size: 32px; line-height: 1.1; }
+  .home-s .home-cta { margin-top: 24px; }
+  .home-links { gap: 8px; }
+  .home-low { margin-top: 32px; }
+  .home-s .dsc.compact .dsc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .home-s .dsc.compact:not(.all) .dsc-grid > li:nth-child(n + 7) { display: none; }
+  .home-side { grid-template-columns: minmax(0, 1fr); }
+}
+
+.home-s .home-hero .home-pitch > .home-day { top: calc(100% + 9px); bottom: auto; font-size: 13px; line-height: 18px; }

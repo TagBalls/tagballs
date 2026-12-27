@@ -1,0 +1,117 @@
+/* Site update notices and the outage screen (ui/deployNotice.tsx). Prefixed dn- so nothing else collides. */
+
+/* the slim bar on ordinary pages; the sticky nav and the page move down under it */
+.dn-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60; height: 30px; display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 0 40px; background: linear-gradient(90deg, rgba(255, 77, 109, .2), rgba(18, 26, 43, .96) 30%, rgba(18, 26, 43, .96) 70%, rgba(63, 167, 255, .2)), #121a2b;
+  border-bottom: 1px solid var(--line2); color: var(--ink); font: 600 13px/1 var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.dn-bar.now { background: linear-gradient(90deg, rgba(255, 210, 63, .22), #121a2b 35%, #121a2b 65%, rgba(255, 210, 63, .22)); }
+.dn-bar .dn-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); flex: none; box-shadow: 0 0 0 0 rgba(255, 210, 63, .6); animation: dn-pulse 2s infinite; }
+.dn-bar .dn-text { overflow: hidden; text-overflow: ellipsis; }
+.dn-bar .dn-x { position: absolute; right: 8px; top: 3px; width: 24px; height: 24px; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; font-size: 13px; }
+.dn-bar .dn-x:hover { color: var(--ink); background: rgba(255, 255, 255, .06); }
+html.dn-has-bar body { padding-top: 30px; }
+html.dn-has-bar .nav { top: 30px; }
+@keyframes dn-pulse { 70% { box-shadow: 0 0 0 6px rgba(255, 210, 63, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 210, 63, 0); } }
+@media (max-width: 560px) { .dn-bar { font-size: 12px; padding: 0 34px 0 12px; justify-content: flex-start; } }
+
+/* the site notice (lib/siteBanner.ts, SITE_BANNER): above the app (index.html #tb-banner), in the page's flow, so it
+   pushes the page down and never covers it; two lines at most on a phone. Blue for info, yellow for "warn:". */
+#tb-banner {
+  --sb: 63, 167, 255; position: relative; z-index: 21; display: flex; align-items: center; justify-content: center; min-height: 30px;
+  padding: 6px 20px; box-sizing: border-box; color: var(--ink); font: 600 13px/1.35 var(--body); text-align: center; border-bottom: 1px solid var(--line2);
+  background: linear-gradient(90deg, rgba(var(--sb), .16), transparent 30% 70%, rgba(var(--sb), .16)) #121a2b;
+}
+#tb-banner.sb-warn { --sb: 255, 210, 63; }
+/* the store sale's line (lib/sale.ts): green, a color per holiday, and a close button */
+#tb-banner.sb-sale { --sb: 80, 220, 140; padding-right: 40px; }
+#tb-banner.sb-k-halloween { --sb: 255, 140, 40; }
+#tb-banner.sb-k-valentine { --sb: 255, 110, 160; }
+#tb-banner.sb-k-winter, #tb-banner.sb-k-newyear { --sb: 150, 200, 255; }
+#tb-banner.sb-k-lunar { --sb: 255, 80, 70; }
+#tb-banner.sb-k-birthday, #tb-banner.sb-k-blackfriday { --sb: 255, 210, 63; }
+#tb-banner .sb-x { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; font-size: 15px; line-height: 1; }
+#tb-banner .sb-x:hover { color: var(--ink); background: rgba(255, 255, 255, .06); }
+#tb-banner[hidden] { display: none; }
+#tb-banner .sb-t::before { content: ''; display: inline-block; vertical-align: 1px; margin-right: 9px; width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--sb)); box-shadow: 0 0 0 3px rgba(var(--sb), .2); }
+#tb-banner .sb-t { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-wrap: balance; }
+/* (a first visit: it comes with the first poll's answer, so it fades in rather than popping) */
+#tb-banner:not(.sb-game) { animation: dn-fade .25s ease; }
+@media (max-width: 560px) { #tb-banner { padding: 5px 14px; font-size: 12px; } }
+/* games and full-screen pages: one line pinned at the top; the game's box starts under it */
+#tb-banner.sb-game { position: fixed; top: 0; left: 0; right: 0; z-index: 25; height: 22px; min-height: 0; padding: 0 14px; font-size: 12px; line-height: 22px; border-bottom-color: var(--line); }
+#tb-banner.sb-game .sb-t::before { width: 6px; height: 6px; box-shadow: none; }
+#tb-banner.sb-game .sb-t { display: block; white-space: nowrap; text-overflow: ellipsis; }
+html.sb-in-game .play { top: 22px; }
+/* pages sized to the window: the editor; and the site's frame, one window tall with the banner in it (a short page, such
+   as the group page, does not scroll by the banner's height: lobby.css .lb-fit-page) */
+html.sb-on .editor-shell { height: calc(100dvh - var(--sb-h, 30px)); }
+html.sb-on:not(.sb-in-game) .shell { min-height: calc(100vh - var(--sb-h, 30px)); }
+
+/* games and full-screen pages: a small notice at the top, over the game */
+.dn-pill {
+  position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 70; display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 32px);
+  padding: 7px 14px; border-radius: 999px; background: rgba(13, 18, 32, .92); border: 1px solid rgba(255, 210, 63, .45); color: var(--ink);
+  font: 600 13px/1.2 var(--body); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .8); pointer-events: none; animation: dn-in .25s var(--ease);
+}
+.dn-pill .dn-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); flex: none; }
+@keyframes dn-in { from { opacity: 0; transform: translate(-50%, -6px); } }
+
+/* "Updated" once after a deploy */
+.dn-toast {
+  position: fixed; left: 50%; bottom: calc(20px + var(--tabbar-h)); transform: translateX(-50%); z-index: 70; display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px 10px 16px; border-radius: 14px; background: var(--card2); border: 1px solid var(--line2); color: var(--ink); font: 600 14px/1.2 var(--body);
+  box-shadow: var(--shadow); animation: dn-up .3s var(--ease);
+}
+.dn-toast a { color: var(--blue-ink); text-decoration: none; }
+.dn-toast a:hover { text-decoration: underline; }
+.dn-toast .dn-x { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 13px; padding: 4px 6px; }
+@keyframes dn-up { from { opacity: 0; transform: translate(-50%, 8px); } }
+
+.dn-screen {
+  position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 24px 16px; text-align: center; color: var(--ink);
+  background: radial-gradient(60% 50% at 30% 30%, rgba(255, 77, 109, .1), transparent 70%), radial-gradient(60% 50% at 70% 70%, rgba(63, 167, 255, .1), transparent 70%), rgb(8, 11, 20);
+  font-family: var(--body); animation: dn-fade .3s ease;
+}
+/* (the engine didn't load: over everything, a game's own loading screen too) */
+.dn-top { position: relative; z-index: 3000; }
+.dn-screen.dn-over { background: radial-gradient(60% 50% at 50% 40%, rgba(63, 167, 255, .08), transparent 70%), rgba(8, 11, 20, .82); backdrop-filter: blur(3px); }
+@keyframes dn-fade { from { opacity: 0; } }
+.dn-card { width: min(420px, 100%); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.dn-card .logo { margin-bottom: 18px; }
+.dn-card h1 { margin: 0; font: 700 26px/1.2 var(--display); letter-spacing: -.01em; }
+.dn-card p { margin: 0; color: var(--ink2); font-size: 15px; line-height: 1.5; }
+.dn-card .dn-small { color: var(--muted); font-size: 13px; min-height: 18px; font-variant-numeric: tabular-nums; }
+.dn-actions { display: flex; gap: 10px; margin-top: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* the ball: rolls back and forth over a little floor, with a shadow */
+.dn-track { position: relative; width: 132px; height: 46px; margin: 4px 0 8px; }
+.dn-track::after { content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--line2) 20%, var(--line2) 80%, transparent); }
+.dn-ball { position: absolute; bottom: 7px; left: 0; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, .55) 0 5px, transparent 6px), var(--red); animation: dn-roll 2.2s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+.dn-ball.dn-blue { background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, .55) 0 5px, transparent 6px), var(--blue); }
+@keyframes dn-roll { from { transform: translateX(0) rotate(0); } to { transform: translateX(102px) rotate(390deg); } }
+@media (prefers-reduced-motion: reduce) { .dn-ball { animation: none; left: 51px; } .dn-bar .dn-dot { animation: none; } }
+
+.admin-updates { padding: 20px 22px; margin-bottom: 30px; display: flex; flex-direction: column; gap: 12px; }
+.admin-updates-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.admin-updates-head h2 { margin: 0; }
+.admin-updates-now { margin: 0; color: var(--ink2); }
+.admin-updates-on { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--r-md); background: rgba(255, 210, 63, .07); border: 1px solid rgba(255, 210, 63, .3); flex-wrap: wrap; }
+.admin-updates-on .dn-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); flex: none; }
+.admin-updates-on > span:nth-child(2) { flex: 1; min-width: 200px; }
+.admin-updates-form { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.admin-updates-form label { display: flex; flex-direction: column; gap: 4px; }
+.admin-updates-key { margin: 0; }
+.admin-updates-recent { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.admin-updates-recent li { display: flex; gap: 10px; }
+.admin-updates-go { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.admin-updates-script { margin: 0; color: var(--muted); }
+.admin-updates-script.on { color: var(--green); }
+/* the update banner's switch (ui/adminUpdates.tsx AdminBanner) */
+.admin-banner { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+.admin-banner h3 { margin: 0; font-size: 15px; }
+.admin-banner-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.admin-banner-text { flex: 1 1 320px; min-width: 0; }
+.admin-banner-override { margin: 0; padding: 10px 12px; border-radius: var(--r-md); background: rgba(255, 210, 63, .07); border: 1px solid rgba(255, 210, 63, .3); }
+.admin-banner-now { margin: 0; }

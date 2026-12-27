@@ -1,0 +1,48 @@
+[package]
+name = "tb-room"
+version = "0.1.0"
+edition = "2021"
+publish = false
+build = "build.rs"
+description = "tb-rooms' room as a crate of its own (server-rs/tools/crate-split.py); sources in server-rs/src"
+
+[lib]
+path = "../../src/lib_room.rs"
+# (no doctests: the bin crate never had any)
+doctest = false
+
+[dependencies]
+serde_json = { version = "=1.0.140", features = ["float_roundtrip", "preserve_order"] }
+sha1_smol = "=1.0.1"
+# (#[tb_units::units] on the game modes' impl Room blocks: their own codegen units in fast and dev builds, tools/room-units.py)
+tb-units = { path = "../units" }
+# (space-01, src/space/: the Space, Rapier 3D; only with the `space` feature. Exact pin; enhanced-determinism is the
+# cross-platform determinism feature; never `parallel` or `simd8`; f32 by the crate's default features)
+rapier3d = { version = "=0.36.1", features = ["enhanced-determinism"], optional = true }
+
+[build-dependencies]
+cc = "=1.2.16"
+
+[features]
+# timers on a socket's share of a room tick (src/sendprof.rs; tb-rooms' own send-prof turns it on): measurement only
+send-prof = []
+# every tick's state and players list made both ways, text straight out and the tree of values before it, compared
+# byte for byte (statemsg.rs send_check; checking builds only, never shipped)
+send-check = []
+# the one-thread lock on the physics (src/tb2.rs mod guard, cfg tb2_guard_or_dbg) in a release build: turned on from the
+# [dev-dependencies] of tb-rooms, tb-brain and rl-env, so their test builds have it; never in a build for a box
+tb2-guard = []
+tee = ["box2d"]
+# the floor solver (src/floor/) as the tee's B instead of a second Box2D; measuring only
+tee-floor = ["tee"]
+# today's engine (Box2D v3.2.0 patched, tb2.c) built and linked as `tb2` (build.rs). Since the switch (port M4,
+# port-switch) the room runs on the floor solver alone by default (cfg floor_only, build.rs: src/floor/ as `tb2`, no C
+# engine; a call the floor lacks panics naming it). Only the compare tool and its tests take this, through `tee`;
+# never a build for a box or the page. Deleted with Box2D (plan M8)
+box2d = []
+# (the default since the switch; kept so older command lines still build, it adds nothing)
+floor-only = []
+# the Space: off by default, nothing in the room calls it yet
+space = ["dep:rapier3d"]
+# TRIAL ONLY (all3d-trial-2): Rapier's stage timers for the profile test
+a3prof = ["space", "rapier3d/profiler"]

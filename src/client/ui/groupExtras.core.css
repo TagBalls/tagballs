@@ -1,0 +1,7 @@
+.gx-more { align-self: flex-start; margin-top: 8px; }
+.gx-score .r { color: var(--red-ink); }
+.gx-score .b { color: var(--blue-ink); }
+.gx-score .dash { color: var(--muted); font-weight: 600; }
+.gx-past-who .r { color: var(--red-ink); }
+.gx-past-who .b { color: var(--blue-ink); }
+.gx-grav-acts .btn { flex: 1; padding: 0 6px; min-width: 0; }

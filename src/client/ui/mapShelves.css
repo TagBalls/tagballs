@@ -1,0 +1,16 @@
+/* The Maps page's Play tab (ui/mapShelves.tsx): a shelf per Quick Play mode */
+.shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 16px; }
+.shelves > * { grid-column: 1 / -1; }
+.shelf { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+/* a mode with one or two maps takes half a row, beside another */
+.shelves > .shelf.half { grid-column: auto; }
+.shelf-head { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; min-height: 34px; }
+.shelf-head h2 { margin: 0; font-size: var(--fs-panel); }
+.shelf-head .shelf-sub { flex-basis: 100%; margin: -6px 0 0; font-size: var(--fs-sm); }
+.mc-grid.shelf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.shelf.half .mc-grid.shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shelf-more { align-self: center; }
+.shelf .linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--blue-ink); cursor: pointer; text-decoration: underline; }
+@media (max-width: 1000px) { .mc-grid.shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .shelves > .shelf.half { grid-column: 1 / -1; } }
+@media (max-width: 420px) { .shelf { padding: 14px 12px; } .mc-grid.shelf-grid { gap: 8px; } }

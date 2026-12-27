@@ -1,0 +1,179 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tagballs",
+  "main": "src/server/worker.ts",
+  "compatibility_date": "2026-10-20",
+  "assets": {
+    "directory": "dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    "run_worker_first": [
+      "/api/*",
+      "/ws",
+      "/ws/edit",
+      "/healthz",
+      "/",
+      "/games",
+      "/maps",
+      "/map/*",
+      "/u/*",
+      "/learn",
+      "/editor",
+      "/minis",
+      "/daily",
+      "/cups",
+      "/leaders",
+      "/ranked",
+      "/players",
+      "/teams",
+      "/store",
+      "/season",
+      "/achievements",
+      "/updates",
+      "/about",
+      "/from-classicgame",
+      "/status",
+      "/privacy",
+      "/terms",
+      "/wiki",
+      "/wiki/*",
+      "/devblog",
+      "/devblog/*",
+      "/group/*",
+      "/g/*",
+      "/sitemap.xml",
+      "/desktop/*",
+      "/r/*",
+      "/relay/*",
+      "/rc/*",
+      "/assets/*.wasm"
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "WORLD",
+        "class_name": "World"
+      },
+      {
+        "name": "ROOMS",
+        "class_name": "GameRoom",
+        "script_name": "example-game"
+      },
+      {
+        "name": "RELAY",
+        "class_name": "Relay"
+      },
+      {
+        "name": "MAP_CHECK",
+        "class_name": "MapCheck",
+        "script_name": "example-helpers"
+      },
+      {
+        "name": "PRESENCE",
+        "class_name": "Presence"
+      },
+      {
+        "name": "CHAT",
+        "class_name": "Chat"
+      },
+      {
+        "name": "STATUS",
+        "class_name": "StatusWatch"
+      },
+      {
+        "name": "FORUM",
+        "class_name": "Forum",
+        "script_name": "example-forum"
+      },
+      {
+        "name": "ROOM_CONTAINER",
+        "class_name": "RoomHostContainer"
+      }
+    ],
+    "code_update_strategy": {
+      "mode": "deferred",
+      "max_delay": 1800
+    }
+  },
+  "services": [
+    {
+      "binding": "GAME",
+      "service": "example-game"
+    },
+    {
+      "binding": "HELPERS",
+      "service": "example-helpers"
+    }
+  ],
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "World"
+      ]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": [
+        "GameRoom"
+      ]
+    },
+    {
+      "tag": "v3",
+      "new_sqlite_classes": [
+        "Relay"
+      ]
+    },
+    {
+      "tag": "v5",
+      "new_sqlite_classes": [
+        "Presence",
+        "Chat"
+      ]
+    },
+    {
+      "tag": "v6",
+      "new_sqlite_classes": [
+        "BotBrain"
+      ]
+    },
+    {
+      "tag": "v7",
+      "new_sqlite_classes": [
+        "StatusWatch"
+      ]
+    },
+    {
+      "tag": "v8",
+      "new_sqlite_classes": [
+        "RoomHostContainer"
+      ]
+    }
+  ],
+  "version_metadata": {
+    "binding": "CF_VERSION_METADATA"
+  },
+  "ratelimits": [
+    {
+      "name": "JOIN_LIMIT",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 3000,
+        "period": 60
+      }
+    },
+    {
+      "name": "API_LIMIT",
+      "namespace_id": "1002",
+      "simple": {
+        "limit": 1000,
+        "period": 60
+      }
+    }
+  ],
+  "workers_dev": false,
+  "vars": {
+    "MAX_ROOMS": "40"
+  }
+}

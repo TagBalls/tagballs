@@ -1,0 +1,9 @@
+.activity-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.activity-head h2 { margin: 0; font-size: var(--fs-panel); }
+.activity-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink2); }
+.activity-row:first-child { border-top: 0; }
+.activity-row.fresh { animation: activity-in .5s ease-out; }
+.activity-ico { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; font-size: 11px; background: rgba(255, 255, 255, .06); color: var(--ink2); }
+.activity-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.activity-who { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); font-weight: 700; vertical-align: bottom; }
+.activity-link { color: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .25); }

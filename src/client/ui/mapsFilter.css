@@ -1,0 +1,52 @@
+/* The Maps page's Browse bar (ui/mapsFilter.tsx): one search box, one Filter button, its panel and the chips that are on */
+.mfl { position: relative; display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.mfl-row { display: flex; gap: 10px; align-items: stretch; }
+.mfl-search { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 0 14px; height: 44px; border-radius: var(--r-md); border: 1px solid var(--line); background: rgba(6, 9, 18, 0.55); color: var(--muted); }
+.mfl-search:focus-within { border-color: var(--line2); color: var(--ink2); }
+.mfl-search input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; color: var(--ink); font: 500 15px var(--body); outline: none; padding: 0; }
+/* (the anchor of its tag suggestions, ui/mapTags.css .mfl-suggest; mapsFilter.tsx loads mapTags) */
+.mfl-search { position: relative; }
+.mfl-btn { height: 44px; flex: none; }
+.mfl-count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--blue); color: #06101e; font: 800 12px/1 var(--body); }
+/* (a row of the content column, under the panel's line: it opens there and pushes the maps down, never the panel) */
+.mfl-panel { position: relative; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow); background: var(--card); }
+.mfl-group { display: flex; flex-direction: column; gap: 6px; }
+.mfl-label { font: 700 var(--fs-xs) var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.mfl-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mfl-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); color: var(--ink2); font: 600 13px var(--body); cursor: pointer; }
+.mfl-chip:hover { border-color: var(--line2); color: var(--ink); }
+.mfl-chip.on { background: var(--ink); color: #0b1020; border-color: var(--ink); }
+.mfl-n { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mfl-chip.on .mfl-n { color: #3a4560; }
+.mfl-more-btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; padding: 4px 0; color: var(--ink2); font: 700 13px var(--body); cursor: pointer; }
+.mfl-more-btn:hover { color: var(--ink); }
+.mfl-caret { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 6px; border: 1px solid var(--line2); font-size: 13px; line-height: 1; }
+.mfl-more { display: flex; flex-direction: column; gap: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.mfl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.mfl-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mfl-field > span { font-size: 12px; color: var(--muted); font-weight: 600; }
+.mfl-field select { height: 34px; border-radius: var(--r-sm); border: 1px solid var(--line); background: rgba(6, 9, 18, 0.55); color: var(--ink); font: 500 13px var(--body); padding: 0 8px; min-width: 0; }
+.mfl-help { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+.mfl-help code { font-size: 11.5px; color: var(--ink2); word-break: break-word; }
+.mfl-foot { display: flex; justify-content: flex-end; gap: 8px; position: sticky; bottom: -16px; margin: 0 -18px -16px; padding: 10px 18px 14px; background: var(--card); border-top: 1px solid var(--line); }
+.mfl-on { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.mfl-on-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 12px; border-radius: 999px; border: 1px solid rgba(63, 167, 255, 0.4); background: rgba(63, 167, 255, 0.12); color: var(--blue-ink); font: 600 13px var(--body); cursor: pointer; }
+.mfl-on-chip:hover { background: rgba(63, 167, 255, 0.2); }
+.mfl-clear { border: 0; background: none; color: var(--muted); font: 600 13px var(--body); cursor: pointer; padding: 4px 6px; }
+.mfl-clear:hover { color: var(--ink); text-decoration: underline; }
+@media (max-width: 520px) {
+  .mfl-panel { padding: 14px; }
+  .mfl-foot { margin: 0 -14px -14px; padding: 10px 14px 12px; bottom: -14px; }
+  .mfl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mfl-btn { padding-left: 12px; padding-right: 12px; }
+}
+/* the order row beside search and Filter: one line; on a phone its own line that scrolls sideways inside itself */
+.mfl-sorts { flex: none; align-self: center; flex-wrap: nowrap; }
+.mfl-sorts button { white-space: nowrap; padding: 7px 14px; }
+@media (max-width: 760px) {
+  .mfl-row { flex-wrap: wrap; }
+  .mfl-search { flex: 1 1 0; }
+  .mfl-sorts { order: 3; flex: 1 1 100%; max-width: 100%; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .mfl-sorts::-webkit-scrollbar { display: none; }
+  .mfl-sorts button { flex: none; }
+}

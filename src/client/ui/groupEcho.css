@@ -1,0 +1,3 @@
+/* a game line in the group's chat (ui/groupEcho.tsx): the game box's GROUP tag, in the muted colour */
+.echo-line .echo-tag { display: inline-block; font: 800 10px/1 var(--body); letter-spacing: .08em; padding: 3px 5px; border-radius: 5px; margin-right: 5px; background: var(--line2); color: var(--ink2); vertical-align: 1px; }
+.echo-line .chat-name { margin-right: 6px; font-weight: 700; }

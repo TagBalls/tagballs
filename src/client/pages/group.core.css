@@ -1,0 +1,88 @@
+.grp-col-join.btn.sm { margin-left: auto; height: 26px; padding: 0 9px; font-size: 12px; border-radius: 8px; }
+.grp-menu button.danger { color: var(--red-ink); }
+.grp-line-name { margin-right: 6px; color: var(--ink2); }
+.grp-line-name.c-red { color: var(--red-ink); }
+.grp-line-name.c-blue { color: var(--blue-ink); }
+@media (max-width: 560px) {
+  .grp-page.page { padding: 20px 16px 72px; }
+  .grp-game-go .btn { flex: 1; }
+  .grp-bar > .btn.primary, .grp-bar > .btn:not(.sm) { flex: 1; }
+}
+
+/* in a game: group chat lines and the chat box in group mode */
+.chat-line .grp-tag, .end-chat .grp-tag { font: 800 10px/1 var(--body); letter-spacing: .08em; padding: 3px 5px; border-radius: 5px; margin-right: 5px; background: rgba(255, 201, 60, .18); color: var(--gold); vertical-align: 1px; }
+.chat-line.grp-line-game .chat-name { color: var(--gold); }
+.chat-mode.grp-mode { color: var(--gold); }
+.chat-mode.cyc { cursor: pointer; }
+.fr-head-actions .btn { gap: 8px; }
+
+/* "In a group": the top bar's pill and the chip in games (ui/groupChip.tsx). Gold, like the GROUP tag in game chat. */
+.nav-group { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(255, 201, 60, .3); background: rgba(255, 201, 60, .06); color: var(--ink2); font: 700 13px/1 var(--body); white-space: nowrap; flex: none; }
+.nav-group svg { color: var(--gold); }
+.nav-group b { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+.nav-group:hover, .nav-group.on { color: var(--ink); border-color: rgba(255, 201, 60, .55); background: rgba(255, 201, 60, .12); }
+.nav-group-dot { position: absolute; top: -3px; right: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 2px var(--bg); }
+.nav[data-fit='3'] .nav-group-word, .nav[data-fit='4'] .nav-group-word, .nav[data-fit='5'] .nav-group-word, .nav[data-fit='6'] .nav-group-word { display: none; }
+.nav[data-fit='6'] .nav-group { padding: 0 8px; gap: 4px; }
+@media (max-width: 640px) { .nav-group-word { display: none; } .nav-group { padding: 0 8px; gap: 4px; } }
+
+.game-group { position: absolute; top: 12px; left: 12px; z-index: 3; }
+.game-group-chip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(255, 201, 60, .3); background: rgba(8, 11, 19, .62); backdrop-filter: blur(4px); color: var(--ink2); font: 700 12.5px/1 var(--body); white-space: nowrap; }
+.game-group-chip svg { color: var(--gold); }
+.game-group-chip b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.game-group-chip:hover { color: var(--ink); border-color: rgba(255, 201, 60, .6); background: rgba(8, 11, 19, .8); }
+.game-group-name { font-size: 13px; color: var(--ink); white-space: nowrap; }
+.game-group-name em { font-style: normal; color: var(--muted); font-size: 11px; }
+@media (max-width: 640px) {
+  .game-group-chip { font-size: 11.5px; padding: 6px 9px; }
+  /* the custom game lobby (z 6) reaches up to the chip's row on phones: keep the chip on top */
+  .game-group:has(~ .lobby) { z-index: 7; }
+}
+
+/* Games → Groups (pages/Games.tsx): a public group's row in the games list's look */
+.games-tabs { flex: none; }
+.games-row.groups-row { grid-template-columns: 44px minmax(0, 1fr) 70px auto; }
+.groups-av { width: 36px; height: 36px; border-radius: 50%; justify-self: center; display: grid; place-items: center; background: linear-gradient(160deg, #2a375c, #19213a); border: 1px solid var(--line2); font: 700 14px/1 var(--display); color: var(--ink2); }
+.groups-lock { display: inline-flex; color: var(--gold); }
+@media (max-width: 760px) {
+  .games-row.groups-row { grid-template-columns: 36px minmax(0, 1fr) auto; }
+  .groups-av { width: 32px; height: 32px; }
+}
+/* phones: with both a group and a waiting-line pill in the bar, the sound button makes room from 480 (the online count
+   and, under 400, the sound button go on every page: styles.css) */
+@media (max-width: 480px) {
+  .nav-right:has(.nav-group):has(.nav-wait) .nav-mute { display: none; }
+}
+.grp-challenge .err { flex-basis: 100%; margin: 0; }
+/* the top bar's Groups item (ui/groupChip.tsx NavGroup): always there; in a group its name (short) and size */
+.nav-group-box { position: relative; display: inline-flex; }
+.nav-group.none { border-color: var(--line2); background: none; cursor: pointer; font-family: inherit; }
+.nav-group.none svg { color: var(--ink2); }
+.nav-group-name { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+.nav-groups-pop { right: 0; left: auto; width: min(460px, calc(100vw - 24px)); max-height: calc(100vh - 90px); overflow-y: auto; padding: 10px; gap: 8px; }
+.ngp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 2px 4px; }
+.ngp-list { display: flex; flex-direction: column; gap: 6px; }
+.ngp-list .games-row { padding: 8px 10px; }
+.ngp-empty { padding: 8px 4px; }
+
+/* the group's menu (ui/groupChip.tsx GroupMenu): under the game's group chip and the top bar's group item, in the server
+   picker's look */
+.game-group-menu-box, .nav-group-box { position: relative; display: inline-flex; }
+.game-group-chip { cursor: pointer; }
+.group-menu {
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; width: 240px; max-width: calc(100vw - 24px); display: flex; flex-direction: column; gap: 8px;
+  padding: 10px 12px; border-radius: 14px; background: rgba(12, 16, 28, 0.98); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+  font: 600 13px/1.3 var(--body); color: var(--ink); text-align: left; white-space: normal;
+}
+.group-menu.gm-nav { left: auto; right: 0; }
+.group-menu-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.group-menu-head b { font: 700 14px var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.group-menu-head span { flex: none; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.group-menu-who { display: flex; flex-direction: column; gap: 2px; max-height: 30vh; overflow-y: auto; padding-bottom: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.group-menu-acts { display: flex; flex-direction: column; gap: 2px; }
+.group-menu-acts button { height: 30px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.group-menu-acts button:hover { background: rgba(255, 255, 255, 0.07); }
+.group-menu-ask { display: flex; align-items: center; gap: 6px; padding: 2px 0 0 8px; color: var(--ink2); }
+.group-menu-ask span { flex: 1; }
+.group-menu-ask button { flex: none; padding: 0 10px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; }
+.group-menu-ask button.danger { color: #ffc2c2; border-color: rgba(255, 120, 120, .4); background: rgba(255, 120, 120, .1); }

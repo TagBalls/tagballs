@@ -1,0 +1,172 @@
+{
+    "info": {
+        "name": "Cellar Door",
+        "author": "Anonymous"
+    },
+    "switches": {
+        "33,7": {
+            "toggle": [
+                {
+                    "pos": {
+                        "x": 32,
+                        "y": 2
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 33,
+                        "y": 3
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 34,
+                        "y": 4
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 35,
+                        "y": 5
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 36,
+                        "y": 6
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 37,
+                        "y": 7
+                    }
+                }
+            ]
+        },
+        "6,18": {
+            "toggle": [
+                {
+                    "pos": {
+                        "x": 7,
+                        "y": 23
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 6,
+                        "y": 22
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 5,
+                        "y": 21
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 4,
+                        "y": 20
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 3,
+                        "y": 19
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 2,
+                        "y": 18
+                    }
+                }
+            ]
+        }
+    },
+    "fields": {
+        "32,2": {
+            "defaultState": "off"
+        },
+        "33,3": {
+            "defaultState": "off"
+        },
+        "34,4": {
+            "defaultState": "off"
+        },
+        "35,5": {
+            "defaultState": "off"
+        },
+        "36,6": {
+            "defaultState": "off"
+        },
+        "37,7": {
+            "defaultState": "off"
+        },
+        "2,18": {
+            "defaultState": "off"
+        },
+        "3,19": {
+            "defaultState": "off"
+        },
+        "4,20": {
+            "defaultState": "off"
+        },
+        "5,21": {
+            "defaultState": "off"
+        },
+        "6,22": {
+            "defaultState": "off"
+        },
+        "7,23": {
+            "defaultState": "off"
+        }
+    },
+    "portals": {
+        "23,19": {
+            "destination": {
+                "x": 36,
+                "y": 3
+            },
+            "cooldown": 0
+        },
+        "16,6": {
+            "destination": {
+                "x": 3,
+                "y": 22
+            },
+            "cooldown": 0
+        },
+        "36,3": {
+            "destination": {
+                "x": 36,
+                "y": 3
+            },
+            "cooldown": 1000
+        },
+        "3,22": {
+            "destination": {
+                "x": 3,
+                "y": 22
+            },
+            "cooldown": 1000
+        }
+    },
+    "spawnPoints": {
+        "red": [
+            {
+                "x": 10,
+                "y": 20,
+                "radius": 1
+            }
+        ],
+        "blue": [
+            {
+                "x": 29,
+                "y": 5,
+                "radius": 1
+            }
+        ]
+    }
+}

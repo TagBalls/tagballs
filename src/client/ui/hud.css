@@ -1,0 +1,82 @@
+/* Quick settings (ui/gmQuick.tsx; its columns in game/gmsets.css), the watching bar giving way to
+   the Tab scoreboard (pages/Play.tsx WatchBar). */
+.gmq-sound { display: flex; align-items: center; gap: 10px; }
+.gmq-sound .range { flex: 1; }
+.gmq-sound .btn.on { color: var(--red-ink); border-color: rgba(255, 77, 109, 0.45); }
+.gmq-foot { display: flex; gap: 6px; }
+
+
+/* watching: out of the Tab scoreboard's way while it's up */
+.watch-bar { transition: transform .18s var(--ease, ease), opacity .18s; }
+.watch-bar.away { transform: translate(-50%, calc(100% + 140px)); opacity: 0; pointer-events: none; }
+
+/* watching: cheer for a team or both (ui/cheer.tsx) */
+.watch-cheer { display: inline-flex; align-items: center; gap: 4px; padding-left: 6px; border-left: 1px solid rgba(255, 255, 255, .1); }
+.watch-cheer .k { font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+.watch-bar .chip.cheer-red { color: var(--red-ink); }
+.watch-bar .chip.cheer-blue { color: var(--blue-ink); }
+
+/* Your keys (ui/keysIntro.tsx KeysCard): in the top right's column (.hud-tr), in its flow under the corner row and the
+   host's row, right edges lined up, so it covers neither (it sat over them, on top, and took their clicks:
+   keys-card-cover); under their panels (z-index 1), and gone while a corner popover (the connection details, netcode,
+   sound), the host's panel, the staff panel or the Tab legend is up, back when it closes. Its groups in two balanced columns, the emote strip under them. 440 px: at 1366 its left edge stays well
+   right of the field's middle. A narrower window: one group a row; under 641 px a sheet that scrolls and ends above
+   the field's middle, the nav bar's drop included. */
+.keys-intro {
+  position: relative; z-index: 1; width: 440px; max-height: calc(100vh - 130px); overflow-y: auto; box-sizing: border-box;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; border-radius: 16px; text-align: left;
+  background: var(--over-art); backdrop-filter: blur(6px); border: 1px solid var(--line2); box-shadow: 0 18px 50px rgba(0, 0, 0, .55);
+  font-size: 12.5px; color: var(--ink2);
+}
+.hud-tr:has(.hud-corner [aria-expanded='true']:not([data-testid=hud-keys]), .host-panel, .staff-panel) > .keys-intro { display: none; }
+/* (and while the legend key's legend is up: it shows the same keys, and a map that lifts it may reach the column) */
+.play:has(> .emote-legend) > .hud-tr > .keys-intro { display: none; }
+.play:has(> .sb-panel:not(.closed)) > .hud-tr > .keys-intro { display: none; }
+.play:has(> .sb-panel.closed) > .hud-tr > .keys-intro { margin-top: 52px; }
+.ki-head b { font: 700 15px/1.2 var(--display); color: var(--ink); }
+.keys-intro kbd {
+  display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 5px; box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, .14); border-bottom-width: 2px; background: rgba(35, 46, 76, .75);
+  font: 800 10.5px/1 var(--body); color: var(--ink); white-space: nowrap;
+}
+/* (two balanced columns: Move and Chat, then Fun and Game, whatever rows a mode adds) */
+.ki-groups { columns: 2; column-gap: 20px; }
+.ki-group { min-width: 0; break-inside: avoid; padding-bottom: 12px; }
+.ki-group h4 { margin: 0 0 6px; font: 700 10.5px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.ki-group dl { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.ki-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.ki-row dt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ki-row dd { display: inline-flex; gap: 3px; flex: none; margin: 0; }
+/* (Move: each set of four on its own line, so the row never widens its column) */
+.ki-move { align-items: flex-start; }
+.ki-move dt { line-height: 18px; }
+.ki-move dd { flex-direction: column; align-items: flex-end; gap: 3px; }
+.ki-set { display: inline-flex; gap: 2px; }
+.ki-emotes { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 3px; margin-top: -2px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .08); }
+.ki-emote { display: grid; grid-template-rows: 24px auto; justify-items: center; align-items: center; gap: 3px; min-width: 0; }
+.ki-emote .emote-img, .ki-emote canvas { width: 22px; height: 22px; }
+.ki-emote .emote-bubble { font-size: 7px !important; padding: 1px 2px; border-width: 1px; letter-spacing: 0; max-width: 100%; overflow: hidden; text-overflow: clip; white-space: nowrap; }
+.ki-none { width: 20px; height: 20px; border-radius: 6px; border: 1px dashed rgba(255, 255, 255, .15); }
+@media (max-width: 1100px) { .keys-intro { width: 250px; } .ki-groups { columns: 1; } .ki-emotes { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .keys-intro { width: min(330px, calc(100vw - 24px)); max-height: calc(50vh - 140px); } }
+.keys-intro-btns { display: flex; justify-content: flex-end; gap: 8px; }
+
+.gm-quick .range.gmq-pet { grid-template-columns: max-content minmax(0, 1fr) 48px; }
+.gm-quick .range.gmq-pet > span { white-space: nowrap; }
+
+/* netcode and quality in the HUD corner (ui/qualityBadge.tsx), the frames and ping readout's muted look */
+.qbadge-wrap { position: relative; display: inline-flex; }
+.qbadge { height: 28px; padding: 0 9px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(8, 11, 19, 0.62); color: var(--muted); font: 600 12px/1 var(--body); white-space: nowrap; cursor: pointer; }
+.qbadge:hover, .qbadge:focus-visible, .qbadge.open { color: var(--ink); background: rgba(20, 28, 48, 0.9); outline: none; }
+.qbadge-pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 40; display: flex; flex-direction: column; gap: 6px; min-width: 250px; padding: 10px; border-radius: 12px; background: var(--card2); border: 1px solid var(--line2); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5); }
+.qbadge-k { font: 700 11px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.qbadge-pop .seg { display: flex; }
+.qbadge-pop .seg button { flex: 1; }
+.qbadge-full { margin-top: 2px; justify-content: center; }
+
+/* the HUD corner's keyboard button (ui/keysIntro.tsx KeysButton): folds under 641 px with the speaker (V still opens
+   the card) */
+.hud-keys { position: relative; display: inline-flex; }
+.hud-keys > .icon-btn { display: grid; place-items: center; padding: 0; color: var(--ink2); }
+.hud-keys > .icon-btn:hover, .hud-keys > .icon-btn:focus-visible, .hud-keys > .icon-btn[aria-expanded='true'] { color: var(--ink); }
+@media (max-width: 640px) { .hud-keys { display: none; } }

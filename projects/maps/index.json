@@ -1,0 +1,173 @@
+{
+ "version": 1,
+ "maps": [
+  {
+   "id": "broken-ring",
+   "name": "Broken Ring",
+   "author": "Anonymous",
+   "license": "CC-BY-4.0",
+   "mode": "two flags",
+   "width": 43,
+   "height": 25,
+   "png": "maps/broken-ring.png",
+   "json": "maps/broken-ring.json",
+   "sha256": "60f83fcd5758e9cf522f90e1b1549a977ff839435faa6119b297c71107d9b18a"
+  },
+  {
+   "id": "carpet-run",
+   "name": "Carpet Run",
+   "author": "Anonymous",
+   "license": "CC-BY-4.0",
+   "mode": "two flags",
+   "width": 46,
+   "height": 24,
+   "png": "maps/carpet-run.png",
+   "json": "maps/carpet-run.json",
+   "sha256": "8663c5d8fb61e63029a445ad5736b60167c8568fe798015bb6b2ec00558929e7"
+  },
+  {
+   "id": "cellar-door",
+   "name": "Cellar Door",
+   "author": "Anonymous",
+   "license": "CC-BY-4.0",
+   "mode": "two flags",
+   "width": 40,
+   "height": 26,
+   "png": "maps/cellar-door.png",
+   "json": "maps/cellar-door.json",
+   "sha256": "ec179148b96bfac1eb5c975356aa2bd242b58442e0f9eaf32d90730ed47b172a"
+  },
+  {
+   "id": "far-corners",
+   "name": "Far Corners",
+   "author": "Anonymous",
+   "license": "CC-BY-4.0",
+   "mode": "neutral flag",
+   "width": 51,
+   "height": 31,
+   "png": "maps/far-corners.png",
+   "json": "maps/far-corners.json",
+   "sha256": "f608c139a83d72bbfb87385308d7dcbfbdff85d8c4067bd259cb8f961285fad4"
+  },
+  {
+   "id": "fishhook",
+   "name": "Fishhook",
+   "author": "Anonymous",
+   "license": "CC-BY-4.0",
+   "mode": "neutral flag",
+   "width": 55,
+   "height": 29,
+   "png": "maps/fishhook.png",
+   "json": "maps/fishhook.json",
+   "sha256": "3617a8892cb543b2f133a0610613db0c839b2c68695c366e8f2ea08062ded918"
+  },
+  {
+   "id": "low-moon",
+   "name": "Low Moon",
+   "author": "Anonymous",
+   "license": "CC-BY-4.0",
+   "mode": "neutral flag",
+   "width": 43,
+   "height": 41,
+   "png": "maps/low-moon.png",
+   "json": "maps/low-moon.json",
+   "sha256": "8ba2ea60a62c9f6a37a74f9d7bde94e5b61b17a47fe2d9b5e3ad3c74343c49a2"
+  },
+  {
+   "id": "merry-go-round",
+   "name": "Merry Go Round",
+   "author": "Anonymous",
+   "license": "CC-BY-4.0",
+   "mode": "neutral flag",
+   "width": 47,
+   "height": 27,
+   "png": "maps/merry-go-round.png",
+   "json": "maps/merry-go-round.json",
+   "sha256": "9848da05dec6b82ef2a11f6b08f685e94c94d6ce9b7f3ef419dac1111a9b15ea"
+  },
+  {
+   "id": "middleman",
+   "name": "Middleman",
+   "author": "Anonymous",
+   "license": "CC-BY-4.0",
+   "mode": "two flags",
+   "width": 45,
+   "height": 25,
+   "png": "maps/middleman.png",
+   "json": "maps/middleman.json",
+   "sha256": "32e33e5a7c8a21a6fffdcebb783af748b719de5d78d57b19a50656ad038447cb"
+  },
+  {
+   "id": "millstones",
+   "name": "Millstones",
+   "author": "Anonymous",
+   "license": "CC-BY-4.0",
+   "mode": "two flags",
+   "width": 36,
+   "height": 24,
+   "png": "maps/millstones.png",
+   "json": "maps/millstones.json",
+   "sha256": "470f3f3e874ff9ba69df16d21e2c5017bbb1ebab45da80066d588366b179d83e"
+  },
+  {
+   "id": "pinwheel",
+   "name": "Pinwheel",
+   "author": "Anonymous",
+   "license": "CC-BY-4.0",
+   "mode": "two flags",
+   "width": 45,
+   "height": 45,
+   "png": "maps/pinwheel.png",
+   "json": "maps/pinwheel.json",
+   "sha256": "071312dde9eb01417e4db76fa6cbdf5ad6bce5a062ddf46f20ad92c79e94342e"
+  },
+  {
+   "id": "ringed-planet",
+   "name": "Ringed Planet",
+   "author": "Anonymous",
+   "license": "CC-BY-4.0",
+   "mode": "two flags",
+   "width": 45,
+   "height": 45,
+   "png": "maps/ringed-planet.png",
+   "json": "maps/ringed-planet.json",
+   "sha256": "349dc6876b79f8fcf6ac70f227770618d0283ddeb387b63cee26016a0a9b8141"
+  },
+  {
+   "id": "skipping-stone",
+   "name": "Skipping Stone",
+   "author": "Anonymous",
+   "license": "CC-BY-4.0",
+   "mode": "two flags",
+   "width": 47,
+   "height": 24,
+   "png": "maps/skipping-stone.png",
+   "json": "maps/skipping-stone.json",
+   "sha256": "c90d82fc811245be258f9243f4f82d2d24496839706f21127da85f48c986a2ef"
+  },
+  {
+   "id": "split-rail",
+   "name": "Split Rail",
+   "author": "Anonymous",
+   "license": "CC-BY-4.0",
+   "mode": "two flags",
+   "width": 44,
+   "height": 26,
+   "png": "maps/split-rail.png",
+   "json": "maps/split-rail.json",
+   "sha256": "feb31c5fec190dcc2c001dafe55cae8c1e7f609938ac8171acae60afe1815718"
+  },
+  {
+   "id": "two-drops",
+   "name": "Two Drops",
+   "author": "Anonymous",
+   "license": "CC-BY-4.0",
+   "mode": "two flags",
+   "width": 35,
+   "height": 35,
+   "png": "maps/two-drops.png",
+   "json": "maps/two-drops.json",
+   "sha256": "43830f682cca306d24b1198bfcb239d91654d15187704561520c2eed3181a836"
+  }
+ ]
+}

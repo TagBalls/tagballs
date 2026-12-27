@@ -1,0 +1,38 @@
+/* A formatted forum post (postBody.tsx) and its editor (mdEditor.tsx). Everything under .md-body and .md-editor. */
+.md-body { color: var(--ink); font-size: 14.5px; line-height: 1.55; overflow-wrap: anywhere; }
+.md-body > * { margin: 0 0 8px; }
+.md-body > :last-child { margin-bottom: 0; }
+.md-body h3, .md-body h4, .md-body h5, .md-body h6 { margin: 12px 0 6px; line-height: 1.3; }
+.md-body h3 { font-size: 18px; }
+.md-body h4 { font-size: 16px; }
+.md-body h5, .md-body h6 { font-size: 14.5px; }
+.md-body ul, .md-body ol { padding-left: 22px; }
+.md-body blockquote { padding: 4px 0 4px 12px; border-left: 3px solid var(--line2); color: var(--ink2); }
+.md-body code { padding: 1px 5px; border-radius: 5px; background: rgba(255, 255, 255, .07); font: 500 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.md-body pre { padding: 10px 12px; border-radius: 10px; background: rgba(6, 9, 18, .6); border: 1px solid var(--panel-border); overflow-x: auto; white-space: pre; }
+.md-body pre code { padding: 0; background: none; }
+.md-body a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+.md-body .md-spoiler { border-radius: 4px; background: var(--ink2); color: transparent; cursor: pointer; }
+.md-body .md-spoiler * { visibility: hidden; }
+.md-body .md-spoiler.open { background: rgba(255, 255, 255, .07); color: inherit; cursor: auto; }
+.md-body .md-spoiler.open * { visibility: visible; }
+.md-editor { display: flex; flex-direction: column; gap: 6px; }
+.md-editor .md-bar { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
+.md-editor .md-tab { border: 0; background: none; padding: 4px 8px; border-radius: 8px; color: var(--muted); font: 700 12.5px var(--body); cursor: pointer; }
+.md-editor .md-tab.on { color: var(--ink); background: rgba(255, 255, 255, .07); }
+.md-editor .md-tools { display: inline-flex; gap: 2px; margin-left: auto; }
+.md-editor .md-tool { min-width: 28px; height: 26px; border: 0; border-radius: 7px; background: none; color: var(--ink2); font: 700 12.5px var(--body); cursor: pointer; }
+.md-editor .md-tool:hover { background: rgba(255, 255, 255, .08); color: var(--ink); }
+.md-editor .md-preview { min-height: 80px; padding: 9px 12px; border-radius: 12px; border: 1px dashed var(--line2); }
+.md-editor .md-mentions { display: flex; flex-wrap: wrap; gap: 4px; }
+.md-editor .md-mention { border: 1px solid var(--line2); border-radius: 999px; background: rgba(255, 255, 255, .04); color: var(--ink2); padding: 3px 10px; font: 700 12.5px var(--body); cursor: pointer; }
+.md-editor .md-mention:hover { border-color: var(--blue); color: var(--ink); }
+
+.md-body .md-img { margin: 8px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.md-body .md-img img { display: block; max-width: 100%; max-height: 480px; width: auto; height: auto; border-radius: 10px; border: 1px solid var(--line2); background: rgba(6, 9, 18, .4); }
+.md-body .md-img-acts { display: flex; gap: 10px; font-size: 12px; }
+.md-body .md-img-acts button { background: none; border: 0; padding: 0; color: var(--ink2); font: inherit; cursor: pointer; }
+.md-body .md-img-acts button:hover { color: var(--ink); text-decoration: underline; }
+.md-body .md-img-gone { margin: 8px 0; font-style: italic; }
+.md-editor.drop { outline: 2px dashed var(--line2); outline-offset: 2px; border-radius: 12px; }
+.md-editor .md-upload { display: block; margin-top: 6px; }

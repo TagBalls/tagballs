@@ -1,0 +1,6 @@
+/* ui/regionNote.tsx: one quiet line under a region pick */
+.region-note { display: flex; flex-basis: 100%; box-sizing: border-box; align-items: flex-start; gap: 10px; margin: 8px 0 0; padding: 8px 10px 8px 12px; border-radius: 10px; background: rgba(63, 167, 255, 0.08); border: 1px solid rgba(63, 167, 255, 0.22); color: var(--ink2); font-size: 13px; line-height: 1.45; text-align: left; }
+.region-note span { flex: 1; min-width: 0; }
+.region-note a { color: var(--blue-ink); font-weight: 600; }
+.region-note-x { flex: none; width: 22px; height: 22px; margin: -2px -4px 0 0; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--muted); font-size: 17px; line-height: 1; cursor: pointer; }
+.region-note-x:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }

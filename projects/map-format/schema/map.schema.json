@@ -1,0 +1,194 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "The JSON file of a map",
+ "type": "object",
+ "properties": {
+  "info": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "author": {
+     "type": "string"
+    },
+    "gameMode": {
+     "type": "string"
+    }
+   }
+  },
+  "switches": {
+   "type": "object",
+   "description": "buttons, by their tile x,y",
+   "propertyNames": {
+    "pattern": "^[0-9]+,[0-9]+$"
+   },
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "toggle": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "pos"
+       ],
+       "properties": {
+        "pos": {
+         "type": "object",
+         "required": [
+          "x",
+          "y"
+         ],
+         "properties": {
+          "x": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "y": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        }
+       }
+      }
+     },
+     "timer": {}
+    }
+   }
+  },
+  "fields": {
+   "type": "object",
+   "description": "gates, by their tile x,y",
+   "propertyNames": {
+    "pattern": "^[0-9]+,[0-9]+$"
+   },
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "defaultState": {
+      "enum": [
+       "off",
+       "on",
+       "red",
+       "blue"
+      ]
+     }
+    }
+   }
+  },
+  "portals": {
+   "type": "object",
+   "description": "portals, by their tile x,y",
+   "propertyNames": {
+    "pattern": "^[0-9]+,[0-9]+$"
+   },
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "destination": {
+      "type": "object",
+      "required": [
+       "x",
+       "y"
+      ],
+      "properties": {
+       "x": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "y": {
+        "type": "integer",
+        "minimum": 0
+       }
+      }
+     },
+     "cooldown": {
+      "type": "number",
+      "description": "milliseconds"
+     }
+    }
+   }
+  },
+  "spawnPoints": {
+   "type": "object",
+   "properties": {
+    "red": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "x",
+       "y"
+      ],
+      "properties": {
+       "x": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "y": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "radius": {
+        "type": "number",
+        "minimum": 0
+       },
+       "weight": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "blue": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "x",
+       "y"
+      ],
+      "properties": {
+       "x": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "y": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "radius": {
+        "type": "number",
+        "minimum": 0
+       },
+       "weight": {
+        "type": "number"
+       }
+      }
+     }
+    }
+   }
+  },
+  "marsballs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "x",
+     "y"
+    ],
+    "properties": {
+     "x": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "y": {
+      "type": "integer",
+      "minimum": 0
+     }
+    }
+   }
+  }
+ }
+}

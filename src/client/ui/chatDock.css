@@ -1,0 +1,50 @@
+/* Active chats as bubbles (ui/chatDock.tsx), in the chat button's corner (.pw-pop: a column ending at the button): the
+   stack of bubbles, then the chat button. The chat panel opens beside the stack (playWindow.css .pw-pop.has-stack). */
+.cdock { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 44px; }
+.cdock-item { position: relative; display: grid; place-items: center; }
+.cdock-bub {
+  width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--line2);
+  background: linear-gradient(180deg, #24304f, #161e35); color: var(--ink); font: 800 15px/1 var(--body); cursor: pointer;
+  box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.7);
+}
+.cdock-bub:hover, .cdock-item.open .cdock-bub { border-color: rgba(255, 255, 255, 0.5); }
+.cdock-bub.ring-group { border-color: var(--yellow, #ffd23f); }
+.cdock-bub.ring-editor { border-color: #b98cff; }
+.cdock-more { font-size: 13px; color: var(--ink2); }
+.cdock-item .count-badge { position: absolute; top: -4px; right: -4px; pointer-events: none; }
+/* its name on hover, to the left; the x on hover, top left */
+.cdock-name {
+  position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%); padding: 5px 9px; border-radius: 8px; white-space: nowrap;
+  background: var(--card2); border: 1px solid var(--line2); color: var(--ink); font: 650 12.5px/1 var(--body); opacity: 0; pointer-events: none; transition: opacity .12s;
+}
+.cdock-x {
+  position: absolute; top: -5px; left: -5px; width: 18px; height: 18px; padding: 0; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--line2); background: var(--card2); color: var(--ink2); cursor: pointer; opacity: 0; transition: opacity .12s;
+}
+.cdock-item:hover .cdock-name, .cdock-item:hover .cdock-x, .cdock-x:focus-visible { opacity: 1; }
+/* Keep open, bottom right: a pin on hover; kept, it stays shown and lit (never a hidden state) */
+.cdock-keep {
+  position: absolute; bottom: -5px; right: -5px; width: 18px; height: 18px; padding: 0; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--line2); background: var(--card2); color: var(--ink2); cursor: pointer; opacity: 0; transition: opacity .12s;
+}
+.cdock-item:hover .cdock-keep, .cdock-keep:focus-visible, .cdock-keep[aria-pressed='true'] { opacity: 1; }
+.cdock-keep:hover { color: var(--ink); }
+.cdock-keep[aria-pressed='true'] { background: var(--ink); color: #141c30; border-color: var(--ink); }
+.cdock-keep:disabled { cursor: default; opacity: 0; }
+.cdock-item:hover .cdock-keep:disabled { opacity: .45; }
+/* the chat the panel shows: lit */
+.cdock-item.open .cdock-bub { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14), 0 8px 22px -8px rgba(0, 0, 0, 0.7); }
+.cdock-bub .pav { pointer-events: none; }
+.cdock-bub > b { font: 800 15px/1 var(--body); }
+/* a new bubble fades in once (transform and opacity only) */
+.cdock-item { animation: cdock-in .15s ease both; }
+@keyframes cdock-in { from { opacity: 0; transform: scale(.85); } }
+@media (prefers-reduced-motion: reduce) { .cdock-item { animation: none; } .cdock-keep { transition: none; } }
+/* a friend's presence on their bubble, bottom left */
+.cdock-item > .pdot { position: absolute; left: -1px; bottom: -1px; pointer-events: none; }
+/* a chat with a few friends: two faces stacked (ui/friendChat.tsx) */
+.cdock-bub.ring-fchat { border-color: #5fd4a0; }
+.cdock-two { position: relative; width: 34px; height: 34px; display: block; pointer-events: none; }
+.cdock-two .pav { position: absolute; box-shadow: 0 0 0 2px #1b2440; border-radius: 50%; }
+.cdock-two .pav:first-child { left: 0; top: 0; }
+.cdock-two .pav:nth-child(2) { right: 0; bottom: 0; }

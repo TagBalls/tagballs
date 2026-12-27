@@ -1,0 +1,54 @@
+{
+    "info": {
+        "name": "Merry Go Round",
+        "author": "Anonymous"
+    },
+    "switches": {},
+    "fields": {},
+    "portals": {
+        "12,16": {
+            "destination": {
+                "x": 40,
+                "y": 11
+            },
+            "cooldown": 0
+        },
+        "34,16": {
+            "destination": {
+                "x": 6,
+                "y": 11
+            },
+            "cooldown": 0
+        },
+        "6,11": {
+            "destination": {
+                "x": 6,
+                "y": 11
+            },
+            "cooldown": 1000
+        },
+        "40,11": {
+            "destination": {
+                "x": 40,
+                "y": 11
+            },
+            "cooldown": 1000
+        }
+    },
+    "spawnPoints": {
+        "red": [
+            {
+                "x": 9,
+                "y": 11,
+                "radius": 1
+            }
+        ],
+        "blue": [
+            {
+                "x": 37,
+                "y": 11,
+                "radius": 1
+            }
+        ]
+    }
+}

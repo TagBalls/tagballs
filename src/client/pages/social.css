@@ -1,0 +1,15 @@
+.page.social-page { max-width: 1412px; }
+@media (max-width: 899px) { .page.social-page { max-width: 1200px; } }
+/* the title row, on the Players page's measures (pages/players.css .pl-top) */
+.social-head { display: flex; align-items: center; gap: 8px 16px; height: 40px; margin: 0 0 18px; }
+.social-head h1 { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 26px; line-height: 1.1; letter-spacing: -.01em; }
+.store-main.social-main > .page { max-width: none; width: auto; margin: 0; padding: 0; flex: none; }
+.social-main > .page > :first-child { margin-top: 0; }
+.social-main > .page > .page-head { min-height: 40px; align-items: center; margin-bottom: 18px; }
+.social-main > .page > .page-head h1, .social-main > .page > .page-head > div > h1 { margin: 0; font-size: 20px; line-height: 1.2; letter-spacing: -.01em; }
+/* (Friends' "Social" eyebrow: the title row says it) */
+.social-main > .page > .page-head .eyebrow { display: none; }
+.social-main .pwf-hero h1 { font-size: 26px; }
+.social-wait { height: 320px; }
+.social-page .store-nav-kids .store-nav-link.sub { padding-left: 21px; font-weight: 600; }
+.social-page .store-nav-link.fresh .store-nav-l::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 6px; border-radius: 50%; background: #7ce38b; vertical-align: middle; }

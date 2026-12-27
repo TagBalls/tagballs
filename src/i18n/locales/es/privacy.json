@@ -1,0 +1,14 @@
+{
+  "privacy.everyone": "Todos",
+  "privacy.friends": "Solo amigos",
+  "privacy.giftsFrom": "Quién puede enviarme regalos",
+  "privacy.giftsSee": "Quién puede ver los regalos que recibí",
+  "privacy.invitesFrom": "Quién puede invitarme",
+  "privacy.messagesFrom": "Quién puede enviarme mensajes",
+  "privacy.nobody": "Nadie",
+  "privacy.onlineWho": "Quién puede ver si estoy conectado o jugando",
+  "privacy.onlyMe": "Solo yo",
+  "privacy.title": "Privacidad",
+  "privacy.wallPosts": "Quién puede escribir en mi muro",
+  "privacy.wallSee": "Quién puede ver mi muro"
+}

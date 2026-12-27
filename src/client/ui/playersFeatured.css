@@ -1,0 +1,61 @@
+/* The Players page's Featured place (ui/playersFeatured.tsx), on the Maps and Store measures (ui/mapsFeatured.css: the
+   236 px bento, the eyebrow, the hero's text and dots). Every box is sized before its answer comes. */
+.pf-friends { --t1: #4fd68a; --t2: #3fa7ff; --t3: #12402c; }
+.pf-today { --t1: #3fa7ff; --t2: #a880ff; --t3: #142a52; }
+.pf-top { --t1: #ffc93c; --t2: #ff8c42; --t3: #46360c; }
+.pf-art { position: relative; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 16px 18px 18px; background: radial-gradient(70% 90% at 50% 60%, color-mix(in srgb, var(--t1) 15%, transparent), transparent 72%); }
+/* friends on now: a row each, Join and Spectate at its end */
+.pf-on { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 6px; }
+.pf-on-row { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 7px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); }
+.pf-on-who { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.pf-on-name { color: var(--ink); font: 700 14.5px/1.2 var(--display); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pf-on-name:hover { text-decoration: underline; }
+.pf-on-who .fr-status { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* who was on today: six faces */
+.pf-faces { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; }
+.pf-face { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; color: var(--ink); text-decoration: none; }
+.pf-face-name { max-width: 100%; font: 700 13px/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pf-face-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.pf-face:hover .pf-face-name { text-decoration: underline; }
+/* the highest levels: second, first, third, first raised */
+.pf-podium { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 6px; }
+.pf-pod { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding-bottom: 4px; color: var(--ink); text-decoration: none; }
+.pf-pod.p1 { padding-bottom: 22px; }
+.pf-pod-pic { display: grid; place-items: center; height: 80px; }
+.pf-pod-name { max-width: 100%; font: 700 14px/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pf-pod:hover .pf-pod-name { text-decoration: underline; }
+.pf-none, .pf-way { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; padding: 22px 28px; }
+.pf-none p, .pf-way p { margin: 0; color: var(--ink2); font-size: 14.5px; line-height: 1.45; }
+.pf-way { padding: 16px 18px; justify-content: flex-start; }
+.pf-err { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 28px; }
+.pf-err p { margin: 0; color: var(--ink2); }
+/* a newest player beside the hero */
+.pfr { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 0; padding: 0 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); }
+.pfr-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.pfr-name { color: var(--ink); font: 700 14.5px/1.2 var(--display); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pfr-name:hover { text-decoration: underline; }
+.pfr-sub { font-size: 12px; color: var(--ink2); white-space: nowrap; }
+/* the site's numbers, when big: a short card each */
+.pf-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.pfc { padding: 0; }
+.pfc-link { display: flex; align-items: center; gap: 12px; height: 84px; padding: 0 16px; color: var(--ink); text-decoration: none; border-radius: inherit; background: linear-gradient(115deg, rgba(63, 167, 255, 0.10), transparent 62%); transition: transform .15s var(--ease); }
+.pfc-link:hover { transform: translateY(-1px); }
+@media (prefers-reduced-motion: reduce) { .pfc-link, .pfc-link:hover { transition: none; transform: none; } }
+.pfc-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pfc-n { font: 800 24px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.pfc-l { font-size: 12.5px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pfc-art { flex: none; display: flex; }
+.pfc-art > .pav + .pav { margin-left: -9px; }
+.pf-in { margin: 0; color: var(--ink2); font-size: 13.5px; }
+@media (max-width: 899px) {
+  .pf-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .pf .mfh { height: 380px; }
+  .pf .mfh-slide { grid-template-rows: auto minmax(0, 1fr); }
+  .pf .mfh-slide .mfh-text { padding: 16px 16px 0; }
+  .pf .mfh-cta { display: none; }
+  .pf-art { padding: 8px 12px 50px; }
+  .pf .mfh-nav { left: 50%; transform: translateX(-50%); bottom: 12px; }
+  .pf-pod-pic { height: 64px; }
+}

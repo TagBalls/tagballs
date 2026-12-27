@@ -1,0 +1,41 @@
+.list-new { display: flex; gap: 8px; }
+.list-new input { width: 220px; }
+.list-head { align-items: flex-end; }
+.list-title { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.list-title h1 { margin: 0; overflow-wrap: anywhere; }
+.list-title .eyebrow .ico { vertical-align: -1px; }
+.list-rename { display: flex; gap: 8px; align-items: center; }
+.list-rename input { font-size: 20px; font-weight: 700; max-width: 360px; }
+.list-owner-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: -8px 0 18px; }
+.list-owner-bar .check input { width: auto; accent-color: var(--green); }
+.list-maps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.list-map { display: flex; align-items: center; gap: 14px; padding: 10px 14px 10px 10px; }
+.list-map-n { width: 24px; flex: none; text-align: center; font: 700 14px var(--display); color: var(--muted); font-variant-numeric: tabular-nums; }
+.list-map-art { flex: none; display: flex; align-items: center; justify-content: center; width: 150px; height: 72px; border-radius: 8px; background: #05070d; overflow: hidden; }
+.list-map-art canvas { max-width: 100%; max-height: 100%; }
+.list-map-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.list-map-name { color: var(--ink); font: 700 17px var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list-map-name:hover { color: var(--ink); text-decoration: underline; }
+.list-map-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+@media (max-width: 640px) {
+  .list-new { width: 100%; }
+  .list-new input { flex: 1; width: auto; min-width: 0; }
+  .list-map { flex-wrap: wrap; gap: 10px; }
+  .list-map-art { width: 96px; height: 52px; }
+  .list-map-actions { width: 100%; justify-content: flex-end; }
+}
+.list-map.picked { border-color: rgba(79, 214, 138, 0.45); background: linear-gradient(180deg, rgba(40, 70, 64, 0.5), rgba(16, 22, 38, 0.78)); }
+.list-map:hover .lt-grip-dots { opacity: 1; }
+.list-map:hover .lt-grip-n { opacity: 0; }
+.list-maps.dragging .list-map:hover .lt-grip-dots { opacity: 0; }
+.list-maps.dragging .list-map:hover .lt-grip-n { opacity: 1; }
+.list-map { position: relative; }
+.list-map.lifted { opacity: .45; }
+.list-map.drop-before::before, .list-map.drop-after::after {
+  content: ''; position: absolute; left: 8px; right: 8px; height: 3px; border-radius: 3px; background: var(--blue); pointer-events: none;
+}
+.list-map.drop-before::before { top: -6px; }
+.list-map.drop-after::after { bottom: -6px; }
+.list-page > .back-link { display: inline-block; margin-bottom: 18px; }
+.list-card-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.list-card-private { display: inline-flex; align-items: center; gap: 4px; }

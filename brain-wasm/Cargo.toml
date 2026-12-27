@@ -1,0 +1,29 @@
+[package]
+name = "brain-wasm"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "The Rust bot brain (server-rs/src/brain_rs) for WebAssembly: the bots of games that run in the player's browser (src/server/brainRsLocal.ts)"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+# (the same as tb-rooms': preserve_order keeps a map's records in its maker's order, as JavaScript does)
+serde_json = { version = "=1.0.140", features = ["float_roundtrip", "preserve_order"] }
+# (the room's tickets, as tb-rooms')
+sha1_smol = "=1.0.1"
+
+[features]
+# scope 2's games too (Knockout, Boostball, the proven mini-games: world::plays_any), whose bots reach for the Rust room's
+# walls and Box2D (the C linked in, scripts/brain-rs-wasm.mjs)
+scope2 = []
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+debug = false
+strip = true

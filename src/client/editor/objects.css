@@ -1,0 +1,4 @@
+/* the Free objects tool's panel (objectTool.tsx) and the palette's Place free button */
+.obj-kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 3px; }
+.obj-kind { width: 100%; height: 34px; }
+.tbe-placefree { width: 100%; margin: -2px 0 8px; }

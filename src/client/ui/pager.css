@@ -1,0 +1,26 @@
+/* numbered pages (ui/pager.tsx): one small, quiet row; the current page is the only one marked. Numbers, "…" and the
+   page box share one width (a page count's digits), so the row keeps its width from page to page */
+.pager { --pager-h: 30px; --pager-w: max(var(--pager-h), calc(var(--pager-digits, 1) * 8px + 14px)); display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; gap: 2px; margin: 14px 0 18px; }
+.pager-btn {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--pager-w); height: var(--pager-h); padding: 0;
+  border: 0; border-radius: 8px; background: transparent; color: var(--ink2); font: 600 13px/1 var(--body); font-variant-numeric: tabular-nums;
+  cursor: pointer; transition: background .12s, color .12s;
+}
+.pager-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.07); color: var(--ink); }
+.pager-btn:disabled { opacity: .3; cursor: default; }
+.pager-btn.on, .pager-btn.on:hover { background: color-mix(in srgb, var(--blue) 24%, transparent); color: var(--ink); font-weight: 800; cursor: default; }
+.pager-gap { color: var(--muted); }
+.pager-jump {
+  flex: none; width: var(--pager-w); min-width: 0; height: var(--pager-h); padding: 0 2px; border: 1px solid var(--line2); border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04); color: var(--ink); font: 700 13px/1 var(--body); font-variant-numeric: tabular-nums; text-align: center;
+}
+.pager-jump::placeholder { color: var(--muted); }
+.pager-jump:focus { outline: 2px solid var(--blue-ink); outline-offset: 1px; }
+/* a pager inside a panel or dropdown */
+.pager.tight { --pager-h: 26px; margin: 8px 0 4px; }
+.pager.tight .pager-btn, .pager.tight .pager-jump { font-size: 12.5px; }
+/* a phone: five slots (pager.tsx), each a 40px touch target */
+@media (max-width: 640px) {
+  .pager, .pager.tight { --pager-h: 40px; gap: 4px; }
+  .pager-btn, .pager-jump, .pager.tight .pager-btn, .pager.tight .pager-jump { font-size: 14px; }
+}

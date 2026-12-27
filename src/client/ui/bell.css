@@ -1,0 +1,62 @@
+/* The notification bell (ui/Bell.tsx). Dark theme only. */
+.bell-box { position: relative; flex: none; }
+.bell {
+  position: relative; width: 34px; height: 32px; display: grid; place-items: center; padding: 0; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); color: var(--ink2); transition: color .15s, background .15s, border-color .15s;
+}
+.bell:hover, .bell.open { color: var(--ink); background: rgba(255, 255, 255, 0.07); border-color: var(--line2); }
+.bell-count {
+  position: absolute; top: -6px; right: -7px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; display: grid; place-items: center;
+  background: var(--red); color: #fff; font: 800 10px/1 var(--body); font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--bg);
+}
+.bell-panel {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; width: 380px; max-height: min(560px, calc(100vh - 90px)); display: flex; flex-direction: column;
+  border-radius: 16px; background: var(--card2); border: 1px solid var(--line2); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55); overflow: hidden; animation: bell-in .14s var(--ease);
+}
+@keyframes bell-in { from { opacity: 0; transform: translateY(-4px); } }
+.bell-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.bell-head b { font: 700 15px var(--display); }
+.bell-head .link { font-size: 13px; }
+.bell-head .link:disabled { color: var(--muted); cursor: default; }
+.bell-list { flex: 1; min-height: 0; overflow-y: auto; padding: 6px; overscroll-behavior: contain; }
+.bell-empty { padding: 28px 12px; text-align: center; font-size: 14px; }
+.bell-err { margin: 6px; }
+.bell-row { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 10px; padding: 9px 10px; border-radius: 12px; }
+.bell-row.clickable { cursor: pointer; }
+.bell-row.clickable:hover, .bell-row.clickable:focus-visible { background: rgba(255, 255, 255, 0.05); outline: none; }
+.bell-row.unread { background: rgba(63, 167, 255, 0.08); }
+.bell-row.unread::after { content: ''; position: absolute; right: 10px; top: 15px; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+.bell-row .fr-avatar { width: 32px; height: 32px; border-radius: 9px; }
+.bell-row .fr-initial { font-size: 14px; }
+.bell-site { color: var(--yellow); }
+.bell-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-right: 14px; }
+.bell-text { font-size: 13.5px; line-height: 1.35; color: var(--ink2); overflow-wrap: anywhere; }
+.bell-text b { color: var(--ink); font-weight: 700; }
+.bell-quote { display: block; margin-top: 2px; color: var(--ink); font-style: italic; }
+.bell-private { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; padding: 0 7px; border-radius: 999px; font-size: 11px; font-weight: 800; color: #9fd3ff; background: rgba(63, 167, 255, .14); vertical-align: 1px; }
+.bell-time { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.bell-actions { position: relative; z-index: 1; display: flex; gap: 6px; margin-top: 6px; }
+/* a row that opens a page: a link over the whole row (ui/bellRow.tsx), under its buttons */
+.bell-row-link { position: absolute; inset: 0; border-radius: inherit; }
+.bell-row-link:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.bell-actions .btn { height: 30px; padding: 0 12px; font-size: 12.5px; }
+.bell-thanked { display: inline-flex; align-items: center; height: 30px; font-size: 12.5px; font-weight: 700; color: #ff7aa8; }
+.bell-foot { padding: 0 14px; border-top: 1px solid var(--line); }
+.bell-foot .toggle { border-top: 0; padding: 10px 0; font-size: 13.5px; }
+.bell-foot .toggle i { width: 40px; height: 22px; }
+.bell-foot .toggle i::after { width: 16px; height: 16px; }
+.bell-foot .toggle input:checked + i::after { transform: translateX(18px); }
+
+@media (max-width: 640px) {
+  .bell-panel { position: fixed; left: 8px; right: 8px; top: 62px; width: auto; max-height: calc(100dvh - 62px - var(--tabbar-h) - 12px); }
+}
+
+/* the nav's tightest fit (App.tsx data-fit 5): level 4, plus no Discord button (it's in the footer) and an
+   icon-only Play, so the bell fits from 640 to 700 px */
+.nav[data-fit='5'] { gap: 12px; }
+.nav[data-fit='5'] .nav-right { gap: 6px; }
+.nav[data-fit='5'] .nav-links { gap: 0; }
+.nav[data-fit='5'] .nav-item span, .nav[data-fit='5'] .nav-me-name, .nav[data-fit='5'] .nav-discord { display: none; }
+.nav[data-fit='5'] .nav-item { padding-left: 10px; padding-right: 10px; }
+.nav[data-fit='5'] .nav-play { font-size: 0; gap: 0; padding: 0 11px; }
+.nav[data-fit='5'] .nav-play .ico { font-size: 14px; }

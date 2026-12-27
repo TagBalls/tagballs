@@ -1,0 +1,25 @@
+/* the Beta tag next to a page title (ui/betaTag.tsx); .beta-tag's look is in styles.css (the nav logo uses it too) */
+.beta-wrap { position: relative; display: inline-flex; vertical-align: middle; margin-left: 10px; }
+.beta-btn { cursor: pointer; font-family: var(--body); }
+.beta-btn:hover { background: rgba(255, 210, 63, 0.18); }
+.beta-card {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; display: flex; flex-direction: column; gap: 6px; width: 260px;
+  padding: 12px 14px; border-radius: 12px; background: var(--card3, #1d2638); border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5); text-align: left; font: 500 13px/1.4 var(--body); color: var(--ink2); letter-spacing: 0; text-transform: none;
+}
+.beta-card b { color: var(--ink); font-size: 14px; }
+/* Join Discord first, the card's one big red button; Give feedback under it, quiet */
+.beta-card-btns { display: flex; flex-direction: column; align-items: stretch; gap: 6px; margin-top: 6px; }
+.beta-card-btns .beta-discord { height: 42px; font-size: 15px; justify-content: center; }
+.beta-card-btns .beta-feedback { align-self: center; }
+.nav-logo .beta-wrap { margin-left: 0; }
+/* the top bar's tightest layouts (App.tsx data-fit 5 and 6): the logo goes without it */
+.nav[data-fit='5'] .nav-logo .beta-wrap, .nav[data-fit='6'] .nav-logo .beta-wrap { display: none; }
+@media (max-width: 640px) { .nav-logo .beta-wrap { display: none; } }
+:not(.nav) .beta-btn[data-tip]:hover::after, .beta-btn[data-tip]:hover::after {
+  content: attr(data-tip); position: absolute; top: calc(100% + 6px); left: 0; z-index: 41; white-space: nowrap; pointer-events: none;
+  padding: 5px 9px; border-radius: 8px; background: var(--card3, #1d2638); border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--ink); font: 700 12px/1.3 var(--body); letter-spacing: 0; text-transform: none; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+.beta-wrap:has(.beta-card) .beta-btn::after { display: none; }
+.beta-btn { position: relative; }

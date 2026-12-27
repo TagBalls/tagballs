@@ -1,0 +1,14 @@
+{
+  "privacy.everyone": "全員",
+  "privacy.friends": "フレンドのみ",
+  "privacy.giftsFrom": "ギフトを送れる人",
+  "privacy.giftsSee": "もらったギフトを見られる人",
+  "privacy.invitesFrom": "招待できる人",
+  "privacy.messagesFrom": "メッセージを送れる人",
+  "privacy.nobody": "なし",
+  "privacy.onlineWho": "オンラインやプレイ中を見られる人",
+  "privacy.onlyMe": "自分のみ",
+  "privacy.title": "プライバシー",
+  "privacy.wallPosts": "ウォールに書き込める人",
+  "privacy.wallSee": "ウォールを見られる人"
+}

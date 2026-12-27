@@ -1,0 +1,10 @@
+{
+  "name": "flag-map-format",
+  "version": "1.0.0",
+  "description": "Read, write and check maps of the classic flag game: a PNG with one pixel a tile and a JSON file.",
+  "type": "module",
+  "license": "MIT",
+  "exports": "./src/index.mjs",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node test/test.mjs" }
+}

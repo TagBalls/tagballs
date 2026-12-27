@@ -1,0 +1,37 @@
+/* Light trails' HUD and end screen block (trailsHud.tsx). The score bar is hidden in this mode, so this is the main
+   line: round, rounds won per team, what's happening; a smaller line under it. */
+.trails-hud {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin: 6px auto 0;
+  width: fit-content;
+  padding: 6px 14px 5px;
+  border-radius: 14px;
+  background: rgba(10, 14, 24, 0.7);
+  color: #e8ecf4;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.trails-main { display: flex; align-items: center; gap: 10px; font-size: 18px; line-height: 1.2; }
+.trails-main b { font-variant-numeric: tabular-nums; }
+.trails-round { font-weight: 700; }
+.trails-team { display: inline-flex; align-items: center; gap: 6px; padding: 1px 10px; border-radius: 999px; font-size: 15px; font-weight: 600; }
+.trails-team b { font-size: 18px; }
+.trails-team.t1 { background: rgba(229, 85, 79, 0.22); color: #ffb3ad; }
+.trails-team.t1 b { color: #ff8a80; }
+.trails-team.t2 { background: rgba(75, 143, 230, 0.22); color: #b9d6ff; }
+.trails-team.t2 b { color: #8fc2ff; }
+.trails-state b.t1 { color: #ff8a80; }
+.trails-state b.t2 { color: #8fc2ff; }
+.trails-go { display: inline-block; color: #ffd166; animation: trails-go 0.5s ease-out; }
+@keyframes trails-go { from { transform: scale(1.5); } to { transform: scale(1); } }
+.trails-sub { display: flex; gap: 10px; font-size: 13px; color: #9aa3b5; }
+.trails-stay { color: #ffd166; font-weight: 600; }
+.trails-wins { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.trails-win { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); font-size: 13px; }
+.trails-win.t1 { box-shadow: inset 3px 0 0 #e5554f; }
+.trails-win.t2 { box-shadow: inset 3px 0 0 #4b8fe6; }
+.trails-win b { font-variant-numeric: tabular-nums; }
+.trails-warn { color: #ffc233; font-weight: 700; }

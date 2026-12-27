@@ -1,0 +1,15 @@
+.tpl-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.tpl-tile .v { font: 700 19px/1.15 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tpl-tile .k, .tpl-big .k { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tpl-big .v { font: 700 40px/1 var(--display); letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tpl-wl .bar { display: block; height: 5px; border-radius: 99px; background: rgba(255, 77, 109, .45); overflow: hidden; }
+.tpl-wl .t { font-size: 11.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tpl-grid .tpl-tile .v { font-size: 22px; }
+.tpl-claim.offer .btn { flex: none; }
+.tpa-pop [role='menuitem'].danger { color: var(--red-ink); }
+@media (max-width: 520px) {
+  .tpl-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Veteran under the name, so the title stays on one line */
+  .tpl-big .v { font-size: 32px; }
+  .tpl-grid .tpl-tile .v { font-size: 19px; }
+}

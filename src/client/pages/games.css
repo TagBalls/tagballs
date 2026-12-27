@@ -1,0 +1,147 @@
+/* Live games (pages/Games.tsx): each game a card, the card the target (a click joins); Spectate the one control on it */
+.games-lede { margin: 6px 0 0; font-size: 15px; }
+.games-card { cursor: pointer; transition: border-color .15s, background .15s, transform .15s; }
+.games-card:hover, .games-card:focus-visible { border-color: rgba(140, 180, 255, 0.45); background: rgba(255, 255, 255, 0.05); transform: translateY(-1px); outline: none; }
+.games-card:focus-visible { box-shadow: 0 0 0 2px var(--primary); }
+@media (prefers-reduced-motion: reduce) { .games-card, .games-card:hover { transition: none; transform: none; } }
+/* a group card's Join (ui/groupList.tsx): the row's own action, not the page's one primary */
+.games-go-cue {
+  display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid var(--line2, rgba(255, 255, 255, 0.14)); color: var(--ink); font: 700 13px/1 var(--body);
+}
+.games-kind { color: var(--ink2); }
+/* Play with friends (pages/PlayWithFriends.tsx): one hero card with the one primary, then the open groups */
+.pwf-hero { position: relative; overflow: hidden; display: flex; align-items: center; gap: 18px; padding: 26px 24px; margin-bottom: 18px; flex-wrap: wrap; }
+.pwf-hero > :not(.pwf-art) { position: relative; z-index: 1; }
+.pwf-art { position: absolute; top: 0; right: 0; bottom: 0; width: 52%; pointer-events: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 55%); mask-image: linear-gradient(to right, transparent, #000 55%); opacity: .5; }
+.pwf-art img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 640px) { .pwf-art { width: 100%; opacity: .18; } }
+.pwf-mark { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; color: #8fd0ff; background: rgba(77, 160, 255, 0.14); flex: none; }
+.pwf-copy { flex: 1; min-width: 200px; }
+.pwf-copy h1 { margin: 0; font: 800 clamp(28px, 3vw, 38px)/1.1 var(--display); }
+.pwf-copy p { margin: 6px 0 0; font-size: 15px; }
+.pwf-go { height: 48px; padding: 0 22px; font-size: 16px; gap: 8px; }
+.pwf-h { margin: 8px 0 10px; font: 700 18px var(--display); }
+.groups-mine-card { cursor: pointer; margin-bottom: 12px; }
+a.groups-mine-card, a.groups-mine-card:hover { color: inherit; }
+@media (max-width: 640px) { .pwf-go { width: 100%; } }
+/* the Groups lobby (pages/Groups.tsx) and the Play page's custom games line: the count line and Join with a code
+   (ui/lobbyBits.tsx) */
+.lobby-count { margin: 6px 0 0; font-size: 15px; color: var(--ink2); min-height: 1.4em; }
+.lobby-count b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.lobby-code { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.lobby-code input { width: 190px; max-width: 100%; height: 34px; padding: 0 12px; font-size: 13px; }
+.lobby-code-err { color: var(--red-ink, #ff8a8a); flex-basis: 100%; }
+.lobby-list-head { display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; margin: 8px 0 10px; }
+.lobby-list-head .pwf-h { margin: 0; }
+.groups-lobby .groups-mine-card { justify-content: space-between; gap: 12px; }
+.groups-lobby .groups-mine-card .games-main { flex: 1; min-width: 0; }
+/* the Play page's custom games line (pages/Games.tsx CustomGames) */
+.games-custom { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; padding: 12px 14px; margin-bottom: 12px; }
+.games-custom-what { display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; min-width: 0; }
+.games-custom-what .lobby-count { margin: 0; font-size: 14px; }
+.games-custom-acts { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; }
+.games-custom .form-err { flex-basis: 100%; margin: 0; }
+@media (max-width: 640px) {
+  .games-custom-acts, .games-custom-acts .lobby-code { width: 100%; }
+  .games-custom-acts .lobby-code input { flex: 1; width: auto; }
+  .lobby-list-head .lobby-code { width: 100%; }
+  .lobby-list-head .lobby-code input { flex: 1; width: auto; }
+}
+
+/* Play (pages/Games.tsx): the head as on Maps and the Store, Casual and Ranked (ui/playCards.css), the key games, one controls line, the list */
+.play-page .games-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; margin-bottom: 12px; }
+.play-page .games-tabs button, .play-page .games-tabs > a { padding: 9px 18px; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; }
+.play-page .games-tab-n { min-width: 20px; padding: 1px 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: var(--ink2); font-size: 12px; font-variant-numeric: tabular-nums; text-align: center; }
+.play-page .games-tabs button.on .games-tab-n, .play-page .games-tabs > a.on .games-tab-n { background: rgba(255, 255, 255, 0.16); color: var(--ink); }
+.play-page .games-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.play-page .games-filters select { width: auto; height: 36px; padding: 0 30px 0 12px; border-radius: 10px; font: 600 13.5px var(--body); }
+/* (Copy link beside them, their height: ui/playLinkLine.tsx) */
+.play-page .games-filters .btn { height: 36px; border-radius: 10px; flex: none; }
+/* a game row: map, mode and kind; state and where; score; people against seats; Spectate and Join */
+.play-page .games-row.games-card { grid-template-columns: 96px minmax(0, 1fr) 64px 76px auto; gap: 14px; padding: 10px 14px; }
+.play-page .games-title { gap: 6px 8px; }
+.play-page .games-map { color: var(--ink2); font-weight: 600; font-size: 14px; }
+.play-page .games-tag { padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: var(--ink2); font-size: 11.5px; font-weight: 700; }
+.play-page .games-tag.gold { background: rgba(255, 210, 63, 0.14); color: var(--gold, #ffd23f); }
+.play-page .games-sub { display: flex; align-items: center; flex-wrap: wrap; gap: 0 2px; color: var(--muted); }
+.play-page .games-state { color: var(--ink2); font-weight: 700; }
+.play-page .games-state.live { color: #4fd68a; }
+.play-page .games-runs { margin-left: 6px; padding: 0 6px; border-radius: 6px; font-size: 11px; font-weight: 700; line-height: 18px; background: rgba(255, 255, 255, 0.07); color: var(--ink2); }
+.play-page .games-runs.cloud { color: var(--muted); }
+.play-page .games-seats { display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.play-page .games-seats b { font-size: 16px; }
+.play-page .games-open { color: var(--muted); }
+.play-page .games-join { min-width: 72px; justify-content: center; }
+@media (max-width: 640px) {
+  .play-page .games-pick { width: 100%; }
+  .play-page .games-pick .btn { flex: 1 1 auto; justify-content: center; }
+  .play-page .games-bar { flex-direction: column; align-items: stretch; }
+  .play-page .games-tabs { display: flex; }
+  .play-page .games-tabs button, .play-page .games-tabs > a { flex: 1; justify-content: center; padding: 8px 10px; }
+  .play-page .games-filters select { flex: 1; min-width: 0; }
+  .play-page .games-row.games-card { grid-template-columns: minmax(0, 1fr) auto; }
+}
+.play-page .games-servers { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); }
+.play-page .games-servers-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.play-page .games-servers-head h2 { margin: 0; font: 700 15px var(--display); color: var(--ink2); }
+/* the game you're in, one you just left (lib/shownGames.ts): words, a little brighter */
+.play-page .games-tag.you { background: rgba(79, 214, 138, 0.14); color: var(--green); }
+.play-page .games-tag.you.left { background: rgba(255, 255, 255, 0.08); color: var(--ink2); }
+
+.page.play-page { max-width: 1412px; }
+.play-page .games-head { display: flex; align-items: center; gap: 8px; height: 40px; margin: 0 0 18px; }
+.play-page .games-head { justify-content: space-between; }
+.play-page .games-head h1 { font-size: 26px; line-height: 1.1; letter-spacing: -.01em; white-space: nowrap; flex: none; }
+.pl-head-acts { display: flex; align-items: center; gap: 8px; min-width: 0; height: 44px; }
+.pl-head-acts > * { flex-wrap: nowrap; }
+.pl-head-acts .btn { white-space: nowrap; flex: none; }
+@media (max-width: 899px) {
+  .pl-head-acts { overflow-x: auto; scrollbar-width: none; }
+  .pl-head-acts::-webkit-scrollbar { display: none; }
+  .pl-head-acts .btn { height: 34px; padding: 0 12px; font-size: 13px; }
+}
+/* (phones: the title row stays one row, the title at the left edge on every place; the games page's own head stacks
+   below 640 px (styles.css .games-head), which wrapped Play's 40 px row into columns and pushed each title right by the
+   width its actions left free; sweep SW-22 (the panel pages' phone wrap, ui/sideNav.css, is outranked here). Mini-games'
+   Party button shortens with an ellipsis to fit beside its title instead of running off the screen; sweep SW-15) */
+@media (max-width: 640px) {
+  .page.games-page.play-page > .games-head { flex-direction: row; flex-wrap: nowrap; align-items: center; }
+  .play-page .minis-go { min-width: 0; }
+  .play-page .minis-go .btn { display: block; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; line-height: 32px; }
+}
+.pl-place-wait { min-height: 60vh; }
+.play-page .minis-lede { margin-top: 0; }
+.play-page .key-modes { margin-bottom: 18px; }
+.pl-h { margin: 0; font: 700 20px var(--display); }
+.pl-friends { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.pl-friend { display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin: 0; }
+.pl-friend-who { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.25; }
+.pl-friend-name { font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-skel { height: 74px; margin-bottom: 8px; opacity: .5; }
+.play-page .games-row.games-card { grid-template-columns: 128px minmax(0, 1fr) 64px 76px auto; }
+.play-page .games-art { width: 128px; height: 64px; display: grid; place-items: center; overflow: hidden; border-radius: 10px; background: var(--over-art, #05070d); }
+@media (max-width: 640px) {
+  .play-page .games-row.games-card { grid-template-columns: minmax(0, 1fr) auto; }
+  .play-page .games-art { display: none; }
+}
+.play-page .store-main > .groups-lobby { max-width: none; width: auto; margin: 0; padding: 0; flex: none; }
+.play-page .store-main > .groups-lobby > :first-child { margin-top: 0; }
+/* Play's layout comes in with a fade, not the pages' 10 px rise (styles.css .page > *): its cards are often drawn while
+   the rise is still running (a warm cache draws them with the layout), so the panel, the cards and the head row slid
+   10 px under the pointer just as Play now could be clicked.
+   Nothing on Play moves after its first paint. */
+.page.play-page > * { animation-name: play-in; }
+@keyframes play-in { from { opacity: 0; } }
+
+.play-page .pc { margin-bottom: 16px; }
+.pl-extras { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+.pl-extras.one { grid-template-columns: minmax(0, 1fr); }
+.pl-extras .games-custom { margin: 0; }
+/* (beside Leagues: the line and the controls always on two rows; on one row the count's answer pushed the controls to a
+   second row and the page under it moved 22.5 px when the poll answered, play-page-e2e) */
+.pl-extras .games-custom { flex-direction: column; align-items: flex-start; justify-content: flex-start; }
+.pl-leagues { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; margin: 0; padding: 12px 14px 12px 12px; }
+.pl-leagues-what { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pl-leagues-what .small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 900px) { .pl-extras { grid-template-columns: minmax(0, 1fr); gap: 12px; } }

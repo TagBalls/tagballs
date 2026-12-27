@@ -1,0 +1,26 @@
+/* Recently played (ui/recentPlays.tsx) */
+.recent-plays { display: flex; flex-direction: column; gap: 12px; padding: 16px 18px; }
+.recent-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.recent-head h2 { margin: 0; font-size: 20px; }
+.recent-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.recent-row { display: grid; grid-template-columns: 140px minmax(0, 1fr) 64px 72px auto; align-items: center; gap: 14px; padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); border: 1px solid transparent; }
+.recent-row:hover { border-color: var(--line); }
+.recent-art { display: flex; align-items: center; justify-content: center; width: 140px; height: 78px; border-radius: 8px; background: #05070d; color: var(--muted); overflow: hidden; }
+.recent-art .map-preview { max-width: 100%; max-height: 100%; width: auto !important; height: auto !important; border-radius: 4px; }
+.recent-what { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.recent-name { font: 700 17px var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+.recent-res { justify-self: start; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; background: rgba(255, 255, 255, 0.06); color: var(--ink2); }
+.recent-res.win { background: rgba(79, 214, 138, 0.14); color: var(--green); }
+.recent-res.loss { background: rgba(255, 77, 109, 0.12); color: var(--red-ink); }
+.recent-xp { font-weight: 700; color: var(--yellow); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.recent-links { display: flex; gap: 6px; justify-content: flex-end; }
+.recent-links .btn { white-space: nowrap; }
+@media (max-width: 760px) {
+  .recent-row { grid-template-columns: 96px auto minmax(0, 1fr); grid-template-areas: 'art what what' 'res xp xp' 'links links links'; gap: 8px 10px; }
+  .recent-art { grid-area: art; width: 96px; height: 60px; }
+  .recent-what { grid-area: what; }
+  .recent-res { grid-area: res; justify-self: start; }
+  .recent-xp { grid-area: xp; align-self: center; }
+  .recent-links { grid-area: links; justify-content: flex-start; }
+  .recent-links:empty { display: none; }
+}

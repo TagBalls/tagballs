@@ -1,0 +1,7 @@
+/* an item pad's settings (editor/itemPadEdit.tsx): rows that fit the panel's width */
+.item-pad-fields { display: flex; flex-direction: column; gap: 4px; }
+.item-pad-fields .cad-seg { display: grid; gap: 3px; }
+.item-pad-fields .ip-kinds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.item-pad-fields .ip-uses { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.item-pad-fields .ip-back { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.item-pad-fields .cad-seg button { padding: 0 2px; font-size: 12px; }

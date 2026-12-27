@@ -1,0 +1,40 @@
+{
+    "info": {
+        "name": "Ringed Planet",
+        "author": "Anonymous"
+    },
+    "switches": {},
+    "fields": {},
+    "portals": {
+        "21,23": {
+            "destination": {
+                "x": 37,
+                "y": 7
+            },
+            "cooldown": 0
+        },
+        "23,21": {
+            "destination": {
+                "x": 7,
+                "y": 37
+            },
+            "cooldown": 0
+        }
+    },
+    "spawnPoints": {
+        "red": [
+            {
+                "x": 7,
+                "y": 32,
+                "radius": 2
+            }
+        ],
+        "blue": [
+            {
+                "x": 32,
+                "y": 7,
+                "radius": 2
+            }
+        ]
+    }
+}

@@ -1,0 +1,12 @@
+export type WorkerName = 'helpers' | 'game' | 'forum' | 'site';
+export const WORKER_FILES: Record<WorkerName, string>;
+export const WORKER_NAMES: Record<WorkerName, string>;
+export const LOCAL_COMPAT: string;
+export function parseJsonc(text: string): any;
+export function readConfig(root: string, name: WorkerName): any;
+export function isSplit(siteCfg: any): boolean;
+export function hasForum(siteCfg: any): boolean;
+export function workersOf(root: string): WorkerName[];
+export function waves(root: string, list: WorkerName[]): WorkerName[][];
+export function devConfigs(root: string, dir: string, opts?: { compat?: string; vars?: Partial<Record<WorkerName, Record<string, string>>> }): Partial<Record<WorkerName, string>> & { site: string };
+export function devArgs(root: string, dir: string, opts?: { compat?: string; vars?: Partial<Record<WorkerName, Record<string, string>>> }): string[];

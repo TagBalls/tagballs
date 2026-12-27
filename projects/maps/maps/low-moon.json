@@ -1,0 +1,82 @@
+{
+    "info": {
+        "name": "Low Moon",
+        "author": "Anonymous"
+    },
+    "switches": {},
+    "fields": {},
+    "portals": {
+        "17,15": {
+            "destination": {
+                "x": 12,
+                "y": 32
+            },
+            "cooldown": 1000
+        },
+        "25,15": {
+            "destination": {
+                "x": 30,
+                "y": 32
+            },
+            "cooldown": 1000
+        },
+        "12,32": {
+            "destination": {
+                "x": 17,
+                "y": 15
+            },
+            "cooldown": 1000
+        },
+        "30,32": {
+            "destination": {
+                "x": 25,
+                "y": 15
+            },
+            "cooldown": 1000
+        },
+        "21,19": {
+            "destination": {
+                "x": 21,
+                "y": 33
+            },
+            "cooldown": 0
+        },
+        "21,33": {
+            "destination": {
+                "x": 21,
+                "y": 19
+            },
+            "cooldown": 0
+        },
+        "12,6": {
+            "destination": {
+                "x": 30,
+                "y": 6
+            },
+            "cooldown": 0
+        },
+        "30,6": {
+            "destination": {
+                "x": 12,
+                "y": 6
+            },
+            "cooldown": 0
+        }
+    },
+    "spawnPoints": {
+        "red": [
+            {
+                "x": 35,
+                "y": 20,
+                "radius": 2
+            }
+        ],
+        "blue": [
+            {
+                "x": 7,
+                "y": 20,
+                "radius": 2
+            }
+        ]
+    }
+}

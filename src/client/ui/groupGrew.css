@@ -1,0 +1,8 @@
+/* groupGrew.tsx: a small bar at the top middle of a game in this tab */
+.group-grew {
+  position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 10px;
+  padding: 7px 8px 7px 14px; border-radius: 999px; background: rgba(13, 18, 32, 0.92); border: 1px solid var(--line2);
+  box-shadow: var(--shadow); font-size: 14px; color: var(--ink); white-space: nowrap; animation: lw-in .2s ease-out both;
+}
+.group-grew .ico, .group-grew svg { color: var(--blue-ink); flex: none; }
+@keyframes lw-in { from { opacity: 0; } }

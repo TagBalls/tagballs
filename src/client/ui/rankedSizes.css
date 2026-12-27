@@ -1,0 +1,16 @@
+/* Match sizes (ui/rankedSizes.tsx): Play's row under the button, the joiner's ranked row, Home's How ranked works */
+.rk-sizes { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: var(--ink2); min-width: 0; }
+.rk-sizes:is(.rk-play *) { flex-basis: 100%; }
+.rk-sizes legend { float: left; padding: 0; margin-right: 4px; font-weight: 600; color: var(--ink); }
+.rk-sizes label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.rk-sizes label:has(input:disabled) { cursor: default; }
+.rk-sizes:is(.explain-box *) { margin-top: 10px; }
+.rk-add1 { background: none; border: 0; padding: 0; font: inherit; font-size: 12.5px; color: var(--ink2); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; text-align: left; }
+.rk-add1:hover { color: var(--ink); }
+/* Play's Ranked box is a fixed height that clips (games.css .pl-ranked 118px): with the choice in it, a little taller
+   (games.css), still fixed, so a status change never moves Custom games; the choice on one line, its legend for screen
+   readers */
+.rk-sizes:is(.pl-ranked *) { flex-wrap: nowrap; justify-content: center; white-space: nowrap; font-size: 12.5px; }
+/* (under Ranked's games row, ui/rankedDock.tsx, in the same column: a full-height basis would wrap it into a clipped second one) */
+.rk-sizes:is(.pl-ranked:has(.rk-games) *) { flex-basis: auto; }
+.rk-sizes:is(.pl-ranked *) legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

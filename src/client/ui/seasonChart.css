@@ -1,0 +1,33 @@
+/* the season chart and the past seasons list (ui/seasonChart.tsx); the table's base is ui/rankedDock.css's rk-board */
+.sc { position: relative; margin: 0; min-width: 0; }
+.sc-svg { display: block; max-width: 100%; overflow: visible; touch-action: pan-y; }
+.sc-grid { stroke: var(--line); stroke-width: 1; }
+/* the tier bands and the moves between them (rank over time) */
+.sc-band { opacity: .09; }
+.sc-band-label { font: 600 10px var(--body); opacity: .85; paint-order: stroke; stroke: var(--card); stroke-width: 3px; }
+.sc-move { stroke: var(--card); stroke-width: 1.5; stroke-linejoin: round; }
+.sc-tip-move { font-weight: 700; }
+.sc-tick { font: 500 10.5px var(--body); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.sc-line { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.sc-dot { fill: var(--blue); stroke: var(--card); stroke-width: 2; }
+.sc-peak { fill: var(--card); stroke: var(--gold); stroke-width: 2.5; }
+.sc-peak-label { font: 700 11px var(--body); fill: var(--ink); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--card); stroke-width: 3px; }
+.sc-cross { stroke: var(--ink2); stroke-width: 1; opacity: .5; }
+.sc-tip {
+  position: absolute; top: 0; transform: translate(-50%, -70%); pointer-events: none; white-space: nowrap;
+  display: flex; gap: 8px; align-items: baseline; padding: 5px 9px; border-radius: 10px;
+  background: var(--card2); border: 1px solid var(--line2); box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .6); font-size: 12px; color: var(--ink2);
+}
+.sc-tip b { color: var(--ink); font: 700 14px var(--display); font-variant-numeric: tabular-nums; }
+.sc-cap { margin-top: 2px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sc-card { margin: 0 0 14px; min-width: 0; }
+.sc-meta { margin: 0 0 8px; color: var(--ink2); font-size: 14px; font-variant-numeric: tabular-nums; }
+.sc-panel { padding: 14px 16px 12px; }
+.sc-h { margin: 16px 0 8px; font-size: 15px; }
+.sc-past { width: 100%; max-width: 560px; }
+.sc-past td, .sc-past th { white-space: nowrap; }
+.sc-tier { font-weight: 700; }
+@media (max-width: 520px) {
+  .sc-panel { padding: 12px 10px 10px; }
+  .sc-past th, .sc-past td { padding: 8px 6px; }
+}

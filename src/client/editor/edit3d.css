@@ -1,0 +1,85 @@
+/* The editor's 3D view (edit3d.tsx): the 3D canvases over the map, the 2D canvas kept under them for the pointer */
+.tbe-canvas-wrap > .v3d-gl, .tbe-canvas-wrap > .v3d-over { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.tbe-canvas-wrap > .v3d-minimap { display: none !important; }
+.tbe-canvas-wrap[data-3d] > .tbe-canvas { opacity: 0; }
+.tbe-canvas-wrap[data-3d] > .tbe-mini { display: none !important; }
+
+.e3-bar { position: absolute; left: 12px; bottom: 12px; z-index: 4; display: flex; align-items: center; gap: 4px; padding: 4px 6px; border-radius: 14px; background: rgba(12, 17, 31, 0.95); border: 1px solid var(--line2); box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.95); white-space: nowrap; }
+/* (beside Draw wall's toolbar down the map's left, not under its end) */
+.tbe-canvas-wrap:has(.cad-rail) > .e3-bar { left: 72px; }
+/* (above the selection's bar, which sits at the bottom middle) */
+.tbe-canvas-wrap:has(> .tbe-floatbar) > .e3-bar { bottom: 64px; }
+.e3-loading { padding: 4px 8px; color: var(--ink2); font: 600 13px var(--body); }
+.e3-floortip { z-index: 4; }
+/* the status bar's 2D | 3D switch (ViewSwitch): two fixed-size halves, the view you're in filled */
+.e3-viewseg { flex: none; display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 9px; background: rgba(6, 9, 18, 0.55); }
+.e3-viewseg button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 46px; height: 22px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font: 700 12px var(--body); cursor: pointer; }
+.e3-viewseg button:hover { color: var(--ink); }
+.e3-viewseg button.on { background: linear-gradient(180deg, #2a375c, #212c4a); color: var(--ink); box-shadow: 0 1px 0 #0b1020; }
+/* (narrower than 1500 px, phones too: at the map's top right, icons only; a tool's panel, the picked tile's card and
+   the folded panels' tabs over the map start below it) */
+.e3-viewseg.float { position: absolute; top: 8px; right: 8px; z-index: 5; border-color: var(--line2); background: rgba(12, 17, 31, 0.95); box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.95); }
+.e3-viewseg.float button { width: 32px; height: 26px; }
+.e3-viewseg.float button span { display: none; }
+.tbe-canvas-wrap:has(> .e3-viewseg.float) .cad-panel, .tbe-canvas-wrap:has(> .e3-viewseg.float) .tbe-insp:not(.docked) { top: 48px; max-height: calc(100% - 60px); }
+.tbe-canvas-wrap:has(> .e3-viewseg.float) .tbe-fold-tab { margin-top: 38px; }
+@media (max-width: 640px) {
+  .e3-bar { bottom: 70px; }
+}
+/* the view cube (edit3d.tsx ViewCube): a 50 px cube drawn with CSS 3D transforms in a 120 px box; the step arrows show
+   while the pointer is over it or it has focus. Axes: X vermillion, Y bluish green, Z sky blue (told apart with any
+   colour vision, and lettered). Only the faces, arrows, Home, the menu and the axis ends take the pointer. */
+.e3-cubebar { padding: 2px; border-radius: 16px; pointer-events: none; }
+.e3-cubebar .e3-step, .e3-cubebar .e3-home, .e3-cubebar .e3-menu-btn, .e3-cubebar .e3-menu { pointer-events: auto; }
+.e3-cube-wrap { position: relative; width: 120px; height: 120px; --ax-x: #ff7a45; --ax-y: #2fcf9a; --ax-z: #67b7ff; }
+.e3-cube { position: absolute; inset: 0; pointer-events: none; outline: none; border-radius: 12px; }
+.e3-cube:focus-visible { box-shadow: inset 0 0 0 2px var(--accent, #ffd23f); }
+.e3-stage { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.e3-face {
+  position: absolute; left: -25px; top: -25px; width: 50px; height: 50px; box-sizing: border-box; display: grid; grid-template: 11px 1fr 11px / 11px 1fr 11px;
+  background: #1f2946; border: 1px solid #4a5a8c; border-radius: 3px; backface-visibility: hidden; pointer-events: auto; cursor: pointer; touch-action: none;
+}
+.e3-face-top { background: #2a3760; }
+.e3-face-front, .e3-face-back { background: #222d50; }
+.e3-cell { min-width: 0; min-height: 0; }
+.e3-cell.hot { background: rgba(214, 228, 255, 0.5); }
+.e3-cell.face.hot { background: rgba(214, 228, 255, 0.24); }
+.e3-face-label {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: none; white-space: nowrap; pointer-events: none;
+  color: #e6ecfb; font: 700 10.5px/1 var(--body); letter-spacing: 0.01em;
+}
+.e3-face:active { cursor: grabbing; }
+.e3-axes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.e3-ax-line { stroke-width: 2; stroke-linecap: round; }
+.e3-ax-x { --ax: var(--ax-x); }
+.e3-ax-y { --ax: var(--ax-y); }
+.e3-ax-z { --ax: var(--ax-z); }
+.e3-ax-line.e3-ax-x, .e3-ax-line.e3-ax-y, .e3-ax-line.e3-ax-z { stroke: var(--ax); }
+.e3-ax-end { pointer-events: auto; cursor: pointer; }
+.e3-ax-dot { fill: var(--ax); stroke: #0c111f; stroke-width: 1.2; }
+.e3-ax-end:hover .e3-ax-dot, .e3-ax-end.hot .e3-ax-dot { stroke: #fff; stroke-width: 1.6; }
+.e3-ax-txt { fill: #0c111f; font: 800 8.5px var(--body); text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.e3-step, .e3-home, .e3-menu-btn {
+  position: absolute; display: grid; place-items: center; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #8d98b8); cursor: pointer;
+}
+.e3-step { width: 18px; height: 18px; opacity: 0; transition: opacity 0.12s; }
+.e3-cube-wrap:hover .e3-step, .e3-cube-wrap:focus-within .e3-step { opacity: 1; }
+.e3-step:hover, .e3-home:hover, .e3-menu-btn:hover, .e3-menu-btn.on { color: var(--ink); background: rgba(255, 255, 255, 0.08); }
+.e3-step:focus-visible, .e3-home:focus-visible, .e3-menu-btn:focus-visible { opacity: 1; outline: 2px solid var(--accent, #ffd23f); outline-offset: -1px; }
+.e3-step svg { width: 10px; height: 10px; fill: currentColor; }
+.e3-step.right { right: 0; top: 51px; }
+.e3-step.left { left: 0; top: 51px; transform: scaleX(-1); }
+.e3-step.up { top: 0; left: 51px; transform: rotate(-90deg); }
+.e3-step.down { bottom: 0; left: 51px; transform: rotate(90deg); }
+.e3-home { left: 0; top: 0; width: 22px; height: 22px; }
+.e3-home svg, .e3-menu-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.e3-menu-btn svg { fill: currentColor; stroke: none; }
+/* (the menu opens up over the cube, from the box's left: the map's edge and the panels beside it stay clear) */
+.e3-menu-btn { right: 0; bottom: 0; width: 22px; height: 22px; }
+.e3-menu {
+  position: absolute; left: 2px; bottom: 26px; z-index: 5; display: flex; flex-direction: column; min-width: 150px; padding: 4px;
+  border-radius: 10px; background: rgba(12, 17, 31, 0.98); border: 1px solid var(--line2); box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.95);
+}
+.e3-menu button { padding: 7px 10px; border: 0; border-radius: 7px; background: transparent; color: var(--ink); font: 600 13px var(--body); text-align: left; white-space: nowrap; cursor: pointer; }
+.e3-menu button:hover, .e3-menu button:focus-visible { background: rgba(255, 255, 255, 0.08); outline: none; }
+@media (prefers-reduced-motion: reduce) { .e3-step { transition: none; } }

@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": ".tsbuildinfo/worker.tsbuildinfo",
+    "lib": [
+      "ES2022"
+    ],
+    "types": [
+      "@cloudflare/workers-types"
+    ]
+  },
+  "include": [
+    "src/server/worker.ts",
+    "src/server/gameWorker.ts",
+    "src/server/helpersWorker.ts",
+    "src/server/forumWorker.ts",
+    "status-site/src/worker.ts",
+    "src/shared/clipper-lib.d.ts"
+  ],
+  "exclude": []
+}

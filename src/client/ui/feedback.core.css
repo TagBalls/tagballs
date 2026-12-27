@@ -1,0 +1,11 @@
+.fb-back { z-index: 120; }
+.fb-box { width: min(480px, 100%); }
+.fb-type { text-align: center; }
+.fb-box textarea { min-height: 120px; line-height: 1.45; }
+.fb-details summary .muted { font-weight: 500; margin-left: 4px; }
+.foot-links .link-btn, .fb-link { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--ink2); cursor: pointer; }
+.foot-links .link-btn:hover { color: var(--ink); }
+.afb-clip .muted { font-size: 13px; }
+/* chat's Send feedback (ui/feedback.tsx ChatFeedback): one small line under the chat's lines */
+.chat-fb { display: block; margin: 4px 8px 4px auto; background: none; border: 0; padding: 2px 0; font: inherit; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.chat-fb:hover { color: var(--ink); text-decoration: underline; }

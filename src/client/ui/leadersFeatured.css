@@ -1,0 +1,71 @@
+/* The Leaderboards page's Featured place (ui/leadersFeatured.tsx), on the Maps and Store measures (ui/mapsFeatured.css:
+   the 236 px bento, the eyebrow, the hero's text and dots). Every box is sized before its answer comes. */
+.lf-week { --t1: #ffc93c; --t2: #ff8c42; --t3: #46360c; }
+.lf-season { --t1: #3fa7ff; --t2: #a880ff; --t3: #142a52; }
+.lf-last { --t1: #4fd68a; --t2: #3fa7ff; --t3: #12402c; }
+/* the podium: second, first, third on a soft stage, first raised */
+.lf-podium { position: relative; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 6px; padding: 18px 18px 20px; background: radial-gradient(70% 90% at 50% 70%, color-mix(in srgb, var(--t1) 16%, transparent), transparent 72%); }
+.lf-pod { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; padding-bottom: 6px; color: var(--ink); text-decoration: none; }
+.lf-pod.p1 { padding-bottom: 26px; }
+.lf-pod-pic { display: grid; place-items: center; height: 84px; }
+.lf-pod .medal { margin-top: 4px; }
+.lf-pod-name { max-width: 100%; font: 700 14px/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lf-pod.p1 .lf-pod-name { font-size: 16px; }
+.lf-pod-sub { font-size: 12.5px; color: var(--ink2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lf-pod:hover .lf-pod-name { text-decoration: underline; }
+.lf-none, .lf-way { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; padding: 22px 28px; }
+.lf-none p, .lf-way p { margin: 0; color: var(--ink2); font-size: 14.5px; line-height: 1.45; }
+.lf-way { padding: 16px 18px; }
+.lf-err { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 28px; }
+.lf-err p { margin: 0; color: var(--ink2); }
+
+/* a row on a short board and beside the hero: rank, ball, name, the board's number */
+.lfr { display: flex; align-items: center; gap: 10px; min-width: 0; height: 40px; padding: 0 10px; border-radius: 10px; }
+.lfr:hover { background: rgba(255, 255, 255, 0.04); }
+.lfr.me { background: color-mix(in srgb, var(--yellow) 10%, transparent); box-shadow: inset 3px 0 0 var(--yellow); }
+.lfr-rank { flex: none; width: 22px; color: var(--muted); font: 700 12.5px var(--body); font-variant-numeric: tabular-nums; text-align: right; }
+.lfr-name { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 5px; color: var(--ink); font: 700 14px/1.2 var(--display); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lfr-name:hover { text-decoration: underline; }
+.lfr-val { flex: none; color: var(--ink); font: 700 13px var(--body); font-variant-numeric: tabular-nums; }
+.lf-near { grid-auto-rows: 1fr; align-content: center; }
+.lf-near .lfr { height: auto; min-height: 0; background: rgba(255, 255, 255, 0.03); }
+.lf-near .lfr.me { background: color-mix(in srgb, var(--yellow) 10%, transparent); }
+
+/* the closed day, week and month: a short card each (the Store's row of short cards) */
+.lf-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 14px; }
+.lfc { display: flex; align-items: center; gap: 12px; height: 108px; padding: 14px 16px; background: linear-gradient(115deg, rgba(255, 201, 60, 0.10), transparent 62%), var(--panel); }
+.lfc-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.lfc-when { color: color-mix(in srgb, #ffc93c 75%, #fff); }
+.lfc-name { color: var(--ink); font: 700 16px/1.2 var(--display); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lfc-name:hover { text-decoration: underline; }
+.lfc-sub { font-size: 12.5px; color: var(--ink2); }
+.lfc-art { flex: none; display: flex; }
+.lfc-tile { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 9px; border: 1px solid var(--panel-border); background: radial-gradient(ellipse at 50% 60%, #1d263d, #0c1120 74%); }
+.lfc-tile + .lfc-tile { margin-left: -10px; box-shadow: -4px 0 10px rgba(0, 0, 0, 0.35); }
+
+.lf-boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.lf-short { padding: 14px 10px 10px; min-height: 380px; }
+.lf-short-head { padding: 0 6px 8px; }
+.lf-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+
+
+@media (max-width: 899px) {
+  .lf-cards { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }
+  .lf-boards { grid-template-columns: minmax(0, 1fr); }
+  .lf-short { min-height: 0; }
+}
+@media (max-width: 640px) {
+  /* the text on top, the podium under it, the dots under the podium (Maps' phone hero puts a picture first) */
+  .lf .mfh { height: 336px; }
+  .lf .mfh-slide { grid-template-rows: auto minmax(0, 1fr); }
+  .lf .mfh-slide .mfh-text { padding: 16px 16px 0; }
+  .lf .mfh-cta { display: none; }
+  .lf-podium { padding: 6px 8px 48px; background: radial-gradient(70% 80% at 50% 60%, color-mix(in srgb, var(--t1) 16%, transparent), transparent 72%); }
+  .lf-pod-pic { height: 64px; }
+  .lf-pod-pic > .pav, .lf-pod-pic > .pav > img { width: 52px !important; height: 52px !important; }
+  .lf-pod.p1 .lf-pod-pic > .pav, .lf-pod.p1 .lf-pod-pic > .pav > img { width: 64px !important; height: 64px !important; }
+  .lf-pod.p1 { padding-bottom: 12px; }
+  .lf .mfh-nav { left: 50%; transform: translateX(-50%); bottom: 12px; }
+  .lfc { height: 92px; }
+}
+.lf-pod .medal { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 800 12px var(--display); color: #1a1300; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18); }

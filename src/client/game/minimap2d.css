@@ -1,0 +1,7 @@
+/* The 2D view's minimap (minimap2d.ts): top right under the ping, where the 3D chase camera keeps its radar
+   (game.css .v3d-minimap). Its size is set from the map's shape and the Minimap size setting. */
+.mm2d {
+  position: absolute; right: 14px; top: 78px; z-index: 2; pointer-events: none;
+  border-radius: 10px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+@media (max-width: 640px) { .mm2d { top: 64px; right: 10px; } }

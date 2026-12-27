@@ -1,0 +1,17 @@
+/* ui/twoStep.tsx: a button's question in place */
+.two-step-box { display: contents; }
+.two-step { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.two-step-ask { font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+/* in a ⋯ menu: the question over its two buttons, in the row */
+.two-step.in-menu { display: flex; padding: 6px 8px; gap: 6px; }
+.two-step.in-menu .two-step-ask { flex-basis: 100%; white-space: normal; }
+.two-step.in-menu .btn.sm { flex: 1; justify-content: center; text-align: center; height: 30px; padding: 0 10px; font: 700 12.5px/1 var(--body); border: 1px solid var(--line2); }
+.two-step.in-menu .btn.sm.ghost { background: rgba(255, 255, 255, 0.03); }
+/* (a page's own .btn.danger can tint the text: here it's always white on red) */
+.two-step .btn.sm.danger { background: #c22a3e; border-color: transparent; color: #fff; }
+.two-step .btn.sm.danger:hover { background: #d93950; }
+/* the host's player row */
+.two-step.tight { gap: 4px; }
+.two-step.tight .two-step-ask { font-size: 11.5px; }
+.two-step.tight .btn.sm { height: 22px; padding: 0 7px; font-size: 11px; border-radius: 6px; }
+.lobby-mod:has(.two-step) { opacity: 1; }

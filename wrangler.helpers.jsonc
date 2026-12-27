@@ -1,0 +1,44 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "example-helpers",
+  "main": "src/server/helpersWorker.ts",
+  "rules": [
+    {
+      "type": "Text",
+      "globs": [
+        "**/*.stamp"
+      ],
+      "fallthrough": true
+    }
+  ],
+  "compatibility_date": "2026-10-20",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "MAP_CHECK",
+        "class_name": "MapCheck"
+      },
+      {
+        "name": "WORLD",
+        "class_name": "World",
+        "script_name": "tagballs"
+      }
+    ],
+    "code_update_strategy": {
+      "mode": "deferred",
+      "max_delay": 1800
+    }
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "MapCheck"
+      ]
+    }
+  ],
+  "version_metadata": {
+    "binding": "CF_VERSION_METADATA"
+  },
+  "workers_dev": false
+}

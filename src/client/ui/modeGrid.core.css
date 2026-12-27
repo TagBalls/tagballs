@@ -1,0 +1,3 @@
+.mgrid-h .muted { margin-left: 4px; }
+.mgrid-card .map-preview { display: block; max-width: 100%; height: auto; border-radius: 8px; align-self: center; margin-bottom: 4px; }
+.lobby-allmodes { grid-column: 1 / -1; justify-self: start; }

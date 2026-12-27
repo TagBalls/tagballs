@@ -1,0 +1,27 @@
+.podium-spot { padding: 18px 16px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--ink); min-width: 0; }
+.podium-spot { transition: transform .25s var(--ease), border-color .2s, box-shadow .25s var(--ease); }
+.podium-spot.p1 { padding-top: 26px; padding-bottom: 28px; border-color: rgba(255, 210, 63, 0.45); background: linear-gradient(180deg, rgba(255, 210, 63, 0.14), rgba(16, 22, 38, 0.82)); box-shadow: var(--shadow), 0 0 70px -24px rgba(255, 210, 63, 0.55), inset 0 1px 0 rgba(255, 230, 150, 0.18); }
+.podium-spot.p1:hover { border-color: rgba(255, 210, 63, 0.7); box-shadow: var(--shadow), 0 0 80px -20px rgba(255, 210, 63, 0.7); }
+.podium-name { font: 700 17px var(--display); display: flex; align-items: center; gap: 6px; max-width: 100%; min-width: 0; }
+.podium-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.podium-val { font: 800 28px/1 var(--display); }
+.podium-spot.p1 .podium-val { font-size: 34px; color: var(--yellow); }
+.podium-sub { font-size: 12px; color: var(--muted); font-weight: 600; }
+.awards-head h2 { margin: 0; font-size: 20px; }
+.awards-head p { margin: 4px 0 12px; }
+.awards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.awards-card { padding: 14px 14px 10px; min-width: 0; }
+.awards-card > p { margin: 6px 0; }
+.awards-when { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 13px; }
+.awards-when b { font: 700 15px var(--display); }
+.awards-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; color: var(--ink); font-weight: 700; font-size: 14px; min-width: 0; }
+.awards-row + .awards-row { border-top: 1px solid rgba(34, 45, 72, 0.7); }
+.awards-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.awards-xp { margin-left: auto; flex: none; color: var(--muted); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .awards-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .podium-spot { padding: 14px 6px 16px; }
+  .podium-name { font-size: 13px; }
+  .podium-val { font-size: 20px; }
+  .podium-spot.p1 .podium-val { font-size: 24px; }
+}

@@ -1,0 +1,951 @@
+/* ---------- editor ---------- */
+.tbe {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: 52px 220px minmax(0, 1fr) 296px;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: 'top top top top' 'rail pal stage panel';
+  height: calc(100vh - 64px); height: calc(100dvh - 64px);
+  background: rgba(6, 9, 18, 0.6);
+}
+.tbe h3 { font: 800 11px/1.2 var(--body); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 0 0 10px; }
+.tbe h2 { font-size: 22px; margin: 0 0 6px; }
+
+/* The editor fills the window and the page never scrolls: the shell is the window's height, the header (unless
+   focus mode hides it) takes its row, and the editor takes the rest; each column scrolls on its own. */
+.editor-shell { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; padding-bottom: var(--tabbar-h); }
+.editor-shell > .shell-main { min-height: 0; }
+.editor-shell .tbe { height: auto; flex: 1 1 auto; min-height: 0; }
+.editor-shell.ed-focus { --tabbar-h: 0px; }
+.editor-shell.ed-focus > .nav, .editor-shell.ed-focus > .tabbar { display: none; }
+
+/* top bar: always one row (Editor.tsx moves what doesn't fit into More, .lv1 first) */
+.tbe-top { grid-area: top; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: rgba(10, 14, 26, 0.92); min-width: 0; flex-wrap: nowrap; position: relative; z-index: 6; }
+.tbe-focus { flex: none; }
+.tbe-title { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 0 1 auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
+/* the name: plain text sized to fit (the hidden copy in ::after sets the width), an inline edit on click */
+.tbe-name-wrap { display: inline-grid; grid-template-columns: minmax(0, 1fr); flex: 0 1 auto; min-width: 40px; max-width: 320px; margin-left: -6px; }
+.tbe-name-wrap::after { content: attr(data-v) ' '; grid-area: 1 / 1; height: 0; overflow: hidden; visibility: hidden; white-space: pre; font: 700 16px var(--display); letter-spacing: -.01em; padding: 0 7px; border: 1px solid transparent; }
+.tbe-name-wrap:focus-within { min-width: 180px; }
+.tbe-top .tbe-name { grid-area: 1 / 1; width: 0; min-width: 100%; height: 30px; font: 700 16px var(--display); letter-spacing: -.01em; color: var(--ink); padding: 0 6px; border-radius: 8px; background: transparent; border-color: transparent; text-overflow: ellipsis; cursor: text; }
+.tbe-top .tbe-name:hover:not(:focus) { border-color: transparent; background: rgba(255, 255, 255, 0.06); }
+.tbe-top .tbe-name:focus { border-color: var(--blue); background: rgba(6, 9, 18, 0.7); }
+.tbe-name-wrap.ro .tbe-name { cursor: default; }
+.tbe-top .tbe-name-wrap.ro .tbe-name:hover { border-color: transparent; background: transparent; }
+.tbe-name-ro { flex: 0 1 auto; min-width: 0; font: 700 16px/30px var(--display); letter-spacing: -.01em; color: var(--ink); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tbe-by { flex: 0 100 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tbe-pub { display: inline-flex; flex: none; }
+.tbe-pub a { display: inline-flex; align-items: center; gap: 5px; color: var(--green); font-weight: 700; text-decoration: none; }
+.tbe-pub a:hover .tbe-pub-txt { text-decoration: underline; text-underline-offset: 2px; }
+/* squeezed (Editor.tsx data-squeeze): Published, the menus, the save status and Beta fold, in that order, then the
+   Classic | All pieces switch says Classic | All (a phone's name read "U…") */
+.tbe-top[data-squeeze~='1'] .tbe-pub-txt, .tbe-top[data-squeeze~='3'] .tbe-save-txt, .tbe-top[data-squeeze~='4'] .tbe-title .beta-wrap, .tbe-top[data-squeeze~='5'] .tbe-classic-more { display: none; }
+.tbe-top[data-squeeze~='5'] .tbe-title { gap: 6px; }
+/* (then a save state with nothing to say, idle or saved, steps aside; saving, offline and errors still show) */
+.tbe-top[data-squeeze~='6'] .tbe-save:is(.idle, .saved):not(.dirty) { display: none; }
+/* (last, the History button: Edit > History opens the same list, which stays anchored in its box) */
+.tbe-top[data-squeeze~='7'] .tbe-hist-box > .tbe-ibtn { display: none; }
+.tbe-top[data-squeeze~='2'] .tbe-menus > .tbe-menu-box:not(.tbe-menu-all) { display: none; }
+.tbe-top[data-squeeze~='2'] .tbe-menu-all { display: block; }
+.tbe-top[data-squeeze~='2'] .tbe-menu-all .tbe-menu { position: fixed; width: 300px; max-height: min(70vh, 520px); }
+.tbe-toast-link { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+.tbe-share-open { margin: 10px 0 0; font-weight: 700; }
+.tbe-share-open a { text-decoration: underline; text-underline-offset: 2px; }
+.tbe-quality { margin: 14px 0; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: rgba(6, 9, 18, 0.55); }
+.tbe-title b { color: var(--ink2); font-weight: 700; }
+.tbe-save { display: inline-flex; flex: none; align-items: center; gap: 5px; white-space: nowrap; }
+.tbe-save.saved:not(.dirty) .ico { color: var(--green); }
+.tbe-save.saving .ico { color: var(--yellow); animation: tbe-pulse 1s ease-in-out infinite; }
+.tbe-save.error { color: var(--red-ink); }
+.tbe-credit { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+@keyframes tbe-pulse { 50% { opacity: .35; } }
+.tbe-actions { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; justify-content: flex-end; flex: none; }
+.tbe-actions > .btn { flex: none; white-space: nowrap; }
+.tbe-export { display: inline-flex; }
+/* More: only when something didn't fit, holding just those */
+.tbe-more-box { position: relative; display: none; }
+.tbe-top[data-fit~='1'] .tbe-more-box { display: inline-flex; }
+.tbe-more { border: 1px solid var(--line); }
+.tbe-more-menu { right: 0; left: auto; width: 240px; max-height: min(70vh, 520px); overflow-y: auto; }
+.tbe-more-menu .tbe-more-item, .tbe-more-menu .tbe-more-export { display: none; }
+.tbe-more-item:disabled { opacity: .4; cursor: default; }
+.tbe-top[data-fit~='1'] .tbe-actions > .lv1, .tbe-top[data-fit~='2'] .tbe-actions > .lv2, .tbe-top[data-fit~='3'] .tbe-actions > .lv3,
+.tbe-top[data-fit~='4'] .tbe-actions > .lv4, .tbe-top[data-fit~='5'] .tbe-actions > .lv5, .tbe-top[data-fit~='6'] .tbe-actions > .lv6,
+.tbe-top[data-fit~='7'] .tbe-actions > .lv7, .tbe-top[data-fit~='8'] .tbe-actions > .lv8, .tbe-top[data-fit~='9'] .tbe-actions > .lv9,
+.tbe-top[data-fit~='10'] .tbe-actions > .lv10,
+.tbe-top[data-fit~='6'] .tbe-collab .lv6, .tbe-top[data-fit~='10'] .tbe-collab .lv10 { display: none; }
+.tbe-top[data-fit~='1'] .tbe-more-menu .lv1, .tbe-top[data-fit~='2'] .tbe-more-menu .lv2, .tbe-top[data-fit~='3'] .tbe-more-menu .lv3,
+.tbe-top[data-fit~='4'] .tbe-more-menu .lv4, .tbe-top[data-fit~='5'] .tbe-more-menu .lv5, .tbe-top[data-fit~='6'] .tbe-more-menu .lv6,
+.tbe-top[data-fit~='7'] .tbe-more-menu .lv7, .tbe-top[data-fit~='8'] .tbe-more-menu .lv8, .tbe-top[data-fit~='9'] .tbe-more-menu .lv9,
+.tbe-top[data-fit~='10'] .tbe-more-menu .lv10 { display: flex; }
+.tbe-more-export { flex-direction: column; }
+.tbe-more-menu .tbe-more-export .tbe-more-item { display: flex; }
+/* focus mode: a slim bar */
+.ed-focus .tbe-top { padding-top: 5px; padding-bottom: 5px; }
+.tbe-save-note { width: 130px; height: 32px; padding: 0 10px; border-radius: 10px; font-size: 13px; }
+.tbe-iconpair { display: flex; gap: 2px; margin-right: 6px; padding: 2px; border: 1px solid var(--line); border-radius: 11px; background: rgba(6, 9, 18, 0.5); }
+.tbe-ibtn { width: 32px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--ink2); cursor: pointer; position: relative; }
+.tbe-ibtn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.07); color: var(--ink); }
+.tbe-ibtn:disabled { opacity: .35; cursor: default; }
+.tbe .btn .ico { flex: none; }
+.danger-text { color: var(--red-ink) !important; }
+
+/* every control's hover explanation (editor/editorTips.tsx): one fixed layer beside the control, above everything in
+   the editor, dialogs too (60; the photo dialog 400) */
+.tbe-tip {
+  position: fixed; z-index: 500; left: 0; top: 0; width: max-content; max-width: min(300px, calc(100vw - 8px)); pointer-events: none;
+  padding: 6px 10px; border-radius: 8px; background: #0b1020; border: 1px solid var(--line2); color: var(--ink);
+  font: 500 12.5px/1.4 var(--body); white-space: normal; text-wrap: pretty; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.9);
+}
+.tbe-tip[hidden] { display: none; }
+@media (hover: none) { .tbe-tip { display: none; } }
+/* the palette's hover card (Editor.tsx tileCard) */
+.tbe-tilecard {
+  position: fixed; z-index: 55; transform: translateY(-50%); pointer-events: none; display: flex; gap: 10px; align-items: flex-start;
+  width: 260px; padding: 9px 11px; border-radius: 10px; background: #0b1020; border: 1px solid var(--line2); color: var(--ink);
+  font: 500 12.5px/1.4 var(--body); box-shadow: 0 12px 34px -10px rgba(0, 0, 0, 0.9);
+}
+.tbe-tilecard b { display: block; font-weight: 700; font-size: 13px; }
+.tbe-tilecard p { margin: 2px 0 4px; color: var(--ink2); }
+.tbe-tilecard .tile-icon { flex: none; }
+.tbe-tilecard.above { transform: translateY(-100%); }
+
+/* tool rail */
+.tbe-rail { grid-area: rail; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 0; background: rgba(10, 14, 26, 0.94); border-right: 1px solid var(--line); z-index: 7; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+.tbe-rail::-webkit-scrollbar { display: none; }
+.tbe-tool { position: relative; width: 40px; height: 40px; flex: none; display: grid; place-items: center; border: 1px solid transparent; border-radius: 11px; background: transparent; color: var(--ink2); cursor: pointer; transition: background .12s, color .12s; }
+.tbe-tool:hover:not(:disabled) { background: rgba(255, 255, 255, 0.06); color: var(--ink); }
+.tbe-tool.on { background: linear-gradient(180deg, #2a375c, #212c4a); color: var(--yellow); border-color: rgba(255, 210, 63, 0.4); box-shadow: 0 2px 0 #0b1020; }
+.tbe-tool:disabled { opacity: .3; cursor: default; }
+.tbe-rail-sep { width: 24px; height: 1px; background: var(--line); margin: 6px 0; flex: none; }
+.tbe-rail-grow { flex: 1; }
+
+/* tile palette */
+.tbe-palette { grid-area: pal; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding: 12px 10px 0; background: rgba(10, 14, 26, 0.9); border-right: 1px solid var(--line); }
+.tbe-palette > * { flex: none; }
+.tbe-palette-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 -10px; padding: 0 10px 20px; scrollbar-width: thin; }
+.tbe-current { display: flex; gap: 10px; align-items: center; padding: 8px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 14px; background: rgba(6, 9, 18, 0.55); }
+.tbe-current > div { display: flex; flex-direction: column; min-width: 0; }
+.tbe-current b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tbe-current .small { font-size: 11.5px; }
+.tbe-current kbd { min-width: 18px; padding: 0 4px; font-size: 11px; line-height: 16px; border-bottom-width: 2px; }
+.tile-icon { width: 26px; height: 26px; border-radius: 7px; flex: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07); }
+.tile-icon.big { width: 40px; height: 40px; border-radius: 10px; }
+.tbe-group { margin-bottom: 12px; }
+.tbe-group h3 { margin: 0 0 6px 4px; }
+.tbe-tiles { display: grid; grid-template-columns: 1fr; gap: 1px; }
+.tbe-tile { display: flex; align-items: center; gap: 9px; padding: 3px 8px 3px 3px; border-radius: 9px; border: 1px solid transparent; background: transparent; cursor: pointer; text-align: left; font-size: 13px; font-weight: 600; color: var(--ink2); min-width: 0; }
+.tbe-tile span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tbe-tile:hover { background: rgba(255, 255, 255, 0.045); color: var(--ink); }
+.tbe-tile.on { background: linear-gradient(180deg, #2a375c, #212c4a); border-color: rgba(255, 210, 63, 0.5); color: var(--ink); }
+.viewing .tbe-palette { opacity: .45; pointer-events: none; }
+
+/* stage */
+.tbe-stage { grid-area: stage; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.tbe-banner { display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: rgba(63, 167, 255, 0.1); border-bottom: 1px solid rgba(63, 167, 255, 0.25); color: var(--blue-ink); font-size: 13px; font-weight: 600; }
+.tbe-banner span { flex: 1; min-width: 0; }
+.tbe-banner b { color: var(--ink); }
+/* a map just imported from Fortunate Maps: test it at once */
+.tbe-fmbar { flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; background: rgba(79, 214, 138, 0.08); border-bottom: 1px solid rgba(79, 214, 138, 0.28); color: var(--ink2); font-size: 13px; font-weight: 600; }
+.tbe-fmbar span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tbe-fmbar b { color: var(--ink); }
+.tbe-fmbar .btn { flex: none; }
+.tbe-fmbar-x { flex: none; width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: var(--ink2); font-size: 18px; line-height: 1; cursor: pointer; }
+.tbe-fmbar-x:hover { background: rgba(255, 255, 255, 0.06); color: var(--ink); }
+.tbe-canvas-wrap {
+  position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
+  /* (a sideways trackpad scroll over the map pans it, never the browser's back and forward) */
+  overscroll-behavior: none;
+  background-color: rgba(4, 6, 12, 0.85);
+  background-image: radial-gradient(rgba(140, 165, 220, 0.09) 1px, transparent 1px); background-size: 18px 18px;
+}
+.tbe-canvas { position: absolute; inset: 0; display: block; touch-action: none; cursor: crosshair; }
+.tbe-canvas-wrap[data-tool='select'] .tbe-canvas, .tbe-canvas-wrap[data-tool='pointer'] .tbe-canvas { cursor: default; }
+.tbe-canvas-wrap[data-tool='float'] .tbe-canvas { cursor: move; }
+.tbe-canvas-wrap[data-tool='pick'] .tbe-canvas { cursor: copy; }
+.tbe-canvas-wrap[data-tool='link'] .tbe-canvas, .tbe-canvas-wrap[data-tool='portal'] .tbe-canvas { cursor: pointer; }
+.viewing .tbe-canvas, .tbe-canvas-wrap.panning .tbe-canvas { cursor: grab !important; }
+.viewing .tbe-canvas:active, .tbe-canvas-wrap.panning .tbe-canvas:active { cursor: grabbing !important; }
+.tbe-mini { position: absolute; right: 12px; bottom: 12px; display: none; border-radius: 8px; box-shadow: 0 0 0 1px var(--line2), 0 14px 34px -10px rgba(0, 0, 0, 0.9); cursor: pointer; background: #05070d; opacity: .92; touch-action: none; }
+.tbe-mini:hover { opacity: 1; }
+.tbe-toast { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); max-width: min(560px, calc(100% - 24px)); padding: 8px 14px; border-radius: 12px; background: rgba(16, 40, 30, 0.95); border: 1px solid rgba(79, 214, 138, 0.35); color: #b8f5d0; font-size: 13px; font-weight: 600; box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.9); cursor: pointer; z-index: 5; animation: tbe-in .18s var(--ease); }
+.tbe-toast.err { background: rgba(48, 14, 24, 0.96); border-color: rgba(255, 77, 109, 0.45); color: var(--red-ink); }
+@keyframes tbe-in { from { opacity: 0; transform: translate(-50%, -6px); } }
+.tbe-floatbar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 4px 6px; border-radius: 14px; background: rgba(12, 17, 31, 0.95); border: 1px solid var(--line2); box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.95); z-index: 4; white-space: nowrap; }
+.tbe-floatbar .btn.sm { height: 30px; padding: 0 10px; border: 0; background: transparent; box-shadow: none; font-size: 13px; }
+.tbe-floatbar .btn.sm:hover { background: rgba(255, 255, 255, 0.07); transform: none; }
+.tbe-floatbar > .muted { padding: 0 8px; font-variant-numeric: tabular-nums; }
+/* how many are picked: a chip beside the bar, so its buttons never move when it comes and goes */
+/* (what's picked, beside the bar's right end, growing rightward: a longer count never moves the bar or itself, and
+   nothing sits over the 3D view's camera bar above the bar's left end; a long one ends in … and says it all on hover) */
+.tbe-floatbar > .tbe-float-count { position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%); white-space: nowrap; max-width: min(240px, 16vw); overflow: hidden; text-overflow: ellipsis; padding: 7px 10px; border-radius: 12px; background: rgba(12, 17, 31, 0.95); border: 1px solid var(--line2); color: var(--ink2); }
+/* the selection bar's "Delete again to remove the floor" (editor/selDelete.ts): a small note above its right end */
+/* (Delete and Delete floor share one cell sized to the longer, so the bar never moves when the label changes) */
+.tbe-float-del-t { display: inline-grid; }
+.tbe-float-del-t > span { grid-area: 1 / 1; }
+.tbe-float-del-t > .off { visibility: hidden; }
+/* (Clear N tiles: room for the largest count this map can have, so picking more never widens the bar; text from the start, so the words never move) */
+.tbe-float-clear-t { display: inline-block; text-align: start; font-variant-numeric: tabular-nums; }
+.tbe-floatbar > .tbe-float-hint { position: absolute; right: 6px; bottom: calc(100% + 6px); white-space: nowrap; padding: 5px 10px; border-radius: 10px; background: rgba(12, 17, 31, 0.95); border: 1px solid var(--line2); color: var(--ink2); }
+.tbe-status { display: flex; align-items: center; gap: 14px; padding: 6px 12px; min-height: 34px; border-top: 1px solid var(--line); background: rgba(10, 14, 26, 0.92); font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tbe-pos { min-width: 150px; color: var(--ink2); }
+.tbe-hint { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tbe-zoom { position: relative; min-width: 44px; text-align: right; }
+.tbe-zoom-btn { height: 24px; padding: 0 8px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--muted); font: 600 12.5px var(--body); font-variant-numeric: tabular-nums; cursor: pointer; }
+.tbe-zoom-btn:hover, .tbe-zoom-btn[aria-expanded='true'] { color: var(--ink); background: rgba(255, 255, 255, 0.06); border-color: var(--line2); }
+.tbe-zoom-menu { position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 20; width: 172px; display: flex; flex-direction: column; padding: 5px; border-radius: 12px; background: #0f1528; border: 1px solid var(--line2); box-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.95); text-align: left; }
+.tbe-zoom-menu > button { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 30px; padding: 0 9px; border: 0; border-radius: 8px; background: transparent; color: var(--ink2); font: 600 13px var(--body); font-variant-numeric: tabular-nums; cursor: pointer; }
+.tbe-zoom-menu > button:hover { background: rgba(255, 255, 255, 0.07); color: var(--ink); }
+.tbe-zoom-menu > button.on { color: var(--yellow); }
+.tbe-zoom-menu kbd { font-size: 10.5px; line-height: 17px; padding: 0 5px; color: var(--muted); }
+.tbe-zoom-num { display: flex; align-items: center; gap: 6px; margin-top: 4px; padding: 5px 4px 1px; border-top: 1px solid var(--line); }
+.tbe-zoom-num input { flex: 1; min-width: 0; height: 30px; padding: 0 8px; font-size: 13px; }
+.tbe-zoom-num span { color: var(--muted); font-weight: 600; }
+.tbe-check-pill { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px; border-radius: 999px; border: 0; cursor: pointer; font: 700 12px var(--body); background: rgba(79, 214, 138, 0.12); color: var(--green); }
+.tbe-check-pill.bad { background: rgba(255, 77, 109, 0.14); color: var(--red-ink); }
+
+/* right panel */
+.tbe-panel { grid-area: panel; display: flex; flex-direction: column; min-height: 0; background: rgba(10, 14, 26, 0.92); border-left: 1px solid var(--line); }
+.tbe-tabs { display: flex; gap: 6px; margin: 10px 12px 0; padding: 4px; border: 1px solid var(--line); border-radius: 13px; background: rgba(6, 9, 18, 0.55); }
+.tbe-tabs { flex: none; }
+.tbe-tabs button { position: relative; flex: 1 1 0; min-width: 32px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 6px; border: 0; border-radius: 9px; background: transparent; color: var(--ink2); font: 700 12.5px var(--body); cursor: pointer; }
+.tbe-tabs button:hover { color: var(--ink); background: rgba(255, 255, 255, 0.04); }
+.tbe-tabs button.on { flex: 0 1 auto; gap: 5px; padding: 0 9px 0 8px; background: linear-gradient(180deg, #2a375c, #212c4a); color: var(--ink); box-shadow: 0 2px 0 #0b1020; }
+.tbe-tabs button:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 1px; }
+.tbe-tabs button:not(.on) .tbe-tab-name { display: none; }
+.tbe-tab-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tbe-tab-ico { position: relative; flex: none; display: inline-grid; place-items: center; width: 16px; height: 16px; }
+/* Check's count on its icon's top right corner, over the tab's background */
+.tbe-tabs em { position: absolute; top: -7px; right: -8px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 8px; font-style: normal; font-size: 10px; font-weight: 800; line-height: 15px; text-align: center; background: #4a3d0f; color: var(--yellow); box-shadow: 0 0 0 2px #0a0e1b; }
+.tbe-tabs em.bad { background: var(--red); color: #fff; }
+.tbe-tabs button.on em { box-shadow: 0 0 0 2px #26324f; }
+/* (the open Check tab: its name starts after the count, never under it) */
+.tbe-tabs button.on .tbe-tab-ico:has(em) { margin-right: 6px; }
+/* (a narrower panel, 1280 wide and under: the row reaches nearer the panel's sides, so the open tab's name fits) */
+@media (max-width: 1280px) { .tbe-tabs { margin-left: 8px; margin-right: 8px; padding: 4px 3px; } }
+.tbe-tab-dot { position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--yellow); }
+.tbe-panel-body { scrollbar-gutter: stable; }
+.tbe-panel-body.tool { padding: 0 0 24px; }
+/* the Tool tab: Draw wall's properties or a placing tool's panel, what's picked, or what the tool does */
+.tbe-toolpane .tbe-tooldock { max-height: none; overflow: visible; }
+.tbe-toolpane .tbe-tooldock:has(+ .tbe-insp) { border-bottom: 1px solid var(--line); }
+.tbe-toolpane .tbe-tooldock:last-child { border-bottom: 0; }
+.tbe-toolpane .tbe-insp.docked { max-height: none; overflow: visible; margin: 12px 12px 0; animation: none; }
+.tbe-tool-hint { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 14px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+.tbe-tool-hint > svg { flex: none; margin-top: 2px; color: var(--ink2); }
+.tbe-tool-hint b { display: block; margin-bottom: 2px; color: var(--ink); font-size: 13.5px; }
+.tbe-panel-body { flex: 1; overflow-y: auto; padding: 14px 14px 24px; scrollbar-width: thin; }
+.tbe-sec { margin-bottom: 20px; }
+.tbe-sec label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 700; color: var(--ink2); margin-bottom: 12px; }
+.tbe-sec textarea { resize: vertical; min-height: 70px; }
+.tbe-sec p { margin: 8px 0 0; }
+.tbe-size { display: flex; align-items: flex-end; gap: 8px; }
+.tbe-size label { flex: 1; margin-bottom: 0; min-width: 0; }
+.tbe-size > .muted { padding-bottom: 12px; }
+.tbe-size input { font-variant-numeric: tabular-nums; }
+.tbe-size-lim { margin: 4px 0 0; }
+.tbe-size-lim.bad { color: var(--red-ink); }
+.tbe-size input[aria-invalid="true"] { border-color: var(--red-ink); }
+.tbe-grow { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-areas: '. t .' 'l m r' '. b .'; gap: 6px; margin-top: 12px; padding: 10px; border: 1px dashed var(--line2); border-radius: 14px; }
+.tbe-grow > div { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 700; color: var(--muted); }
+.tbe-grow-top { grid-area: t; } .tbe-grow-left { grid-area: l; flex-direction: column; } .tbe-grow-right { grid-area: r; flex-direction: column; } .tbe-grow-bottom { grid-area: b; }
+.tbe-grow-mid { grid-area: m; border-radius: 10px; background: rgba(63, 167, 255, 0.08); border: 1px solid rgba(63, 167, 255, 0.25); color: var(--blue-ink) !important; font-size: 13px !important; font-variant-numeric: tabular-nums; min-height: 56px; }
+.tbe-mini-btn { width: 24px; height: 24px; border-radius: 7px; border: 1px solid var(--line2); background: rgba(255, 255, 255, 0.04); color: var(--ink); cursor: pointer; font: 700 15px/1 var(--body); display: grid; place-items: center; padding: 0; }
+.tbe-mini-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: #3d4c76; }
+.tbe-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tbe-btns .btn { width: 100%; padding: 0 8px; }
+.tbe-btns:has(> :nth-child(2)) { display: flex; flex-wrap: wrap; }
+.tbe-btns:has(> :nth-child(2)) > .btn { flex: 1 1 0; width: auto; min-width: max-content; }
+.tbe-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; font-size: 12.5px; color: var(--muted); }
+.tbe-stats b { color: var(--ink); margin-right: 3px; font-variant-numeric: tabular-nums; }
+.tbe-stamps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tbe-stamp { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px 8px; border-radius: 14px; border: 1px solid var(--line); background: rgba(6, 9, 18, 0.5); cursor: pointer; color: var(--ink2); font-size: 12.5px; transition: border-color .12s, background .12s, transform .12s; }
+.tbe-stamp:hover:not(:disabled) { border-color: rgba(255, 210, 63, 0.5); background: rgba(255, 210, 63, 0.05); color: var(--ink); transform: translateY(-1px); }
+.tbe-stamp:disabled { opacity: .45; cursor: default; }
+.tbe-stamp-art { display: block; max-width: 100%; height: auto; min-height: 20px; image-rendering: auto; }
+.tbe-stamp.clipboard { flex-direction: row; width: 100%; justify-content: flex-start; gap: 12px; padding: 10px 12px; margin-bottom: 10px; border-style: dashed; text-align: left; }
+.tbe-stamp.clipboard > span { display: flex; flex-direction: column; }
+.tbe-stamp.clipboard .tbe-stamp-art { max-width: 96px; }
+.tbe-ok { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: rgba(79, 214, 138, 0.1); color: var(--green); font-weight: 700; font-size: 13.5px; }
+.tbe-problems { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.tbe-prob { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 11px; border: 1px solid transparent; font: 600 13px/1.4 var(--body); }
+.tbe-prob.error { background: rgba(255, 77, 109, 0.1); color: var(--red-ink); }
+.tbe-prob.warn { background: rgba(255, 210, 63, 0.07); color: #f3dc8f; }
+.tbe-prob.at { cursor: pointer; }
+.tbe-prob.at:hover { border-color: currentColor; }
+.tbe-prob > svg { flex: none; margin-top: 1px; }
+.tbe-prob-text { flex: 1; }
+.tbe-problems .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; margin: 6px 3px 0; }
+.tbe-prob-show { flex: none; margin-top: 2px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; font: 800 11px var(--body); text-transform: uppercase; letter-spacing: .08em; opacity: .8; }
+.tbe-prob-show:hover { opacity: 1; }
+/* a tile named in a problem: click to pick it */
+.tbe-pick { display: inline; padding: 0 1px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
+.tbe-pick:hover { text-decoration-style: solid; color: var(--ink); }
+
+/* dialogs */
+.tbe-modal-back { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(3, 5, 10, 0.66); animation: tbe-fade .15s ease; }
+@keyframes tbe-fade { from { opacity: 0; } }
+.tbe-modal { position: relative; width: min(680px, 100%); max-height: min(86vh, 820px); overflow-y: auto; padding: 26px 26px 24px; }
+.tbe-modal.help { width: min(1040px, 100%); }
+.tbe-modal.share { width: min(560px, 100%); }
+.tbe-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 10px; border: 0; background: rgba(255, 255, 255, 0.05); color: var(--ink2); cursor: pointer; display: grid; place-items: center; }
+.tbe-close:hover { background: rgba(255, 255, 255, 0.1); color: var(--ink); }
+.tbe-modal h3 { margin-top: 20px; }
+.tbe-new .seg { margin: 10px 0 18px; }
+.tbe-blank { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.tbe-blank .tbe-size { width: 100%; }
+.tbe-blank label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 700; color: var(--ink2); }
+.tbe-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+.tbe-preset { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; padding: 14px 8px 10px; border-radius: 14px; border: 1px solid var(--line); background: rgba(6, 9, 18, 0.5); color: var(--ink2); cursor: pointer; min-height: 116px; }
+.tbe-preset.on { border-color: rgba(255, 210, 63, 0.55); background: rgba(255, 210, 63, 0.05); color: var(--ink); }
+.tbe-preset-box { display: block; max-width: 100%; border-radius: 4px; border: 2px solid #4a5b8a; background: repeating-conic-gradient(#1a2338 0 25%, #1f2942 0 50%) 0 0 / 8px 8px; margin-bottom: 6px; }
+.tbe-templates { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+/* the Templates tab's groups (modes, mini-games): a heading across the grid */
+.tbe-template-head { grid-column: 1 / -1; margin: 10px 0 0; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted, #9aa6bd); }
+.tbe-templates { max-height: min(62vh, 640px); overflow-y: auto; }
+.tbe-template { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px; border-radius: 14px; border: 1px solid var(--line); background: rgba(6, 9, 18, 0.5); color: var(--ink); cursor: pointer; text-align: left; transition: border-color .12s, transform .12s; }
+.tbe-template:hover { border-color: rgba(255, 210, 63, 0.5); transform: translateY(-1px); }
+.tbe-template .map-preview { display: block; max-width: 100%; height: auto; border-radius: 8px; margin-bottom: 6px; align-self: center; }
+.tbe-import { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.tbe-import h3:first-child { margin-top: 0; }
+.tbe-linkrow { display: flex; gap: 8px; width: 100%; }
+.tbe-linkrow input { flex: 1; min-width: 0; font-size: 13.5px; }
+.tbe-import-err { margin: 0; color: var(--red-ink); font-size: 13px; font-weight: 600; }
+.tbe-share p { margin-bottom: 14px; }
+.tbe-mine h3 { display: flex; gap: 6px; }
+.tbe-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.tbe-rows li { display: flex; align-items: center; gap: 8px; padding: 4px 6px 4px 4px; border-radius: 12px; border: 1px solid var(--line); background: rgba(6, 9, 18, 0.45); }
+.tbe-rows li.current { border-color: rgba(255, 210, 63, 0.45); }
+.tbe-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 6px 8px; border: 0; border-radius: 9px; background: transparent; color: var(--ink); cursor: pointer; text-align: left; }
+.tbe-row-main:hover { background: rgba(255, 255, 255, 0.05); }
+.tbe-row-main b { font-size: 14px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tbe-row-skel { height: 52px; border-radius: 12px; }
+.tbe-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 26px 18px; border: 1px dashed var(--line2); border-radius: 16px; color: var(--ink2); }
+.tbe-empty .ico { color: var(--blue-ink); }
+.tbe-empty p { margin: 0; max-width: 420px; }
+.tbe-empty.small-empty { padding: 16px; }
+.tbe-help-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 4px 26px; margin-top: 4px; }
+.tbe-help dl { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+/* keys in a fixed column, what they do beside them, left-aligned and easy to scan */
+.tbe-help dl > div { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: start; gap: 12px; font-size: 13px; }
+.tbe-help dt { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; min-width: 0; }
+.tbe-help dd { margin: 0; padding-top: 1px; color: var(--ink2); line-height: 1.4; }
+.tbe-help kbd { min-width: 22px; padding: 0 6px; font-size: 11.5px; line-height: 19px; }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1280px) {
+  .tbe { grid-template-columns: 52px 188px minmax(0, 1fr) 272px; }
+  .tbe-top .hide-sm { display: none; }
+}
+@media (max-width: 1100px) {
+  .tbe { grid-template-columns: 52px 124px minmax(0, 1fr) 264px; }
+  .tbe-tiles { grid-template-columns: repeat(3, 1fr); gap: 3px; }
+  .tbe-tile { padding: 3px; justify-content: center; }
+  .tbe-tile span { display: none; }
+  .tbe-current { flex-direction: column; text-align: center; }
+  .tbe-current .small { display: none; }
+  .tile-icon { width: 28px; height: 28px; }
+}
+/* (tablet and phone layouts: at the end of this file, so they win over the rules above) */
+
+.tbe-test { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.tbe-test > div { flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px; }
+.tbe-test .err { flex-basis: 100%; }
+
+/* editing together: status dot, who's here, invite / leave / test together */
+.tbe-collab { display: flex; align-items: center; gap: 6px; }
+.tbe-collab-dot { width: 9px; height: 9px; border-radius: 50%; background: #f5b942; box-shadow: 0 0 0 3px rgba(245, 185, 66, .18); }
+.tbe-collab-dot.live { background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, .18); }
+.tbe-collab-dot.ended { background: #ff6b6b; box-shadow: 0 0 0 3px rgba(255, 107, 107, .18); }
+.tbe-people { display: flex; padding-left: 4px; }
+.tbe-people i { width: 24px; height: 24px; border-radius: 50%; margin-left: -6px; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; color: #10131c; border: 2px solid #121828; }
+@media (max-width: 720px) { .tbe-people { display: none; } }
+
+/* map maker tutorial: a coach docked under the right panel, and rings pulsing on the controls it points at */
+.tbe-coach { position: relative; z-index: 61; flex: none; margin: 0 12px 12px; padding: 11px 12px 9px 14px; border-radius: 14px; border: 1px solid rgba(255, 210, 63, 0.32); background: linear-gradient(180deg, #1e2843, #161e35); box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.95); animation: tbe-coach-in .22s var(--ease); }
+.tbe-coach.met { border-color: rgba(79, 214, 138, 0.45); }
+@keyframes tbe-coach-in { from { opacity: 0; transform: translateY(6px); } }
+.tbe-coach-top { display: flex; align-items: center; gap: 8px; min-height: 18px; margin-bottom: 8px; }
+.tbe-coach-tag { display: inline-flex; align-items: center; gap: 6px; font: 800 11px/1.2 var(--body); text-transform: uppercase; letter-spacing: .12em; color: var(--yellow); }
+.tbe-coach-count { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tbe-coach-bar { height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; margin-bottom: 10px; }
+.tbe-coach-bar i { display: block; height: 100%; border-radius: inherit; background: var(--yellow); transition: width .4s var(--ease); }
+.tbe-coach.met .tbe-coach-bar i { background: var(--green); }
+.tbe-coach-body { animation: tbe-coach-step .25s var(--ease); }
+@keyframes tbe-coach-step { from { opacity: 0; transform: translateX(6px); } }
+.tbe-coach-text { display: flex; align-items: flex-start; gap: 7px; margin: 0; font: 700 14.5px/1.35 var(--body); color: var(--ink); }
+.tbe-coach-text .ico { flex: none; margin-top: 1px; color: var(--green); }
+.tbe-coach-hint { margin: 4px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--ink2); }
+.tbe-coach-foot { display: flex; align-items: center; gap: 4px; margin-top: 10px; min-height: 26px; }
+.tbe-coach-foot .btn.sm { height: 30px; padding: 0 12px; }
+.tbe-coach-grow { flex: 1; }
+.tbe-coach-link { border: 0; background: transparent; padding: 5px 7px; border-radius: 8px; color: var(--muted); font: 700 12px var(--body); cursor: pointer; white-space: nowrap; }
+.tbe-coach-link:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+.tbe-coach-link:focus-visible, .tbe-coach .btn:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.tbe-tut-ring { position: fixed; z-index: 62; pointer-events: none; border: 2px solid var(--yellow); box-shadow: 0 0 0 3px rgba(255, 210, 63, 0.25); animation: tbe-tut-pulse 1.5s ease-out 6; }
+/* (six pulses, then the still glow reduced motion shows: a forever pulse kept the editor drawing while a step waited) */
+@keyframes tbe-tut-pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 210, 63, 0.5); } 70%, 100% { box-shadow: 0 0 0 9px rgba(255, 210, 63, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .tbe-tut-ring { animation: none; box-shadow: 0 0 0 3px rgba(255, 210, 63, 0.25); }
+  .tbe-coach, .tbe-coach-body { animation: none; }
+}
+
+/* My maps as a file manager (ui/mapFiles.tsx), and People on a shared map (editor/sharePanel.tsx) */
+.tbe-modal.mine { width: min(1060px, 100%); }
+.tbe-modal.people { width: min(520px, 100%); }
+.tbe-people i.viewer { opacity: .6; }
+.tbe-people-panel h3 { margin-top: 20px; }
+.tbe-share-add { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 8px; }
+.tbe-share-add input { flex: 1 1 160px; width: auto; min-width: 0; }
+.tbe-share-add select { flex: none; width: auto; }
+.tbe-share-picks { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.tbe-share-pick { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border: 1px solid var(--line2); border-radius: 999px; background: var(--bg2); color: var(--ink); font: 600 13px var(--body); cursor: pointer; }
+.tbe-share-pick:hover { border-color: var(--blue); }
+.tbe-share-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.tbe-share-list li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); min-width: 0; }
+.tbe-share-who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tbe-share-who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.tbe-share-who small { display: inline-flex; align-items: center; gap: 4px; }
+.tbe-share-list select { flex: none; width: auto; padding-top: 6px; padding-bottom: 6px; }
+.tbe-share-guest { margin-top: 18px; }
+.tbe-share-guest .link { display: inline-flex; align-items: center; gap: 4px; }
+
+/* the Pointer: a label of what's under the mouse, and the inspector card for one picked element */
+.tbe-hovertip { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; padding: 3px 8px; border-radius: 7px; background: rgba(11, 16, 32, 0.94); border: 1px solid var(--line2); color: var(--ink); font: 600 12px/1.35 var(--body); white-space: nowrap; box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.9); }
+.tbe-hovertip[hidden] { display: none; }
+.tbe-insp { position: absolute; top: 12px; right: 12px; z-index: 4; width: 252px; max-height: calc(100% - 24px); overflow-y: auto; padding: 10px 12px 12px; border-radius: 14px; background: rgba(15, 21, 40, 0.97); border: 1px solid var(--line2); box-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.95); font-size: 13px; scrollbar-width: thin; animation: tbe-insp-in .14s var(--ease); }
+.tbe-insp.docked { position: relative; top: auto; right: auto; flex: none; width: auto; max-height: 46%; margin: 10px 12px 0; box-shadow: none; background: rgba(20, 28, 52, 0.9); }
+@keyframes tbe-insp-in { from { opacity: 0; transform: translateY(-4px); } }
+.tbe-insp-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.tbe-insp-head > div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tbe-insp-head b { font-size: 14px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tbe-insp-head .tile-icon { width: 30px; height: 30px; flex: none; border-radius: 7px; }
+.tbe-insp-x { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border: 0; border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer; }
+.tbe-insp-x:hover { background: rgba(255, 255, 255, 0.07); color: var(--ink); }
+/* "Gives" (puPick.tsx): toggle chips, one per powerup */
+.tbe-pu-pick { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.tbe-pu-pick p { flex-basis: 100%; margin: 4px 0 0; }
+.tbe-pu-chip { font: inherit; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink2); cursor: pointer; }
+.tbe-pu-chip.on { background: linear-gradient(180deg, #2a375c, #212c4a); border-color: var(--yellow); color: var(--yellow); }
+.tbe-pu-chip:disabled { opacity: .5; cursor: default; }
+/* Map settings: the map's own powerups (editor/mapPowerups.tsx); dashed: custom games only */
+.tbe-pu-chip.custom { border-style: dashed; }
+.tbe-pu-chip.on:disabled { opacity: 1; }
+.tbe-map-pu { display: grid; gap: 6px; margin-bottom: 12px; }
+/* a map setting that's a switch (Unclaimed powerups change) */
+.tbe-sec label.tbe-switch-row { gap: 2px; }
+.tbe-switch-line { display: flex; align-items: center; gap: 7px; }
+.tbe-switch-row .small { font-weight: 500; }
+.tbe-map-pu-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tbe-pu-sep { flex-basis: 100%; height: 0; }
+.tbe-defaults-pu { display: grid; gap: 6px; margin-top: 6px; }
+.tbe-defaults-pu > span { font-weight: 700; font-size: 12px; color: var(--ink2); }
+.tbe-insp-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 34px; border-top: 1px solid var(--line); padding: 4px 0; }
+.tbe-insp-row > span:first-child { color: var(--ink2); font-weight: 700; font-size: 12px; }
+.tbe-insp-val { color: var(--ink); font-size: 12.5px; text-align: right; }
+.tbe-insp-seg { display: flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 9px; background: rgba(6, 9, 18, 0.55); }
+.tbe-insp-seg button { min-width: 28px; height: 24px; padding: 0 7px; border: 0; border-radius: 7px; background: transparent; color: var(--ink2); font: 700 12px var(--body); cursor: pointer; }
+.tbe-insp-seg button:hover { color: var(--ink); }
+.tbe-insp-seg button.on { background: linear-gradient(180deg, #2a375c, #212c4a); color: var(--yellow); }
+/* the palette's Material row: five choices that wrap to fit the column */
+/* three to a row, each the same width, the names never past the box */
+.tbe-mats .tbe-insp-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tbe-mats .tbe-insp-seg button { min-width: 0; padding: 0 2px; font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* a full-width row of presets (a conveyor's speed, a bumper's kick) */
+.tbe-insp-seg.wide { margin-bottom: 6px; }
+/* a wall's or corner's material: five choices, wrapping */
+.tbe-insp-mat .tbe-insp-seg { flex-wrap: wrap; }
+.tbe-insp-mat .tbe-insp-seg.wide button { flex: 1 1 28%; }
+.tbe-insp-seg.wide button { flex: 1 1 0; min-width: 0; padding: 0 3px; white-space: nowrap; }
+/* a laser's five modes (and a spike trap's four): two rows, so the names never overlap */
+.tbe-insp-block[data-testid=trap-laser] > .tbe-insp-seg.wide, .tbe-insp-block[data-testid=trap-spikes] > .tbe-insp-seg.wide { flex-wrap: wrap; row-gap: 3px; }
+.tbe-insp-block[data-testid=trap-laser] > .tbe-insp-seg.wide button { flex: 1 1 30%; }
+.tbe-insp-block[data-testid=trap-spikes] > .tbe-insp-seg.wide button { flex: 1 1 45%; }
+/* a portal's four Picks: the same segment as the Team rows (equal widths, 3px inside each choice), on a four-column grid so the first name has room at the edge */
+.tbe-insp-block[data-testid=portal-picks] > .tbe-insp-seg.wide { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tbe-insp-block[data-testid=portal-picks] > .tbe-insp-seg.wide button { min-width: 0; padding: 0 3px; overflow: hidden; text-overflow: ellipsis; }
+/* the narrowest panel (a 264 px column) has no room for four names across: two by two, still equal */
+@media (max-width: 1100px) { .tbe-insp-block[data-testid=portal-picks] > .tbe-insp-seg.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 3px; } }
+.tbe-insp-num { display: inline-flex; align-items: center; gap: 5px; }
+.tbe-insp-num input { width: 64px; height: 28px; padding: 0 7px; font-size: 13px; }
+.tbe-insp-num em { font-style: normal; color: var(--muted); font-size: 12px; }
+.tbe-insp-xy { display: flex; gap: 6px; }
+.tbe-insp-xy input { width: 56px; height: 28px; padding: 0 7px; font-size: 13px; }
+.tbe-insp-btns { display: flex; gap: 6px; padding: 2px 0 6px; }
+.tbe-insp-sign { width: 100%; resize: vertical; min-height: 60px; padding: 7px 9px; font: inherit; font-size: 13px; line-height: 1.4; }
+.tbe-insp-btns > .muted.small { margin-right: auto; align-self: center; }
+.tbe-insp .btn.sm { height: 28px; padding: 0 10px; font-size: 12.5px; }
+.tbe-insp .btn.sm.on { border-color: rgba(255, 210, 63, 0.5); color: var(--yellow); }
+.tbe-cycle { position: relative; display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--line); }
+.tbe-cycle i { display: block; height: 100%; }
+.tbe-cycle b { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--ink); animation: tbe-cycle-go linear infinite; }
+@keyframes tbe-cycle-go { from { left: 0; } to { left: calc(100% - 2px); } }
+@media (prefers-reduced-motion: reduce) { .tbe-cycle b { animation: none; } }
+.tbe-insp-check { display: flex; align-items: center; gap: 8px; min-height: 30px; color: var(--ink2); font-weight: 600; cursor: pointer; }
+.tbe-insp-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--yellow); }
+.tbe-insp-block { border-top: 1px solid var(--line); padding: 8px 0 2px; }
+.tbe-insp-block h4 { margin: 0 0 6px; font: 700 12px var(--body); color: var(--ink2); }
+.tbe-insp-list { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.tbe-insp-list li { display: flex; align-items: center; gap: 4px; }
+.tbe-insp-go { flex: 1; min-width: 0; height: 28px; padding: 0 8px; border: 0; border-radius: 7px; background: rgba(255, 255, 255, 0.04); color: var(--ink); font: 600 12.5px var(--body); text-align: left; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tbe-insp-go:hover { background: rgba(255, 255, 255, 0.09); }
+@media (max-width: 640px) {
+  .tbe-insp.docked { position: fixed; left: 0; right: 0; bottom: calc(var(--bar-h, 58px) + 36px + env(safe-area-inset-bottom)); z-index: 27; max-height: 38dvh; margin: 0; border-radius: 16px 16px 0 0; border-width: 1px 1px 0; background: rgba(15, 21, 40, 0.99); box-shadow: 0 -16px 40px -16px rgba(0, 0, 0, 0.95); }
+  .tbe-hovertip { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tbe-insp { animation: none; } }
+
+/* the right panel folded away (status bar toggle or \): the canvas takes its column */
+/* (desktop only: tablets and phones open and close it as a sheet) */
+@media (min-width: 901px) {
+  .tbe.panel-off .tbe-panel { display: none; }
+  .tbe.panel-off { grid-template-columns: 52px 220px minmax(0, 1fr) 0; }
+}
+@media (min-width: 901px) and (max-width: 1280px) { .tbe.panel-off { grid-template-columns: 52px 188px minmax(0, 1fr) 0; } }
+@media (min-width: 901px) and (max-width: 1100px) { .tbe.panel-off { grid-template-columns: 52px 124px minmax(0, 1fr) 0; } }
+/* the right panel's bottom band is the corner dock's: the chat button and the looking ball never sit on the panel's
+   content (lib/cornerDock.ts) */
+@media (min-width: 641px) { .tbe-panel { padding-bottom: var(--dock-above, 66px); } }
+/* (a phone's panel is a sheet sitting on the tool bar: the band is what the row stands above that) */
+@media (max-width: 640px) { .tbe-panel { padding-bottom: max(0px, calc(var(--dock-above, 66px) - var(--bar-h, 58px) - env(safe-area-inset-bottom, 0px))); } }
+.tbe-panel-btn { flex: none; }
+.tbe-panel-btn[aria-pressed='false'] { color: var(--yellow); }
+
+/* ---------- top bar menus (File, Edit, View, Play, Share, Help) ---------- */
+.tbe-menus { display: flex; align-items: center; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.tbe-menu-box { position: relative; flex: none; }
+.tbe-menu-btn { height: 30px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--ink2); font: 600 13.5px var(--body); cursor: pointer; display: inline-flex; align-items: center; }
+.tbe-menu-btn:hover, .tbe-menu-btn.on { background: rgba(255, 255, 255, 0.07); color: var(--ink); }
+.tbe-menu { left: 0; right: auto; top: calc(100% + 4px); min-width: 240px; max-height: min(75vh, 560px); overflow-y: auto; }
+/* an open top-bar menu is above every hover layer (the editor's tips are 500): the top bar comes up with it */
+.tbe-menu-box > .tbe-menu { z-index: 510; }
+.tbe-top:has(.tbe-menu-box > .tbe-menu) { z-index: 520; }
+.tbe-menu .tbe-menu-item { gap: 10px; }
+.tbe-menu .tbe-menu-item > span:not(.tbe-mi-blank) { flex: 1; }
+.tbe-menu .tbe-menu-item:disabled { opacity: .4; cursor: default; }
+.tbe-menu .tbe-menu-item kbd { margin-left: auto; font-size: 11px; padding: 0 5px; line-height: 18px; color: var(--muted); background: rgba(255, 255, 255, 0.04); }
+.tbe-menu .tbe-menu-item .tbe-mi-note { margin-left: auto; font-size: 11px; color: var(--muted); }
+/* Publish while offline: looks disabled, but a click says "Needs a connection" */
+.tbe-needs-net, .tbe-needs-net:hover { opacity: .5; filter: none; transform: none; box-shadow: none; }
+.tbe-mi-blank { width: 15px; flex: none; display: inline-block; }
+.tbe-menu-head { padding: 8px 10px 4px; color: var(--muted); font: 800 10.5px var(--body); letter-spacing: .1em; text-transform: uppercase; }
+.tbe-menu-head:first-child { padding-top: 4px; }
+.tbe-menu-export .tbx.item > button { width: 100%; }
+.tbe-menu-all { display: none; }
+.tbe-top .tbe-actions { margin-left: auto; }
+/* the quality badge sits in the status bar: its breakdown opens upward */
+.tbe-status .mq-pop { top: auto; bottom: calc(100% + 8px); left: auto; right: 0; }
+@media (max-width: 760px) {
+  .tbe-menus > .tbe-menu-box:not(.tbe-menu-all) { display: none; }
+  .tbe-menu-all { display: block; }
+  .tbe-menus { flex: none; }
+  .tbe-menu-all .tbe-menu { position: fixed; left: 8px; right: 8px; max-height: min(70vh, 520px); }
+}
+/* the menus sit right after the map's name, as in a docs app */
+.tbe-top .tbe-title { flex: 0 1 auto; min-width: 0; }
+.tbe-menus { justify-content: flex-start; flex: none; }
+/* a remix's or import's credit, at the top of the Map tab */
+.tbe-credit-box { margin: 2px 0 12px; padding: 9px 12px; border-radius: 11px; background: rgba(255, 255, 255, 0.035); border: 1px solid var(--line); color: var(--ink2); font-size: 12.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.tbe-credit-box a { color: var(--blue); font-weight: 700; }
+.tbe-canvas-wrap[data-tool='start'] .tbe-canvas { cursor: crosshair; }
+/* earlier copies, in the Stamps tab */
+.tbe-cliphist { margin: 12px 0 4px; }
+.tbe-cliphist-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.tbe-cliphist-head h3 { margin: 0; }
+/* the Map tab's defaults for every portal, button and spawn */
+.tbe-sec.tbe-defaults label { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; text-align: left; margin-bottom: 8px; }
+.tbe-defnum { display: inline-flex; align-items: center; gap: 6px; }
+.tbe-defnum input { width: 72px; height: 32px; text-align: right; }
+.tbe-defnum .muted { min-width: 26px; }
+/* the last Play here run's path: hide or clear it from the canvas */
+/* palette tabs (one per tile group) and the tile search */
+.tbe-paltabs { display: flex; flex-wrap: wrap; gap: 3px; margin: 2px 0 6px; }
+.tbe-paltabs button { height: 24px; padding: 0 8px; border: 0; border-radius: 7px; background: rgba(255, 255, 255, 0.04); color: var(--ink2); font: 600 11.5px var(--body); cursor: pointer; }
+.tbe-paltabs button:hover { color: var(--ink); background: rgba(255, 255, 255, 0.08); }
+.tbe-paltabs button.on { background: var(--ink); color: #0b1020; }
+.tbe-palsearch { width: 100%; height: 30px; margin-bottom: 8px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line2); background: rgba(6, 9, 18, 0.55); color: var(--ink); font: 500 13px var(--body); box-sizing: border-box; }
+.tbe-palnone { padding: 4px 2px; }
+
+/* curved pieces, Draw wall and wall styles (wallTools.tsx) */
+.tbe-shapegrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+.tbe-shape { display: grid; place-items: center; aspect-ratio: 1; min-width: 0; padding: 1px; border-radius: 8px; border: 1px solid transparent; background: rgba(255, 255, 255, 0.03); color: var(--ink2); cursor: pointer; }
+.tbe-shape:hover { background: rgba(255, 255, 255, 0.07); color: var(--ink); }
+.tbe-shape.on { border-color: var(--yellow); background: rgba(255, 226, 122, 0.08); color: var(--yellow); }
+.tbe-wallstyle { display: grid; gap: 5px; }
+.tbe-wallstyle .tbe-insp-seg { flex-wrap: wrap; }
+.tbe-wallstyle .tbe-insp-seg button { flex: 1 1 40%; min-width: 0; padding: 0 4px; }
+.tbe-swatches { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 2px; }
+.tbe-swatches button { padding: 1px; min-width: 0; aspect-ratio: 1; border-radius: 7px; border: 1px solid transparent; background: transparent; cursor: pointer; }
+.tbe-swatches button.on { border-color: var(--yellow); }
+.tbe-sw { display: block; width: 100%; height: 100%; border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35); }
+.tbe-sw-none { background: repeating-linear-gradient(135deg, transparent 0 4px, rgba(255, 255, 255, 0.14) 4px 5px); }
+.tbe-drawn { position: absolute; z-index: 4; bottom: 12px; left: 50%; transform: translateX(-50%); display: grid; gap: 6px; width: min(360px, calc(100% - 20px)); padding: 9px 10px; border-radius: 12px; background: rgba(11, 16, 32, 0.95); border: 1px solid var(--line2); box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.9); color: var(--ink); }
+.tbe-drawn .tbe-insp-seg { flex-wrap: wrap; }
+.tbe-drawn .tbe-insp-seg button { flex: 1 1 18%; min-width: 0; padding: 0 4px; }
+.tbe-drawn-head { display: flex; align-items: center; gap: 8px; }
+.tbe-drawn-head .tbe-x { margin-left: auto; width: 24px; height: 24px; border: 0; border-radius: 7px; background: transparent; color: var(--ink2); font-size: 18px; line-height: 1; cursor: pointer; }
+.tbe-drawn-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tbe-drawn-row label, .tbe-drawhint label { display: inline-flex; align-items: center; gap: 5px; color: var(--ink2); }
+.tbe-drawhint { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+/* the layer switcher (editor/layerBar.tsx): top left of the canvas */
+.tbe-layers { position: absolute; left: 12px; top: 12px; z-index: 4; display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 13px; background: rgba(12, 17, 31, 0.94); border: 1px solid var(--line2); box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.95); }
+.tbe-layers.one { padding: 2px; }
+.tbe-layer { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--ink2); font: 600 13px var(--body); cursor: pointer; white-space: nowrap; }
+.tbe-layer:hover:not(:disabled) { background: rgba(255, 255, 255, 0.06); color: var(--ink); }
+.tbe-layer.on { background: linear-gradient(180deg, #2a375c, #212c4a); color: var(--yellow); border-color: rgba(255, 210, 63, 0.4); }
+.tbe-layer.plane.on { color: #d7c4ff; border-color: rgba(180, 140, 255, 0.45); }
+.tbe-layer.add { padding: 0 8px; color: var(--muted); }
+.tbe-layer.add.solo { padding: 0 10px; }
+.tbe-layer:disabled { opacity: .35; cursor: default; }
+.tbe-layer .ico { flex: none; }
+.tbe-layer-more { display: inline-flex; margin-left: -2px; opacity: .7; }
+.tbe-layer-menu { position: absolute; left: 0; top: calc(100% + 6px); min-width: 250px; display: flex; flex-direction: column; gap: 2px; padding: 6px; border-radius: 12px; background: #0f1528; border: 1px solid var(--line2); box-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.95); }
+.tbe-layer-menu > button { display: flex; align-items: center; gap: 10px; padding: 7px 9px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font: 600 13px var(--body); text-align: left; cursor: pointer; }
+.tbe-layer-menu > button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.07); }
+.tbe-layer-menu > button:disabled { opacity: .35; cursor: default; }
+.tbe-layer-menu > button.danger { color: #ff8da1; }
+.tbe-layer-menu > button > span { display: flex; flex-direction: column; gap: 1px; }
+.tbe-layer-menu small { color: var(--muted); font-weight: 500; font-size: 12px; white-space: normal; }
+.tbe-layer-name { display: flex; flex-direction: column; gap: 4px; padding: 4px 6px 8px; color: var(--muted); font: 600 12px var(--body); }
+.tbe-layer-name input { height: 30px; padding: 0 9px; border-radius: 8px; border: 1px solid var(--line2); background: #0a0f1f; color: var(--ink); font: 600 13px var(--body); }
+.tbe-layer-kind { display: flex; gap: 4px; padding: 0 6px 6px; }
+.tbe-layer-kind button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 30px; border-radius: 8px; border: 1px solid var(--line2); background: transparent; color: var(--ink2); font: 600 12.5px var(--body); cursor: pointer; }
+.tbe-layer-kind button.on { background: #212c4a; color: var(--yellow); border-color: rgba(255, 210, 63, 0.4); }
+
+/* stairs with nowhere to go: the toast's fix button, the inspector's note; the layer chip in the status bar */
+.tbe-toast-act { margin-left: 10px; height: 26px; padding: 0 10px; font-size: 12.5px; vertical-align: middle; }
+.tbe-insp-warn { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 2px 0 8px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 176, 32, 0.1); border: 1px solid rgba(255, 176, 32, 0.35); color: #ffd27a; font-size: 12.5px; font-weight: 600; }
+.tbe-layer-chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(124, 196, 255, 0.4); background: rgba(124, 196, 255, 0.12); color: #bfe3ff; font-size: 12.5px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.tbe-layer-chip:hover { background: rgba(124, 196, 255, 0.2); }
+.tbe-help-floors { margin-top: 18px; }
+.tbe-help-floors ol { margin: 6px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.45; color: var(--ink2); }
+.tbe-help-floors b { color: var(--ink); }
+
+/* the Eraser's panel at the top of the palette, and the way to it from the brush card */
+.tbe-eraser { align-items: flex-start; }
+.tbe-eraser > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tbe-eraser-ico { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 10px; background: rgba(255, 90, 110, 0.14); color: #ff8fa0; }
+.tbe-eraser .tbe-insp-seg button { min-width: 0; }
+/* (its Erase as row fits the card: five equal buttons, never cut off at the palette's edge) */
+.tbe-eraser > div { flex: 1; }
+.tbe-eraser .tbe-painter-row, .tbe-eraser .tbe-painter-kinds { width: 100%; }
+.tbe-eraser .tbe-painter-kinds { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tbe-eraser .tbe-painter .tbe-insp-seg button { padding: 4px 0; }
+.tbe-eraser-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; padding: 0; border: 0; background: none; color: var(--ink2); font-size: 12px; font-weight: 600; cursor: pointer; }
+.tbe-eraser-link:hover { color: var(--ink); }
+.tbe-eraser-link kbd { font-size: 10.5px; }
+/* Round corners… on picked walls (Edit menu), and the wall style palette's trims */
+.tbe-roundask { position: absolute; z-index: 7; top: 56px; left: 50%; transform: translateX(-50%); display: grid; gap: 7px; width: min(280px, calc(100% - 24px)); padding: 12px; border-radius: 13px; background: rgba(11, 16, 32, 0.97); border: 1px solid var(--line2); box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.95); color: var(--ink); font: 500 13px var(--body); }
+.tbe-roundask label { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--ink2); }
+.tbe-roundask input[type=number] { width: 90px; height: 28px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--line2); background: #0a0f1f; color: var(--ink); font: 600 13px var(--body); }
+.tbe-roundask input[type=range] { width: 100%; accent-color: var(--yellow); }
+.tbe-roundask-row { display: flex; gap: 6px; }
+.tbe-trims { flex-wrap: wrap; }
+.tbe-trims button { flex: 1 1 auto; }
+.tbe-edgeonly { display: flex; align-items: center; gap: 6px; margin-top: 6px; color: var(--ink2); }
+.tbe-insp-select { min-width: 0; height: 28px; padding: 0 6px; border-radius: 7px; border: 1px solid var(--line2); background: #0a0f1f; color: var(--ink); font: 600 12.5px var(--body); }
+.tbe-insp-trimlook { display: flex; align-items: center; gap: 6px; }
+.tbe-insp-trimlook input[type=number] { width: 64px; height: 26px; padding: 0 6px; border-radius: 7px; border: 1px solid var(--line2); background: #0a0f1f; color: var(--ink); font: 600 12px var(--body); }
+.tbe-insp-trimlook input[type=color] { width: 34px; height: 26px; padding: 0 2px; border-radius: 7px; border: 1px solid var(--line2); background: #0a0f1f; }
+.tbe-insp-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.tbe-insp-sides label { display: grid; gap: 2px; color: var(--muted); }
+.tbe-insp-sides select { min-width: 0; height: 26px; padding: 0 4px; border-radius: 7px; border: 1px solid var(--line2); background: #0a0f1f; color: var(--ink); font: 600 12px var(--body); }
+
+/* File › Delete map… */
+.tbe-delete { display: flex; flex-direction: column; gap: 12px; max-width: 440px; }
+.tbe-delete h2 { margin: 0; overflow-wrap: anywhere; }
+.tbe-delete p { margin: 0; line-height: 1.5; }
+.tbe-delete .tbe-insp-check { align-items: flex-start; line-height: 1.4; }
+.tbe-delete .tbe-insp-check input { margin-top: 2px; }
+
+/* ---------- tool groups and their flyouts (editor/toolRail.tsx) ---------- */
+.tbe-tool-wrap { position: relative; flex: none; }
+.tbe-tool-more { position: absolute; right: 1px; bottom: 1px; width: 14px; height: 14px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.tbe-tool-more::after { content: ''; position: absolute; right: 3px; bottom: 3px; border-left: 5px solid transparent; border-bottom: 5px solid currentColor; color: var(--muted); }
+.tbe-tool-wrap.open .tbe-tool-more::after, .tbe-tool-more:hover::after, .tbe-tool.on + .tbe-tool-more::after { color: var(--yellow); }
+.tbe-rail-morebox, .tbe-rail-pieces { display: none; }
+.tbe-rail-sound { display: contents; }
+/* a flyout and the map's context menu share one look */
+.tbe-fly, .tbe-ctx {
+  position: fixed; z-index: 64; display: grid; gap: 2px; width: 286px; max-width: calc(100vw - 16px); padding: 6px; border-radius: 13px;
+  background: rgba(11, 16, 32, 0.98); border: 1px solid var(--line2); box-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.95); animation: tbe-pop .12s var(--ease);
+}
+.tbe-ctx { width: 236px; }
+/* a row with its own list (Rows and columns): an arrow, and the list beside the menu */
+.tbe-ctx .tbe-ctx-arrow { margin-left: auto; color: var(--muted); font-size: 15px; line-height: 1; }
+.tbe-ctx .tbe-ctx-more.on { background: rgba(255, 255, 255, 0.06); }
+.tbe-ctx.tbe-ctx-sub { position: absolute; left: calc(100% + 2px); width: 220px; }
+.tbe-ctx.tbe-ctx-sub.left { left: auto; right: calc(100% + 2px); }
+@keyframes tbe-pop { from { opacity: 0; transform: scale(.97); } }
+.tbe-fly-head, .tbe-ctx-head { padding: 5px 9px 4px; color: var(--muted); font: 800 10.5px var(--body); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tbe-fi { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 5px 9px; border: 0; border-radius: 9px; background: transparent; color: var(--ink2); font: 600 13px var(--body); text-align: left; cursor: pointer; }
+.tbe-fi:hover:not(:disabled), .tbe-fi:focus-visible { background: rgba(255, 255, 255, 0.07); color: var(--ink); outline: none; }
+.tbe-fi.on { color: var(--yellow); background: rgba(255, 210, 63, 0.07); }
+.tbe-fi:disabled { opacity: .38; cursor: default; }
+.tbe-fi.danger { color: #ff8da1; }
+.tbe-fi-ico { display: inline-grid; place-items: center; width: 20px; flex: none; }
+.tbe-fi-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
+.tbe-fi-text b { font-weight: 600; color: inherit; }
+.tbe-fi-text small { color: var(--muted); font-size: 11.5px; font-weight: 500; line-height: 1.3; }
+.tbe-fi kbd { margin-left: auto; flex: none; min-width: 20px; padding: 0 5px; text-align: center; font: 700 11px/18px var(--body); color: var(--muted); background: rgba(255, 255, 255, 0.05); }
+.tbe-fly hr, .tbe-ctx hr { width: 100%; margin: 3px 0; border: 0; border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: reduce) { .tbe-fly, .tbe-ctx { animation: none; } }
+
+/* ---------- the palette: search, sections (editor/palette.ts) ---------- */
+.tbe-sheet-head { display: none; align-items: center; justify-content: space-between; padding: 10px 0 8px; }
+.tbe-sheet-head b { font: 700 15px var(--display); }
+.tbe-palsearch-box { position: relative; display: flex; align-items: center; margin: 0 0 8px; color: var(--muted); }
+.tbe-palsearch-box > .ico { position: absolute; left: 10px; pointer-events: none; }
+.tbe-palette .tbe-palsearch { height: 34px; margin: 0; padding: 0 52px 0 31px; }
+.tbe-palsearch:focus { outline: none; border-color: rgba(255, 210, 63, 0.55); box-shadow: 0 0 0 3px rgba(255, 210, 63, 0.1); }
+.tbe-palsearch-key { position: absolute; right: 7px; padding: 0 5px; font: 700 10.5px/18px var(--body); color: var(--muted); pointer-events: none; }
+.tbe-paltabs { margin: 0 0 8px; }
+.tbe-palselect { display: none; width: 100%; height: 32px; margin: 0 0 8px; padding: 0 8px; border-radius: 9px; font: 600 12.5px var(--body); }
+.tbe-palsec { padding: 2px 0 8px; }
+.tbe-palsec + .tbe-palsec { border-top: 1px solid var(--line); padding-top: 4px; }
+.tbe-palsec > h3 { position: sticky; top: 0; z-index: 1; margin: 0 -10px 4px; padding: 8px 14px 6px; background: rgb(11, 15, 27); }
+.tbe-palsec .tbe-group { margin: 10px 0 0; }
+.tbe-palsec .tbe-group h3, .tbe-palsec .tbe-group h4 { margin: 0 0 6px 4px; font: 700 11.5px var(--body); text-transform: none; letter-spacing: 0; color: var(--ink2); }
+.tbe-palsec .tbe-mats { margin: 0 0 8px; }
+.tbe-palsec > .tbe-tiles + .tbe-tiles { margin-top: 1px; }
+.tbe-pal-ico { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 7px; background: #1b2236; color: var(--ink2); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07); }
+.tbe-tile canvas { flex: none; }
+@media (max-width: 1280px) and (min-width: 641px) {
+  .tbe-paltabs, .tbe-palsearch-key { display: none; }
+  .tbe-palselect { display: block; }
+  .tbe-palette .tbe-palsearch { padding-right: 8px; }
+}
+@media (max-width: 1100px) and (min-width: 641px) {
+  /* (a narrow column: one trim and two materials a row) */
+  .tbe-mats .tbe-insp-seg button { flex: 1 1 40%; }
+  .tbe-wallstyle .tbe-trims button { flex: 1 1 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tbe-palsec > h3 { padding-left: 12px; font-size: 10px; letter-spacing: .08em; }
+  .tbe-pal-ico { width: 28px; height: 28px; }
+}
+
+/* ---------- the coaches over the map (no side panel beside it) ---------- */
+.tbe-coach-float { position: absolute; left: 12px; bottom: 12px; z-index: 6; width: min(330px, calc(100% - 24px)); }
+.tbe-coach-float:empty { display: none; }
+.tbe-coach-float .tbe-coach { margin: 0; }
+.tbe-coach-float .tbe-coach + .tbe-coach { margin-top: 8px; }
+@media (max-width: 640px) {
+  .tbe-coach-float { top: 52px; bottom: auto; left: 8px; right: 8px; width: auto; }
+  .tbe-coach { padding: 9px 11px 7px 12px; }
+  .tbe-coach-bar { margin-bottom: 7px; }
+}
+.tbe-help-touch { font-weight: 700; color: var(--ink); white-space: nowrap; }
+@media (max-width: 640px) { .tbe-palsec > h3 { background: #0c1222; margin: 0 -12px 4px; padding: 8px 16px 6px; } }
+
+/* ---------- tablets and phones (last, so they win) ---------- */
+/* tablets: the side panel slides over the map from the right (the status bar's panel button, \), so the map keeps
+   the whole height; Editor.tsx's `sheet` opens it */
+@media (max-width: 900px) {
+  .tbe, .tbe.panel-off { grid-template-columns: 52px 132px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: 'top top top' 'rail pal stage'; }
+  .tbe-panel { grid-area: stage; justify-self: end; align-self: stretch; width: min(360px, 92%); z-index: 8; display: none; border-left: 1px solid var(--line2); box-shadow: -18px 0 44px -18px rgba(0, 0, 0, 0.95); background: rgba(10, 14, 26, 0.98); }
+  .tbe.sheet-panel .tbe-panel { display: flex; }
+  /* (the status bar stays below it, with the button that closes it) */
+  .tbe-panel { margin-bottom: 35px; border-bottom: 1px solid var(--line2); }
+  .tbe-shapegrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tbe-swatches { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+/* phones: the map fills the screen; the tools are a bar along the bottom, and the palette, the side panel and the
+   inspector come up over the map as sheets */
+@media (max-width: 640px) {
+  .editor-shell { --tabbar-h: 0px; }
+  .editor-shell > .tabbar { display: none; }
+  .tbe { --bar-h: 58px; display: flex; flex-direction: column; padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom)); }
+  .tbe-top { padding: 6px 8px; gap: 6px; }
+  .tbe-top .tbe-title { flex: 1 1 auto; gap: 8px; font-size: 11.5px; }
+  .tbe-top .tbe-name { font-size: 15px; }
+  .tbe-title .tbe-pub { display: none; }
+  .tbe-actions .tbe-lbl { display: none; }
+  .tbe-actions .tbe-iconpair { margin-right: 0; }
+  .tbe-actions > .btn { padding: 0 11px; }
+  .tbe-stage { flex: 1 1 auto; min-height: 0; }
+  .tbe-banner { font-size: 12px; padding: 8px 12px; }
+  .tbe-banner .btn { display: none; }
+  /* the bottom bar */
+  .tbe-rail {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 31; flex-direction: row; justify-content: space-between; gap: 2px;
+    height: calc(var(--bar-h) + env(safe-area-inset-bottom)); padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
+    border-right: 0; border-top: 1px solid var(--line2); background: rgba(9, 13, 25, 0.98); overflow-x: auto; overflow-y: hidden;
+  }
+  .tbe-rail .tbe-rail-opt, .tbe-rail-sep, .tbe-rail-grow { display: none; }
+  .tbe .tbe-rail-morebox, .tbe .tbe-rail-pieces { display: block; }
+  .tbe-rail .tbe-tool { width: 42px; height: 42px; }
+  .tbe-rail-pieces { margin-right: 4px; }
+  .tbe-tip { display: none !important; }
+  /* sheets: the palette (Pieces) and the side panel */
+  .tbe-palette, .tbe-panel {
+    position: fixed; left: 0; right: 0; bottom: calc(var(--bar-h) + env(safe-area-inset-bottom)); z-index: 30; display: none;
+    height: min(64dvh, 600px); border: 1px solid var(--line2); border-bottom: 0; border-radius: 18px 18px 0 0;
+    background: #0c1222; box-shadow: 0 -18px 44px -16px rgba(0, 0, 0, 0.95); animation: tbe-sheet-in .18s var(--ease);
+  }
+  .tbe.sheet-pieces .tbe-palette, .tbe.sheet-panel .tbe-panel { display: flex; }
+  .tbe-palette { padding: 0 12px; }
+  .tbe .tbe-sheet-head { display: flex; }
+  .tbe-panel { width: auto; justify-self: auto; margin: 0; border-left: 1px solid var(--line2); }
+  .tbe-mats .tbe-insp-seg button { flex: 1 1 18%; }
+  .tbe-wallstyle .tbe-trims button { flex: 1 1 30%; }
+  .tbe-sheet-back { position: fixed; inset: 0; z-index: 29; background: rgba(3, 5, 10, 0.4); }
+  .tbe-palette .tbe-current:not(.tbe-eraser) { display: none; }
+  .tbe-palette .tbe-eraser { margin-bottom: 10px; }
+  .tbe-paltabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -12px 8px; padding: 0 12px; display: flex; }
+  .tbe-paltabs::-webkit-scrollbar { display: none; }
+  .tbe-paltabs button { flex: none; height: 30px; padding: 0 12px; font-size: 12.5px; }
+  .tbe-palselect { display: none; }
+  .tbe-palsearch-key { display: none; }
+  .tbe-palette-list { margin: 0 -12px; padding: 0 12px 16px; }
+  .tbe-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 6px; }
+  .tbe-tile { padding: 5px 8px 5px 4px; justify-content: flex-start; min-height: 40px; }
+  .tbe-tile span { display: inline; }
+  .tile-icon { width: 28px; height: 28px; }
+  .tbe-shapegrid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .tbe-swatches { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  .tbe-panel { flex-direction: column; }
+  .tbe-panel::before { content: ''; flex: none; width: 36px; height: 4px; margin: 8px auto 0; border-radius: 2px; background: var(--line2); }
+  .tbe-tabs { margin-top: 6px; }
+  .tbe-status { gap: 8px; padding: 2px 8px; min-height: 36px; height: 36px; }
+  .tbe-status .tbe-hint, .tbe-status .tbe-pos, .tbe-status .tbe-layer-chip { display: none; }
+  .tbe-status { justify-content: space-between; }
+  /* (the chips that are left run past a phone's width: the bar scrolls inside itself, as the float bar does; the
+     quality popup is fixed on a phone, so the scroll never clips it) */
+  .tbe-status { overflow-x: auto; scrollbar-width: none; }
+  .tbe-status::-webkit-scrollbar { display: none; }
+  .tbe-status > * { flex: none; }
+  .tbe-mini { width: auto; max-width: 96px; height: auto !important; }
+  .tbe-floatbar { bottom: 8px; max-width: calc(100% - 16px); overflow-x: auto; }
+  .tbe-modal { padding: 22px 16px 18px; }
+  .tbe-presets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tbe-preset-box { width: 100% !important; }
+  .tbe-size { flex-wrap: wrap; }
+  .tbe-help dt { max-width: 60%; }
+  .viewing .tbe-palette, .viewing .tbe-tool:disabled, .viewing .tbe-rail-pieces { display: none; }
+  .tbe-fly.up { max-height: 62dvh; overflow-y: auto; }
+  .tbe-fi { min-height: 42px; }
+  .tbe-fi-text small { display: none; }
+}
+@keyframes tbe-sheet-in { from { transform: translateY(24px); opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .tbe-palette, .tbe-panel { animation: none !important; } }
+
+/* Classic mode (editor/classicMode.ts): the top bar's two-way switch, Classic | All pieces, the current side filled, and in
+   Classic the badge with what isn't classic */
+.tbe-classic-seg { flex: none; display: inline-flex; padding: 2px; gap: 2px; border-radius: 999px; border: 1px solid var(--line2); background: rgba(6, 9, 18, 0.45); }
+.tbe-classic-seg button {
+  padding: 3px 10px; border-radius: 999px; border: 0; background: transparent; color: var(--muted);
+  font: 600 12px/1.2 var(--body); cursor: pointer; white-space: nowrap;
+}
+.tbe-classic-seg button:not(.on):hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+.tbe-classic-seg button.on { background: rgba(124, 227, 139, 0.2); color: #a8f0b2; cursor: default; box-shadow: inset 0 0 0 1px rgba(124, 227, 139, 0.55); }
+.tbe-classic-seg button:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.tbe-classic-badge { flex: none; display: inline-flex; align-items: center; gap: 8px; font: 600 12px/1.2 var(--body); color: #a8f0b2; white-space: nowrap; }
+.tbe-classic-badge.bad { color: var(--red-ink); }
+@media (max-width: 760px) { .tbe-classic-seg button { padding: 3px 7px; font-size: 11px; } }
+/* (squeezed: All pieces says All, and the switch tightens) */
+.tbe-top[data-squeeze~='5'] .tbe-classic-seg { padding: 1px; gap: 0; }
+.tbe-top[data-squeeze~='5'] .tbe-classic-seg button { padding: 3px 6px; }
+.tbe-top[data-squeeze~='8'] .tbe-classic-rest { display: none; }
+
+/* the Paint control (Editor.tsx painterEl): how the picked piece goes down, Draw's brush size beside it */
+.tbe-painter { display: flex; flex-direction: column; gap: 4px; padding: 6px 8px 8px; margin: -4px 0 10px; border: 1px solid var(--line); border-radius: 14px; background: rgba(6, 9, 18, 0.55); }
+.tbe-eraser .tbe-painter { padding: 0; margin: 4px 0 2px; border: 0; background: none; }
+.tbe-painter-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.tbe-painter-head b { color: var(--ink); }
+.tbe-painter-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.tbe-painter .tbe-insp-seg button { min-width: 0; padding: 4px 6px; display: inline-flex; align-items: center; justify-content: center; }
+.tbe-painter .tbe-insp-seg button:disabled { opacity: .35; cursor: not-allowed; }
+.tbe-painter-size button { font-variant-numeric: tabular-nums; min-width: 22px; }
+
+/* resizing (Editor.tsx edgeAt, SizeChip): the cursor over a map edge or corner, and the status bar's size chip */
+.tbe-canvas-wrap[data-edge='ew'] .tbe-canvas { cursor: ew-resize; }
+.tbe-canvas-wrap[data-edge='ns'] .tbe-canvas { cursor: ns-resize; }
+.tbe-canvas-wrap[data-edge='nwse'] .tbe-canvas { cursor: nwse-resize; }
+.tbe-canvas-wrap[data-edge='nesw'] .tbe-canvas { cursor: nesw-resize; }
+.tbe-size-chip-box { position: relative; flex: none; display: inline-flex; }
+.tbe-size-chip { padding: 2px 8px; border: 1px solid var(--line2); border-radius: 999px; background: transparent; color: var(--ink2); font: 600 12px/1.3 var(--body); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; }
+.tbe-size-chip:hover:not(:disabled), .tbe-size-chip.on { color: var(--ink); border-color: var(--ink); }
+.tbe-size-chip:disabled { cursor: default; opacity: .7; }
+.tbe-size-pop { position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 30; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 236px; padding: 10px; border: 1px solid var(--line2); border-radius: 12px; background: #0d1222; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
+.tbe-size-pop label { display: inline-flex; align-items: center; gap: 4px; font: 600 12px var(--body); color: var(--muted); }
+.tbe-size-pop input { width: 62px; height: 28px; padding: 0 6px; }
+.tbe-size-pop-lim { flex-basis: 100%; }
+.tbe-size-pop-lim.bad { color: var(--red-ink); }
+.tbe-canvas-wrap[data-edge='move'] .tbe-canvas { cursor: move; }
+.tbe-canvas-wrap[data-edge='pointer'] .tbe-canvas { cursor: pointer; }
+.tbe-painter-after { margin-top: 2px; font-size: 12px; }
+/* the Select tool's filter (editor/selFilter.ts): under the layers bar, over the map's top left; one button with a
+   list of checkboxes where the map is narrow */
+.tbe-selfilter { position: absolute; left: 12px; top: 56px; z-index: 4; display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 13px; background: rgba(12, 17, 31, 0.94); border: 1px solid var(--line2); box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.95); max-width: calc(100% - 24px); }
+.tbe-selfilter.top { top: 12px; }
+.tbe-selfilter-label { padding: 0 6px 0 7px; font: 700 12px var(--body); color: var(--muted); white-space: nowrap; }
+.tbe-selchip { height: 28px; padding: 0 10px; border: 0; border-radius: 9px; background: transparent; color: var(--ink2); font: 600 12.5px var(--body); white-space: nowrap; cursor: pointer; }
+.tbe-selchip:hover { color: var(--ink); background: rgba(255, 255, 255, 0.05); }
+.tbe-selchip.on { background: rgba(63, 167, 255, 0.2); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(63, 167, 255, 0.5); }
+.tbe-selchip:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 1px; }
+.tbe-selfilter-pick { display: none; position: relative; }
+.tbe-selfilter-list { position: absolute; left: 0; top: calc(100% + 6px); z-index: 6; display: flex; flex-direction: column; gap: 2px; min-width: 210px; padding: 6px; border-radius: 12px; background: rgba(12, 17, 31, 0.98); border: 1px solid var(--line2); box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.95); }
+.tbe-selfilter-list label { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; font: 600 13px var(--body); color: var(--ink2); cursor: pointer; }
+.tbe-selfilter-list label:hover { background: rgba(255, 255, 255, 0.05); color: var(--ink); }
+@media (max-width: 1100px) {
+  .tbe-selfilter > .tbe-selchip { display: none; }
+  .tbe-selfilter-pick { display: block; }
+}
+/* the Map tab's Rows and columns switch, lit while on */
+.tbe-sec .tbe-rowcol-btns .btn.on, .tbe-sec .tbe-rowcol-btns .btn.on:hover { background: #1f5296; color: #fff; box-shadow: inset 0 0 0 1px rgba(63, 167, 255, 0.55); }
+/* the New map window: your default for +, your templates, "Use as my default" (editor/newDefault.ts) */
+.tbe-new-default { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: -6px 0 12px; }
+.tbe-new-default b { color: var(--ink); }
+.tbe-new-reset { padding: 0 2px; border: 0; background: none; color: var(--blue-ink); font: 600 12.5px var(--body); cursor: pointer; }
+.tbe-mytemplates { margin: 0 0 14px; }
+.tbe-mytemplates .tbe-template-head { margin-top: 0; }
+.tbe-mytemplate-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-top: 6px; }
+.tbe-mytemplate { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: rgba(6, 9, 18, 0.5); }
+.tbe-mytemplate-open { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+.tbe-mytemplate-open:hover b { text-decoration: underline; }
+.tbe-mytemplate-acts { display: flex; align-items: center; gap: 4px; }
+.tbe-mytemplate-acts .tbe-template-def { margin-right: auto; }
+.tbe-template-box { display: flex; flex-direction: column; gap: 4px; }
+.tbe-template-def { align-self: flex-start; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--line2); background: none; color: var(--ink2); font: 600 12px var(--body); cursor: pointer; }
+.tbe-template-def:hover { color: var(--ink); border-color: var(--blue-ink); }
+.tbe-template-def.on { border-color: transparent; background: rgba(63, 167, 255, 0.18); color: var(--blue-ink); cursor: default; }
+.tbe-blank-fill { margin: 2px 0 10px; }
+.tbe-blank-go { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* the palette's Decor tab and the Decor tool's panel (editor/decorTool.tsx) */
+.tbe-decor-pal { display: flex; flex-direction: column; gap: 8px; padding: 4px 2px; min-width: 0; }
+.tbe-decor-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+.tbe-decor-bar input { flex: 1 1 120px; min-width: 0; }
+.tbe-decor-bar select { flex: 0 1 auto; min-width: 0; }
+.tbe-decor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 4px; }
+.tbe-decor-grid button { padding: 1px; border: 1px solid transparent; border-radius: 6px; background: rgba(255, 255, 255, 0.04); cursor: pointer; line-height: 0; }
+.tbe-decor-grid button:hover { border-color: rgba(255, 255, 255, 0.25); }
+.tbe-decor-grid button.on { border-color: #ffd23f; }
+.tbe-decor-grid img { width: 100%; height: auto; max-width: 44px; border-radius: 4px; }
+.tbe-decor-row { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+.tbe-decor-row .btn.on { outline: 1px solid #ffd23f; }
+.tbe-decor-slider { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+.tbe-decor-slider input[type=range] { flex: 1; min-width: 0; }
+.tbe-decor-slider input[type=text] { flex: 1; min-width: 0; }
+.tbe-decor-slider span { min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
+.tbe-decor-tint { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+.tbe-decor-tint.on { border-color: #fff; }
+.tbe-decor-warn { color: #ffb08a; }
+/* the Hints tool's panel (editor/hintTool.tsx): sizes drawn as they compare on the map, the direction pad, the marks */
+.hint-panel .btn.sm { display: inline-flex; align-items: center; gap: 4px; }
+.hint-swatch { padding: 2px; line-height: 0; border: 1px solid transparent; border-radius: 6px; background: rgba(255, 255, 255, 0.06); cursor: pointer; }
+.hint-swatch:hover { border-color: rgba(255, 255, 255, 0.25); }
+.hint-swatch.on { border-color: #ffd23f; }
+.hint-sizes { align-items: flex-end; }
+.hint-pad { display: grid; grid-template-columns: repeat(3, 30px); gap: 3px; margin: 4px 0; }
+.hint-marks { display: grid; grid-template-columns: repeat(7, 30px); gap: 3px; margin: 4px 0; }
+/* the Templates tab's first view (Editor.tsx KeyTemplates): the three key games and More modes, big cards */
+.tbe-keytpl { margin-bottom: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.tbe-keytpl-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px; border-radius: 14px; border: 1px solid var(--line); background: rgba(6, 9, 18, 0.5); color: var(--ink); cursor: pointer; text-align: left; transition: border-color .12s, transform .12s; }
+.tbe-keytpl-card:hover, .tbe-keytpl-card:focus-visible { border-color: rgba(255, 210, 63, 0.5); transform: translateY(-1px); }
+.tbe-keytpl-card img, .tbe-keytpl-more { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 9px; margin-bottom: 6px; }
+.tbe-keytpl-more { display: grid; place-items: center; background: rgba(255, 255, 255, 0.04); border: 1px dashed var(--line); color: var(--ink2); }
+.tbe-tpl-back { margin-bottom: 8px; }
+/* a template's hint: what makes its mode, dismissible (Editor.tsx tplHint) */
+/* (under the Select bar's row, which sits at the top left while the Select tool is on) */
+.tbe-tplhint { position: absolute; top: 58px; left: 12px; display: flex; align-items: center; gap: 8px; max-width: min(460px, calc(100% - 24px)); padding: 6px 6px 6px 12px; border-radius: 12px; background: rgba(12, 18, 34, 0.94); border: 1px solid rgba(255, 210, 63, 0.35); color: var(--ink); font-size: 13px; z-index: 4; }

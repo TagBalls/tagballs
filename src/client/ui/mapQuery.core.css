@@ -1,0 +1,5 @@
+.msq-sort-btn .muted { font-weight: 600; }
+
+/* Top rated under a thin Hot (pages/Maps.tsx) */
+.maps-fill { margin-top: 18px; }
+.maps-fill-head { margin: 0 0 10px; font-size: 18px; }

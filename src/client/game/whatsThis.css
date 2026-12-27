@@ -1,0 +1,55 @@
+/* What's this on hover (whatsThis.ts): one small card beside the hovered map piece */
+.wth-card {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  pointer-events: none;
+  max-width: 250px;
+  padding: 7px 10px 8px;
+  border-radius: 10px;
+  background: rgba(14, 18, 28, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  color: #e9eef7;
+  font: 12px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  will-change: transform;
+  /* fades in once shown (whatsThis.ts show); goes at once */
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+.wth-card.on { opacity: 1; }
+.wth-card[hidden] { display: none; }
+.wth-card i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 6px var(--c);
+}
+.wth-card .wth-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.wth-card .wth-head b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wth-card .wth-tag {
+  font-size: 10px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #b8c2d6;
+  white-space: nowrap;
+}
+.wth-card .wth-desc {
+  margin: 3px 0 0 15px;
+  color: #9aa6ba;
+  font-size: 11px;
+}
+.wth-card .wth-note { margin: 2px 0 0 15px; color: #b8c2d6; font-size: 11px; }

@@ -1,0 +1,148 @@
+--- a/src/contact_solver_wide.inl	2026-11-15 18:44:45
++++ b/src/contact_solver_wide.inl	2026-11-15 18:44:45
+@@ -724,6 +724,8 @@
+ 	b2FloatW restitution;
+ 	b2FloatW relativeVelocity1, relativeVelocity2;
+ 	b2FloatW restitutionImpulse1, restitutionImpulse2;
++	// tb2: which lanes have a second manifold point; all zero: the one-point path (warm start, push, solve)
++	b2FloatW twoPointMask;
+ 
+ } b2ContactConstraintWide;
+ 
+@@ -1519,6 +1521,7 @@
+ 				// Zero effective mass on lanes that only have one point.
+ 				cw->normalMass2 = b2BlendW( zeroW, cw->normalMass2, twoPointMask );
+ 				cw->tangentMass2 = b2BlendW( zeroW, cw->tangentMass2, twoPointMask );
++				cw->twoPointMask = twoPointMask;
+ 			}
+ 
+ 			// Only sample contact point normal velocity if needed.
+@@ -1624,6 +1627,7 @@
+ 			c->totalNormalImpulse1 = b2AddW( c->totalNormalImpulse1, c->normalImpulse1 );
+ 		}
+ 
++		if ( b2AnyTrueW( c->twoPointMask ) )
+ 		{
+ 			// fixed anchors
+ 			b2Vec2W rA = c->anchorA2;
+@@ -1693,6 +1697,47 @@
+ 		b2Vec2W normal = c->normal;
+ 		b2Vec2W dp = { b2SubW( bB.dp.X, bA.dp.X ), b2SubW( bB.dp.Y, bA.dp.Y ) };
+ 
++		if ( b2AllZeroW( c->twoPointMask ) )
++		{
++			// tb2: every lane has one manifold point (every circle's contact). The second point's masses and impulses
++			// are zero, so its terms add nothing: the same impulses to the bit (a zero's sign apart) for about half the work.
++			b2FloatW velocityBias1, massScale1, impulseScale1;
++			{
++				b2Vec2W rsA = b2RotateVectorW( bA.dq, c->anchorA1 );
++				b2Vec2W rsB = b2RotateVectorW( bB.dq, c->anchorB1 );
++				b2Vec2W ds = { b2AddW( dp.X, b2SubW( rsB.X, rsA.X ) ), b2AddW( dp.Y, b2SubW( rsB.Y, rsA.Y ) ) };
++				b2FloatW s = b2AddW( b2DotW( normal, ds ), c->baseSeparation1 );
++				b2FloatW separated = b2GreaterThanW( s, zeroW );
++				b2FloatW specBias = b2MulW( s, inv_h );
++				b2FloatW overlapBias = b2MaxW( b2MulW( biasRate, s ), contactSpeed );
++				velocityBias1 = b2BlendW( overlapBias, specBias, separated );
++				massScale1 = b2BlendW( massScale, oneW, separated );
++				impulseScale1 = b2BlendW( impulseScale, zeroW, separated );
++			}
++			b2FloatW rnA1 = b2CrossW( c->anchorA1, normal );
++			b2FloatW rnB1 = b2CrossW( c->anchorB1, normal );
++			b2FloatW dn = b2DotW( b2SubVW( bB.v, bA.v ), normal );
++			b2FloatW vn1 = b2AddW( dn, b2SubW( b2MulW( bB.w, rnB1 ), b2MulW( bA.w, rnA1 ) ) );
++			b2FloatW negImpulse1 = b2AddW( b2MulW( c->normalMass1, b2AddW( b2MulW( massScale1, vn1 ), velocityBias1 ) ),
++										   b2MulW( impulseScale1, c->normalImpulse1 ) );
++			b2FloatW impulse1 = b2MaxW( b2NegW( negImpulse1 ), b2NegW( c->normalImpulse1 ) );
++			c->normalImpulse1 = b2AddW( c->normalImpulse1, impulse1 );
++			c->totalNormalImpulse1 = b2AddW( c->totalNormalImpulse1, impulse1 );
++			b2FloatW Px = b2MulW( impulse1, normal.X );
++			b2FloatW Py = b2MulW( impulse1, normal.Y );
++			b2FloatW angularA = b2MulW( impulse1, rnA1 );
++			b2FloatW angularB = b2MulW( impulse1, rnB1 );
++			bA.v.X = b2MulSubW( bA.v.X, c->invMassA, Px );
++			bA.v.Y = b2MulSubW( bA.v.Y, c->invMassA, Py );
++			bA.w = b2MulSubW( bA.w, c->invIA, angularA );
++			bB.v.X = b2MulAddW( bB.v.X, c->invMassB, Px );
++			bB.v.Y = b2MulAddW( bB.v.Y, c->invMassB, Py );
++			bB.w = b2MulAddW( bB.w, c->invIB, angularB );
++			b2ScatterBodies( states, c->indexA, &bA );
++			b2ScatterBodies( states, c->indexB, &bB );
++			continue;
++		}
++
+ 		b2FloatW velocityBias1, massScale1, impulseScale1;
+ 		{
+ 			// Moving anchors for current separation
+@@ -1807,6 +1852,72 @@
+ 		b2Vec2W tangent = b2RightPerpW( normal );
+ 		b2Vec2W dp = { b2SubW( bB.dp.X, bA.dp.X ), b2SubW( bB.dp.Y, bA.dp.Y ) };
+ 
++		if ( b2AllZeroW( c->twoPointMask ) )
++		{
++			// tb2: one manifold point in every lane, as in the push above
++			b2FloatW velocityBias1;
++			{
++				b2Vec2W rsA = b2RotateVectorW( bA.dq, c->anchorA1 );
++				b2Vec2W rsB = b2RotateVectorW( bB.dq, c->anchorB1 );
++				b2Vec2W ds = { b2AddW( dp.X, b2SubW( rsB.X, rsA.X ) ), b2AddW( dp.Y, b2SubW( rsB.Y, rsA.Y ) ) };
++				b2FloatW s = b2AddW( b2DotW( normal, ds ), c->baseSeparation1 );
++				velocityBias1 = b2MaxW( zeroW, b2MulW( s, inv_h ) );
++			}
++			b2FloatW rnA1 = b2CrossW( c->anchorA1, normal );
++			b2FloatW rnB1 = b2CrossW( c->anchorB1, normal );
++			b2FloatW rtA1 = b2CrossW( c->anchorA1, tangent );
++			b2FloatW rtB1 = b2CrossW( c->anchorB1, tangent );
++			b2FloatW wnA1 = b2MulW( c->invIA, rnA1 );
++			b2FloatW wnB1 = b2MulW( c->invIB, rnB1 );
++			b2FloatW wtA1 = b2MulW( c->invIA, rtA1 );
++			b2FloatW wtB1 = b2MulW( c->invIB, rtB1 );
++			b2FloatW k31 = b2AddW( b2MulW( wnA1, rtA1 ), b2MulW( wnB1, rtB1 ) );
++			b2Vec2W dv = b2SubVW( bB.v, bA.v );
++			b2FloatW dn = b2DotW( dv, normal );
++			b2FloatW dt = b2SubW( b2DotW( dv, tangent ), c->tangentSpeed );
++			b2FloatW vn1 = b2AddW( dn, b2SubW( b2MulW( bB.w, rnB1 ), b2MulW( bA.w, rnA1 ) ) );
++			b2FloatW vt1 = b2AddW( dt, b2SubW( b2MulW( bB.w, rtB1 ), b2MulW( bA.w, rtA1 ) ) );
++			b2FloatW normalImpulse1 = b2MaxW( b2NegW( b2MulW( c->normalMass1, b2AddW( vn1, velocityBias1 ) ) ),
++											  b2NegW( c->normalImpulse1 ) );
++			c->normalImpulse1 = b2AddW( c->normalImpulse1, normalImpulse1 );
++			c->totalNormalImpulse1 = b2AddW( c->totalNormalImpulse1, normalImpulse1 );
++			vt1 = b2MulAddW( vt1, k31, normalImpulse1 );
++			b2FloatW angularA = b2MulW( normalImpulse1, rnA1 );
++			b2FloatW angularB = b2MulW( normalImpulse1, rnB1 );
++			if ( b2AllZeroW( c->rollingResistance ) == false )
++			{
++				b2FloatW relativeW = b2SubW( b2SubW( bA.w, bB.w ), b2MulW( b2AddW( wnA1, wnB1 ), normalImpulse1 ) );
++				b2FloatW k = b2AddW( c->invIA, c->invIB );
++				b2FloatW mask = b2GreaterThanW( k, zeroW );
++				b2FloatW deltaLambda = b2BlendW( zeroW, b2DivW( relativeW, k ), mask );
++				b2FloatW lambda = c->rollingImpulse;
++				b2FloatW maxLambda = b2MulW( c->rollingResistance, c->normalImpulse1 );
++				c->rollingImpulse = b2SymClampW( b2AddW( lambda, deltaLambda ), maxLambda );
++				deltaLambda = b2SubW( c->rollingImpulse, lambda );
++				vt1 = b2MulAddW( vt1, b2AddW( wtA1, wtB1 ), deltaLambda );
++				angularA = b2AddW( angularA, deltaLambda );
++				angularB = b2AddW( angularB, deltaLambda );
++			}
++			b2FloatW maxFriction1 = b2MulW( c->friction, c->normalImpulse1 );
++			b2FloatW tangentImpulse1 = b2NegW( b2MulW( c->tangentMass1, vt1 ) );
++			tangentImpulse1 = b2MaxW( b2SubW( b2NegW( maxFriction1 ), c->tangentImpulse1 ),
++									  b2MinW( tangentImpulse1, b2SubW( maxFriction1, c->tangentImpulse1 ) ) );
++			c->tangentImpulse1 = b2AddW( c->tangentImpulse1, tangentImpulse1 );
++			angularA = b2AddW( angularA, b2MulW( tangentImpulse1, rtA1 ) );
++			angularB = b2AddW( angularB, b2MulW( tangentImpulse1, rtB1 ) );
++			b2FloatW Px = b2AddW( b2MulW( normalImpulse1, normal.X ), b2MulW( tangentImpulse1, tangent.X ) );
++			b2FloatW Py = b2AddW( b2MulW( normalImpulse1, normal.Y ), b2MulW( tangentImpulse1, tangent.Y ) );
++			bA.v.X = b2MulSubW( bA.v.X, c->invMassA, Px );
++			bA.v.Y = b2MulSubW( bA.v.Y, c->invMassA, Py );
++			bA.w = b2MulSubW( bA.w, c->invIA, angularA );
++			bB.v.X = b2MulAddW( bB.v.X, c->invMassB, Px );
++			bB.v.Y = b2MulAddW( bB.v.Y, c->invMassB, Py );
++			bB.w = b2MulAddW( bB.w, c->invIB, angularB );
++			b2ScatterBodies( states, c->indexA, &bA );
++			b2ScatterBodies( states, c->indexB, &bB );
++			continue;
++		}
++
+ 		b2FloatW velocityBias1, velocityBias2;
+ 		{
+ 			// Moving anchors for current separation

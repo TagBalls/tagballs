@@ -1,0 +1,305 @@
+/* Friends and messages (ui/social.tsx, pages/Friends.tsx, pages/Messages.tsx). Dark theme only. */
+
+/* ---------- shared bits ---------- */
+.count-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--red); color: #fff; font: 800 11px/1 var(--body); font-variant-numeric: tabular-nums; flex: none; }
+.nav-menu .count-badge { margin-left: auto; }
+.nav-avatar { position: relative; }
+.nav-dot { position: absolute; top: -6px; right: -7px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; display: grid; place-items: center; background: var(--red); color: #fff; font: 800 10px/1 var(--body); box-shadow: 0 0 0 2px var(--bg); }
+.s-icon { width: 34px; height: 34px; flex: none; display: inline-grid; place-items: center; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); color: var(--ink2); cursor: pointer; padding: 0; }
+.s-icon:hover { color: var(--ink); background: rgba(255, 255, 255, 0.07); }
+
+.fr-avatar { width: 38px; height: 38px; flex: none; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(255, 77, 109, 0.3), rgba(63, 167, 255, 0.3)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+.fr-initial { font: 700 16px/1 var(--display); color: var(--ink); }
+.fr-status { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--ink2); min-width: 0; }
+.fr-status i { width: 8px; height: 8px; border-radius: 50%; flex: none; background: #4b5674; }
+.fr-status.site i, .fr-status.game i { background: var(--green); box-shadow: 0 0 0 3px rgba(79, 214, 138, 0.16); }
+.fr-status.game { color: var(--green); }
+.fr-status.off { color: var(--muted); }
+
+/* the friend button: text in pages and cards, an icon in game tables */
+.fr-btn.r-friend:disabled, .fr-btn.r-outgoing:disabled, .fr-btn.r-blocked:disabled { opacity: 1; }
+.fr-btn.r-friend { color: var(--green); }
+.fr-btn.r-outgoing, .fr-btn.r-blocked { color: var(--muted); }
+.fr-mini {
+  width: 22px; height: 22px; flex: none; display: inline-grid; place-items: center; padding: 0; border-radius: 7px; cursor: pointer;
+  border: 1px solid rgba(124, 196, 255, 0.35); background: rgba(63, 167, 255, 0.1); color: var(--blue-ink); transition: background .12s, color .12s;
+}
+.fr-mini:hover:not(:disabled) { background: rgba(63, 167, 255, 0.22); color: #fff; }
+.fr-mini:disabled { cursor: default; }
+.fr-mini.r-friend { border-color: transparent; background: none; color: var(--green); }
+.fr-mini.r-outgoing { border-color: transparent; background: none; color: var(--muted); }
+.fr-mini.r-incoming { border-color: rgba(79, 214, 138, 0.45); background: rgba(79, 214, 138, 0.12); color: var(--green); }
+
+/* a player's name that opens their card */
+.pname { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; min-width: 0; }
+.pname:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- the player card ---------- */
+.pcard {
+  position: fixed; z-index: 90; width: 280px; max-width: calc(100vw - 16px); padding: 12px; border-radius: 16px; display: flex; flex-direction: column; gap: 12px;
+  background: var(--card2); border: 1px solid var(--line2); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55); animation: pcard-in .14s var(--ease);
+}
+@keyframes pcard-in { from { opacity: 0; transform: translateY(-4px); } }
+.pcard-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pcard-names { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.pcard-names b { font-size: 15px; display: flex; align-items: center; gap: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pcard-names .muted { font-size: 12.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pcard-x { align-self: flex-start; width: 26px; height: 26px; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.pcard-x:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+.pcard-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.pcard-actions .btn { flex: 1 1 auto; }
+
+/* ---------- toasts ---------- */
+.stoasts { position: fixed; right: var(--dock-right, 14px); bottom: var(--dock-above, calc(14px + var(--tabbar-h))); z-index: 85; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: none; }
+.dm-dock ~ .stoasts { right: 368px; }
+/* in a game: top left, clear of the lobby, chat, score and the dock */
+.stoasts.in-game, .dm-dock ~ .stoasts.in-game { top: 14px; left: 14px; right: auto; bottom: auto; align-items: flex-start; }
+.stoast {
+  pointer-events: auto; display: flex; align-items: center; gap: 9px; max-width: min(300px, calc(100vw - 28px)); padding: 7px 12px 7px 7px; border-radius: 14px;
+  background: rgba(16, 22, 38, 0.94); border: 1px solid var(--line2); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); backdrop-filter: blur(8px);
+  color: var(--ink); font: 500 13px/1.3 var(--body); text-align: left; cursor: pointer; animation: stoast-in .22s var(--ease);
+}
+.stoast:hover { border-color: #3d4c76; }
+.stoast .fr-avatar { width: 28px; height: 28px; border-radius: 8px; }
+.stoast .fr-initial { font-size: 13px; }
+.stoast-text { display: flex; flex-direction: column; min-width: 0; }
+.stoast-text b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stoast-text span { color: var(--ink2); font-size: 12.5px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.stoast.note { cursor: default; padding: 8px 12px; color: var(--red-ink); font-weight: 600; }
+/* "You left the game · Rejoin" (ui/leftToast.tsx) */
+.stoast.left-toast { cursor: default; padding: 6px 6px 6px 12px; gap: 12px; font-weight: 600; }
+@keyframes stoast-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- a thread ---------- */
+.thread { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.thread-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--line); min-width: 0; }
+.thread-head .fr-avatar { width: 34px; height: 34px; border-radius: 10px; }
+.thread-who { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+.thread-who a { color: var(--ink); }
+.thread-who b { font-size: 15px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.thread-who .fr-status { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.thread-who .fr-status i { display: inline-block; margin-right: 6px; vertical-align: 1px; }
+.thread-tools { display: flex; align-items: center; gap: 6px; flex: none; }
+.thread-block { color: var(--muted); }
+.thread-block:hover { color: var(--red-ink); }
+.thread-list { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; overscroll-behavior: contain; }
+.thread-older { align-self: center; margin-bottom: 8px; font-size: 13px; }
+.thread-empty { margin: auto; font-size: 14px; }
+.msg-wrap { display: flex; flex-direction: column; align-items: flex-start; }
+.msg-wrap.mine { align-items: flex-end; }
+.msg-time { align-self: center; margin: 10px 0 4px; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+.msg { max-width: 80%; padding: 7px 12px; border-radius: 16px 16px 16px 5px; background: var(--card3); font-size: 14px; line-height: 1.42; white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.mine { border-radius: 16px 16px 5px 16px; background: linear-gradient(180deg, #2a7de0, #1d6fd1); color: #fff; }
+.msg.invite { padding: 10px 12px; background: linear-gradient(180deg, rgba(79, 214, 138, 0.16), rgba(79, 214, 138, 0.08)); border: 1px solid rgba(79, 214, 138, 0.3); color: var(--ink); }
+.msg-invite { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.msg .dm-about { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 1px 0 6px; padding: 6px 9px; border-radius: 10px; border-left: 3px solid var(--dm-rc, #9fb0c8); background: rgba(0, 0, 0, .18); font-size: 12.5px; white-space: normal; }
+.msg .dm-about b { font-weight: 800; }
+.msg .dm-about a { color: inherit; font-weight: 700; text-decoration: underline; }
+.msg-report { border: 0; background: none; padding: 1px 4px; font: 600 11px var(--body); color: var(--muted); cursor: pointer; opacity: 0; transition: opacity .12s; }
+.msg-wrap:hover .msg-report, .msg-report:focus-visible, .msg-report:disabled { opacity: 1; }
+.msg-report:hover:not(:disabled) { color: var(--red-ink); }
+.msg-report:disabled { cursor: default; }
+/* a message its sender deleted: quiet, in its place */
+.msg.deleted { background: none; border: 1px dashed var(--line2); color: var(--muted); font-style: italic; }
+.msg-del:hover:not(:disabled) { color: var(--red-ink); }
+@media (hover: none) { .msg-report { opacity: .55; } }
+.msg-seen { font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+.thread-err { margin: 0 12px 8px; }
+.thread-compose { display: flex; align-items: flex-end; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); }
+/* its Chat filters button (ui/chatFilters.tsx) by the bottom line, as Send is, while the box grows */
+.thread-compose > .cf-btn { align-self: flex-end; margin-bottom: 6px; }
+.thread-compose textarea { flex: 1; resize: none; min-height: 40px; max-height: 110px; padding: 9px 12px; line-height: 1.4; border-radius: 12px; }
+.thread-count { align-self: center; font-size: 11.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.thread-send { width: 40px; height: 40px; padding: 0; flex: none; }
+.thread-locked { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; padding: 12px; border-top: 1px solid var(--line); }
+
+/* ---------- the dock (game pages) ---------- */
+.dm-dock {
+  position: fixed; right: 14px; bottom: 14px; z-index: 80; width: 340px; height: 440px; max-height: calc(100vh - 110px); max-width: calc(100vw - 20px);
+  border-radius: 18px; overflow: hidden; background: rgba(10, 14, 24, 0.96); border: 1px solid var(--line2); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); backdrop-filter: blur(10px);
+}
+.dm-dock .msg { font-size: 13.5px; }
+
+/* ---------- invite friends (lobby) ---------- */
+.invite-friends { position: relative; }
+.invite-friends > .btn { width: 100%; height: 34px; font-size: 13px; }
+.invite-pop {
+  position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 6; max-height: 340px; overflow-y: auto; padding: 6px; border-radius: 14px;
+  background: var(--card2); border: 1px solid var(--line2); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  /* wide enough for names even when the button is narrow (Group page) */
+  min-width: min(300px, calc(100vw - 32px));
+}
+/* on the Group page the button sits at the right: open leftward so it stays on screen */
+@media (min-width: 641px) { .grp-head-actions .invite-pop { left: auto; right: 0; } }
+.invite-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 6px; border-radius: 10px; }
+.invite-row:hover { background: rgba(255, 255, 255, 0.04); }
+.invite-row .fr-avatar { width: 28px; height: 28px; border-radius: 8px; }
+.invite-row .fr-initial { font-size: 13px; }
+.invite-name { display: flex; flex-direction: column; min-width: 0; }
+.invite-name b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.invite-name .fr-status { font-size: 11.5px; }
+.invite-name .fr-status, .fr-sub .fr-status { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; line-height: 1.35; }
+.invite-name .fr-status i, .fr-sub .fr-status i { display: inline-block; margin-right: 6px; vertical-align: 1px; }
+.fr-sub .fr-status { font-weight: 500; }
+.fr-sub .fr-status.game { font-weight: 600; }
+.invite-row .btn { height: 28px; padding: 0 10px; font-size: 12px; }
+.invite-empty { padding: 10px; }
+.invite-search { position: sticky; top: -6px; z-index: 1; width: 100%; height: 34px; margin: -6px 0 4px; padding: 0 10px; border: 0; border-bottom: 1px solid var(--line2); border-radius: 14px 14px 0 0; background: var(--card2); color: var(--ink); font: 500 14px var(--body); outline: none; box-sizing: border-box; }
+.invite-search::placeholder { color: var(--muted); }
+
+/* ---------- profile header ---------- */
+.career-social { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 14px; }
+
+/* ---------- /friends ---------- */
+.friends-page .page-head { align-items: center; }
+.fr-msgs { gap: 8px; }
+.fr-panel { padding: 8px; margin-bottom: 16px; }
+.fr-panel-head { display: flex; align-items: center; gap: 10px; padding: 8px 10px 10px; }
+.fr-panel-head h2 { margin: 0; font-size: var(--fs-panel); letter-spacing: -.02em; }
+.fr-panel-head .muted { margin-left: auto; }
+.fr-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 11px 10px; border-radius: 14px; }
+.fr-row + .fr-row { box-shadow: 0 -1px 0 rgba(34, 45, 72, 0.7); }
+.fr-row:hover { background: rgba(255, 255, 255, 0.025); }
+.fr-who { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fr-name { display: flex; align-items: center; gap: 6px; color: var(--ink); min-width: 0; line-height: 1.25; }
+.fr-name b { font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* (the degree beside a name no taller than the name's line) */
+.fr-name .lvl-chip { height: 18px; min-width: 22px; padding: 0 5px; font-size: 11px; border-radius: 6px; }
+.fr-name:hover b { text-decoration: underline; text-underline-offset: 2px; }
+.fr-name .lvl-chip { flex: none; }
+.fr-sub { display: flex; align-items: baseline; gap: 10px; min-width: 0; font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+.fr-sub .muted { flex: none; }
+.fr-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
+.fr-err { padding: 5px 10px; font-size: 12.5px; border-radius: 10px; }
+.fr-msg { position: relative; }
+.fr-msg .count-badge { position: absolute; top: -6px; right: -6px; }
+.fr-more { position: relative; }
+.fr-more-btn { width: 34px; padding: 0; font-size: 18px; letter-spacing: 1px; }
+.fr-menu { top: calc(100% + 4px); min-width: 160px; }
+.fr-search { padding: 12px; }
+.fr-search-box { max-width: none; }
+.fr-results { margin-top: 6px; }
+.fr-empty { margin: 0; padding: 6px 10px 12px; font-size: 14px; }
+.fr-settings { padding: 0 18px; }
+.fr-settings .toggle { padding: 14px 0; }
+.fr-blocked summary { display: flex; align-items: center; gap: 10px; padding: 8px 10px; cursor: pointer; list-style: none; }
+.fr-blocked summary::-webkit-details-marker { display: none; }
+.fr-blocked summary h2 { margin: 0; font-size: 16px; color: var(--ink2); }
+
+/* ---------- /messages ---------- */
+.dm-page { max-width: 1060px; }
+.dm-grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; height: max(460px, calc(100vh - 260px)); }
+.dm-list { overflow-y: auto; padding: 6px; }
+.dm-none { padding: 18px 12px; font-size: 14px; }
+.dm-conv { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; padding: 9px 10px; border-radius: 13px; color: var(--ink); }
+.dm-conv:hover { background: rgba(255, 255, 255, 0.04); color: var(--ink); }
+.dm-conv.on { background: rgba(63, 167, 255, 0.12); }
+.dm-conv-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dm-conv-top { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.dm-conv-top b { font-size: 14px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dm-conv-top .muted { margin-left: auto; font-size: 11.5px; font-weight: 600; flex: none; }
+.dm-conv-last { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* (the last line with the unread count at its right, under the time) */
+.dm-conv-bot { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.dm-conv-bot .dm-conv-last { flex: 1; min-width: 0; }
+.dm-conv-bot .count-badge { flex: none; }
+.dm-conv-top .muted { white-space: nowrap; }
+.dm-conv.unread b { font-weight: 800; }
+.dm-conv.unread .dm-conv-last { color: var(--ink2); font-weight: 600; }
+.dm-thread { overflow: hidden; padding: 0; }
+.dm-pick { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 14px; }
+.thread-back { display: none; }
+.inv-short { display: none; }
+
+/* ---------- admin: reports ---------- */
+.report-list { display: flex; flex-direction: column; }
+.report-row { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(34, 45, 72, 0.7); }
+.report-row:first-child { border-top: 0; padding-top: 4px; }
+.report-text { margin: 4px 0; padding: 8px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; max-width: 100%; }
+.report-row p.muted { margin: 0; }
+
+@media (max-width: 760px) {
+  .dm-grid { grid-template-columns: 1fr; height: auto; }
+  .dm-page:not(.has-thread) .dm-thread { display: none; }
+  .dm-page.has-thread .dm-list, .dm-page.has-thread .dm-head { display: none; }
+  .dm-page.has-thread { padding-top: 12px; }
+  .dm-page.has-thread .dm-grid { height: calc(100dvh - 56px - var(--tabbar-h) - 28px); }
+  .dm-list { max-height: none; }
+  .thread-back { display: inline-grid; }
+}
+@media (max-width: 640px) {
+  .fr-row { grid-template-columns: auto minmax(0, 1fr); row-gap: 8px; }
+  .fr-actions { grid-column: 1 / -1; justify-content: flex-start; padding-left: 50px; }
+  .fr-actions:empty { display: none; }
+  /* Join, Watch, Message and the menu stay on one line */
+  .fr-msg-label { display: none; }
+  .fr-msg { width: 38px; padding: 0; }
+  .friends-page .page-head h1 { font-size: 34px; }
+  .dm-page .page-head h1 { font-size: 34px; }
+  .thread-tools .btn { padding: 0 10px; }
+  .inv-long { display: none; }
+  .inv-short { display: inline; }
+  .dm-dock { right: 10px; left: 10px; bottom: 10px; width: auto; height: min(440px, calc(100vh - 90px)); }
+  .dm-dock ~ .stoasts { right: 14px; bottom: calc(100vh - 90px); }
+}
+
+/* ---------- ignore (ui/IgnoreButton.tsx) ---------- */
+.ign-mini {
+  width: 22px; height: 22px; flex: none; display: inline-grid; place-items: center; padding: 0; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line2); background: rgba(255, 255, 255, 0.03); color: var(--muted); transition: background .12s, color .12s;
+}
+.ign-mini:hover:not(:disabled) { color: var(--ink); background: rgba(255, 255, 255, 0.08); }
+.ign-mini.on { color: var(--red-ink); border-color: rgba(255, 77, 109, 0.4); background: rgba(255, 77, 109, 0.1); }
+.ign-btn.on { color: var(--red-ink); }
+.ign-ask { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink2); }
+.chat-hidden { font-size: 12px; font-style: italic; color: var(--muted); padding: 2px 8px; }
+
+/* online list: counts for everyone, names for friends */
+.ol-counts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 4px 12px; }
+.ol-counts div { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: rgba(6, 9, 18, 0.45); border: 1px solid var(--line); }
+.ol-counts b { font: 800 22px/1.1 var(--display); }
+.ol-counts span { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ol-sub { margin: 6px 4px 8px; font: 800 11px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+/* last on and last game (ui/lastSeen.tsx) */
+.fr-last { display: block; font-size: 12px; line-height: 1.35; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.seen-pill i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.seen-game { max-width: 100%; overflow: hidden; text-overflow: ellipsis; display: inline-block; }
+.ol-sub.ol-off { margin-top: 20px; }
+.ol-more { display: block; padding: 8px 10px 10px; font-size: 13px; font-weight: 700; }
+.fr-panel-head .fr-sort { margin-left: auto; }
+.fr-panel-head .fr-sort button { padding: 4px 10px; font-size: 12.5px; }
+@media (max-width: 640px) { .fr-panel-head { flex-wrap: wrap; } .fr-panel-head .fr-sort { margin-left: 0; width: 100%; } }
+
+/* ---------- a player's menu in a game, and vote kick (ui/playerMenu.tsx) ---------- */
+.pmenu {
+  position: fixed; z-index: 95; width: 240px; padding: 10px; border-radius: 14px; display: flex; flex-direction: column; gap: 8px;
+  background: var(--card2); border: 1px solid var(--line2); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55); animation: pcard-in .14s var(--ease);
+}
+.pmenu-name { font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pmenu-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.pmenu-acts .btn { flex: 1 1 auto; }
+/* Invite to group's refusal, in the server's words (ui/groupInvite.tsx) */
+.invite-group-err { flex-basis: 100%; font-size: 12px; line-height: 1.3; color: var(--red-ink); overflow-wrap: anywhere; }
+.vk-btn.on { color: var(--red-ink); }
+.vk-mini {
+  flex: none; height: 22px; padding: 0 7px; border-radius: 7px; cursor: pointer; font: inherit; font-size: 11.5px; font-weight: 700;
+  border: 1px solid var(--line2); background: rgba(255, 255, 255, 0.03); color: var(--muted); transition: background .12s, color .12s;
+}
+.vk-mini:hover:not(:disabled) { color: var(--ink); background: rgba(255, 255, 255, 0.08); }
+.vk-mini.on { color: var(--red-ink); border-color: rgba(255, 77, 109, 0.4); background: rgba(255, 77, 109, 0.1); }
+.vk-mini:disabled { opacity: .6; cursor: default; }
+
+/* a bot's or a guest's card (social.tsx LiteCard) */
+.pcard.pcard-lite { width: 240px; }
+.pcard-lite-ava { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, 0.06); }
+.pcard-lite-ava.bot { color: #9fd3ff; background: rgba(63, 167, 255, 0.14); border: 1px solid rgba(63, 167, 255, 0.35); }
+.pcard-lite-ava .look-ball { display: block; }
+.pcard-lite-note { margin: 0; font-size: 13px; color: var(--ink2); }
+/* a friend's card: where they are, Join and Ask (FriendGo) */
+.pcard-where { display: flex; flex-direction: column; gap: 6px; padding: 8px 0 2px; }
+.friend-go { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.friend-go-err { flex-basis: 100%; font-size: 12px; color: var(--red-ink); }
+
+/* a card opened from a forum post: their forum numbers (social.tsx) */
+.pcard .pcard-forum { margin: 8px 0 0; }

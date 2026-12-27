@@ -1,0 +1,54 @@
+{
+    "info": {
+        "name": "Pinwheel",
+        "author": "Anonymous"
+    },
+    "switches": {},
+    "fields": {},
+    "portals": {
+        "39,18": {
+            "destination": {
+                "x": 32,
+                "y": 30
+            },
+            "cooldown": 0
+        },
+        "26,39": {
+            "destination": {
+                "x": 4,
+                "y": 28
+            },
+            "cooldown": 0
+        },
+        "5,26": {
+            "destination": {
+                "x": 12,
+                "y": 14
+            },
+            "cooldown": 0
+        },
+        "18,5": {
+            "destination": {
+                "x": 40,
+                "y": 16
+            },
+            "cooldown": 0
+        }
+    },
+    "spawnPoints": {
+        "red": [
+            {
+                "x": 8,
+                "y": 29,
+                "radius": 2
+            }
+        ],
+        "blue": [
+            {
+                "x": 36,
+                "y": 15,
+                "radius": 2
+            }
+        ]
+    }
+}

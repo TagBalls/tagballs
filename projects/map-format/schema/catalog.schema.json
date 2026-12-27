@@ -1,0 +1,107 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "A catalog index of maps",
+ "type": "object",
+ "required": [
+  "version",
+  "maps"
+ ],
+ "properties": {
+  "version": {
+   "const": 1
+  },
+  "maps": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "author",
+     "license",
+     "width",
+     "height"
+    ],
+    "anyOf": [
+     {
+      "required": [
+       "png",
+       "json"
+      ]
+     },
+     {
+      "required": [
+       "source"
+      ]
+     }
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+     },
+     "name": {
+      "type": "string"
+     },
+     "author": {
+      "type": "string"
+     },
+     "license": {
+      "type": "string"
+     },
+     "mode": {
+      "enum": [
+       "two flags",
+       "neutral flag",
+       "other"
+      ]
+     },
+     "width": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200
+     },
+     "height": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200
+     },
+     "png": {
+      "type": "string"
+     },
+     "json": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string",
+      "format": "uri"
+     },
+     "basedOn": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "author": {
+        "type": "string"
+       },
+       "source": {
+        "type": "string"
+       }
+      }
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     }
+    }
+   }
+  }
+ }
+}

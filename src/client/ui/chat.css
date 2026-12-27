@@ -1,0 +1,114 @@
+
+/* ---------- the online count (Home) ---------- */
+.online-btn { border: 0; background: none; font: inherit; font-size: 13px; color: var(--ink2); cursor: pointer; text-align: left; padding: 4px 4px; margin: -4px 0; border-radius: 8px; flex-wrap: wrap; row-gap: 2px; }
+.online-btn:hover:not(:disabled) { color: var(--ink); }
+.online-btn:disabled { cursor: default; }
+.online-see { color: var(--blue-ink); font-weight: 700; }
+.online-btn:hover:not(:disabled) .online-see { text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- the online list ---------- */
+.ol-scrim { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: 16px; background: rgba(4, 6, 12, 0.6); animation: ol-fade .14s var(--ease); }
+@keyframes ol-fade { from { opacity: 0; } }
+.ol-box { width: min(460px, 100%); max-height: min(620px, calc(100dvh - 32px)); display: flex; flex-direction: column; padding: 8px; background: var(--card2); border-color: var(--line2); outline: none; animation: pcard-in .16s var(--ease); }
+.ol-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 8px 10px 10px; }
+.ol-head h2 { margin: 0 0 2px; font-size: var(--fs-panel); letter-spacing: -.02em; }
+.ol-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.ol-empty { margin: 0; padding: 6px 10px 14px; font-size: 14px; }
+.ol-foot { padding: 10px 10px 6px; border-top: 1px solid var(--line); font-weight: 600; }
+.ol-row .fr-actions { flex-wrap: nowrap; }
+
+/* ---------- global chat ---------- */
+.gchat { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.gchat-head { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 18px; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; text-align: left; min-width: 0; }
+.gchat-head h2 { margin: 0; font-size: var(--fs-panel); letter-spacing: -.02em; flex: none; }
+.gchat-head:hover .gchat-chev { color: var(--ink); }
+.gchat-chev { margin-left: auto; flex: none; color: var(--muted); transition: transform .18s var(--ease); }
+.gchat.open .gchat-chev { transform: rotate(180deg); }
+.gchat-peek { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 13px; }
+.gchat-peek b { color: var(--ink2); font-weight: 650; }
+.gchat-list { min-height: 120px; max-height: 300px; overflow-y: auto; overscroll-behavior: contain; padding: 4px 18px 10px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 1px; }
+.gchat-empty { margin: auto; font-size: 14px; }
+.gc-line { position: relative; padding: 4px 64px 4px 8px; margin: 0 -8px; border-radius: 8px; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.gc-line:hover { background: rgba(255, 255, 255, 0.03); }
+.gc-line:first-child { margin-top: auto; padding-top: 12px; }
+.gc-who { display: inline-flex; align-items: center; gap: 5px; vertical-align: top; max-width: 100%; }
+.gc-who .flair { flex: none; }
+.gc-name { font-weight: 650; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gc-name.reserved { font-weight: 800; color: #5fd94a; }
+.gc-who .plus-mark { flex: none; }
+.gc-time { font-size: 11.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.gc-text { color: var(--ink2); white-space: pre-wrap; }
+.gc-line.mine .gc-text { color: var(--ink); }
+.gc-rep { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: rgba(154, 166, 187, .14); color: var(--ink2); font-size: 11px; font-weight: 800; vertical-align: 1px; }
+.gc-tools { position: absolute; right: 4px; top: 4px; display: flex; gap: 2px; opacity: 0; transition: opacity .12s; }
+.gc-line:hover .gc-tools, .gc-tools:focus-within { opacity: 1; }
+.gc-tool { border: 0; background: none; padding: 1px 5px; font: 600 11.5px var(--body); color: var(--ink2); cursor: pointer; border-radius: 6px; }
+.gc-tool:hover:not(:disabled) { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+.gc-tool.danger:hover:not(:disabled) { color: var(--red-ink); }
+.gc-tool:disabled { cursor: default; opacity: 1; }
+@media (hover: none) { .gc-tools { opacity: .6; } }
+.gchat-err { margin: 0 14px 8px; }
+.gchat-foot { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px; border-top: 1px solid var(--line); }
+.gchat-compose { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); }
+.gchat-compose input { flex: 1; min-width: 0; height: 40px; }
+.gchat-send { width: 40px; height: 40px; padding: 0; flex: none; }
+
+/* where it sits */
+.home-chat { margin-top: 48px; }
+.games-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; align-items: start; }
+.games-layout > .games-side { align-self: stretch; display: flex; flex-direction: column; }
+.games-side .gchat { flex: 1 1 auto; min-height: 0; }
+.games-side .gchat.open .gchat-list { flex: 1 1 0; min-height: 260px; max-height: none; }
+@media (max-width: 1060px) {
+  .games-layout { grid-template-columns: minmax(0, 1fr); }
+  .games-side { position: static; }
+  .games-side .gchat-list { min-height: 120px; max-height: 300px; }
+}
+@media (max-width: 640px) {
+  .gchat-head { padding: 12px 14px; }
+  .gchat-list { max-height: 280px; padding: 4px 14px 8px; }
+  .gc-line { padding-right: 8px; }
+  .gc-tools { position: static; display: inline-flex; margin-left: 4px; vertical-align: 1px; }
+  .home-chat { margin-top: 32px; }
+}
+
+/* ---------- moderation ---------- */
+.mod { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 77, 109, 0.05); border: 1px solid rgba(255, 77, 109, 0.18); }
+.mod.compact { padding: 9px 10px; }
+.mod-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-height: 22px; }
+.mod-tag { font: 800 10.5px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--red-ink); margin-right: 2px; }
+.mod-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.mod-seg { padding: 3px; border-radius: 11px; align-items: center; }
+.mod-seg button { padding: 5px 9px; font-size: 12.5px; border-radius: 8px; }
+.mod-seg-label { padding: 0 6px 0 7px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.mod-err { font-size: 12.5px; padding: 5px 10px; border-radius: 10px; }
+.mod.compact .btn.sm { height: 30px; padding: 0 10px; font-size: 12.5px; }
+.mod.compact .mod-seg button { padding: 4px 7px; }
+.pcard .mod { margin-top: -2px; }
+.career .mod { margin: -4px 0 14px; max-width: 560px; }
+
+.mod-search { max-width: none; margin-bottom: 6px; }
+.mod-sub { margin: 18px 0 8px; font-size: 14px; letter-spacing: 0; color: var(--ink2); }
+.mod-none { margin: 0; }
+/* a held name after a deletion (shared/leaving.ts), in the Players search */
+.mod-held { margin: 6px 0 0; }
+.mod-list { display: flex; flex-direction: column; }
+.mod-player { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(34, 45, 72, 0.7); }
+.mod-player:first-child { border-top: 0; }
+.mod-player-who { display: flex; align-items: center; gap: 9px; min-width: 0; flex-wrap: wrap; }
+.mod-player-who .fr-avatar { width: 32px; height: 32px; border-radius: 9px; }
+.mod-player .mod { background: none; border: 0; padding: 0; }
+.mod-log summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; }
+.mod-log summary::-webkit-details-marker { display: none; }
+.mod-log summary .mod-sub { margin-bottom: 18px; }
+.mod-log summary .muted { margin-top: 0; }
+.mod-log-row { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 8px; padding: 5px 0; overflow-wrap: anywhere; }
+.mod-log-when { font-variant-numeric: tabular-nums; }
+.report-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.report-row .mod { margin-top: 4px; align-self: stretch; }
+@media (max-width: 640px) {
+  .mod-player { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+
+/* a banned account's session */
+.ban-note { position: relative; z-index: 2; margin: 12px auto 0; width: fit-content; max-width: calc(100% - 32px); padding: 9px 16px; border-radius: 12px; background: rgba(255, 77, 109, 0.12); border: 1px solid rgba(255, 77, 109, 0.35); color: var(--red-ink); font-weight: 700; font-size: 14px; }

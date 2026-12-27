@@ -1,0 +1,9 @@
+/* Your item in the powerup bar (ui/itemHud.tsx): key cap, icon, name, uses as pips */
+.pu-chip.item-chip { display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 0 0 1px var(--pu) inset; }
+.pu-chip.item-chip .pu-space { margin-right: 0; }
+.item-chip-icon { width: 18px; height: 18px; display: block; }
+.item-pips { display: inline-flex; gap: 3px; font-style: normal; margin-left: 2px; }
+.item-pips b { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--pu); box-sizing: border-box; }
+.item-pips b.on { background: var(--pu); }
+.item-pips.item-unl { font-size: 15px; line-height: 1; font-weight: 800; }
+.pu-chip.item-rest .item-chip-icon { opacity: 0.5; }

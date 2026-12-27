@@ -1,0 +1,19 @@
+/* your color in games without teams (ui/ffaPick.tsx) */
+.ffa-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ffa-sw { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; padding: 0; cursor: pointer; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 70%, #fff) 0 18%, var(--c) 45%, var(--d) 100%); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); }
+.ffa-sw:hover { transform: translateY(-1px); }
+.ffa-sw.on { border-color: #fff; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25), 0 1px 3px rgba(0, 0, 0, 0.4); }
+.ffa-sw.any { width: auto; padding: 0 9px; border-radius: 13px; background: rgba(40, 52, 86, 0.8); color: var(--muted); font-size: 12px; font-weight: 700; }
+.ffa-sw.any.on { color: #fff; }
+.ffa-pick.compact .ffa-sw { width: 22px; height: 22px; }
+.ffa-pick.compact .ffa-sw.any { width: auto; }
+.ffa-more { font-size: 12px; margin-left: 4px; }
+.ffa-name { font-size: 12px; color: var(--muted); margin-left: 4px; }
+/* the styles' rows (gradients, metallic, neon, shifting): a short label, then the swatches */
+.ffa-grp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex-basis: 100%; }
+.ffa-grp.g-flat { flex-basis: auto; display: contents; }
+.ffa-group { font-size: 11px; font-weight: 700; color: var(--muted); min-width: 64px; }
+.ffa-sw.st-neon { box-shadow: 0 0 8px var(--c), 0 1px 3px rgba(0, 0, 0, 0.4); }
+.ffa-sw.st-hue:hover, .ffa-sw.st-hue.on { animation: ffa-hue 4s linear infinite; }
+@keyframes ffa-hue { to { filter: hue-rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ffa-sw.st-hue { animation: none !important; } }

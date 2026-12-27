@@ -1,0 +1,20 @@
+[package]
+name = "tb-brain"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "tb-rooms' bot brain as a crate of its own (server-rs/tools/crate-split.py); sources in server-rs/src"
+
+[lib]
+path = "../../src/lib_brain.rs"
+# (no doctests: the bin crate never had any)
+doctest = false
+
+[dependencies]
+serde_json = { version = "=1.0.140", features = ["float_roundtrip", "preserve_order"] }
+tb-room = { path = "../room" }
+
+[dev-dependencies]
+# (test builds only: the one-thread lock on the physics, src/tb2.rs, also in `cargo test --release`, whose tests run on
+# many threads; never in tb-rooms' release build)
+tb-room = { path = "../room", features = ["tb2-guard"] }

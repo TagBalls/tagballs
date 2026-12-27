@@ -1,0 +1,51 @@
+/* Esc menu settings groups (lib/visualToggles.ts): flow into two columns on wide screens, each group kept whole */
+.gm-group-head { display: flex; align-items: center; gap: 6px; }
+.gm-group-head h3 { flex: 1; }
+.gm-mini { padding: 2px 4px; border: 0; background: none; color: var(--muted); font: 600 12px/1.2 var(--body); cursor: pointer; white-space: nowrap; }
+.gm-mini:hover:not(:disabled) { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.gm-mini:disabled { opacity: .4; cursor: default; }
+.gm-switch.dim { opacity: .45; cursor: default; }
+.gm-switch span { min-width: 0; }
+@media (min-width: 900px) {
+  .gm-cols.gm-sets { display: block; columns: 2; column-gap: 28px; }
+  .gm-cols.gm-sets > .gm-group { break-inside: avoid; margin-bottom: 12px; }
+}
+
+.scoreboard.esc { max-height: calc(100% - 32px); }
+.esc-acts { padding-top: 12px; border-top: 1px solid var(--line); }
+.esc-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.esc-foot .build-stamp { margin: 0 0 0 auto; grid-column: auto; }
+.esc-gear { font-size: 16px; }
+.gm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.gm-actions .btn { gap: 6px; }
+.gm-actions-end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
+.game-menu.gm-sheet { max-height: calc(100% - 32px); overflow: hidden; gap: 12px; }
+.game-menu.gm-sheet-quick { width: min(880px, 94vw); }
+.gm-panel { flex: 1 1 auto; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 18px; margin: 0 -20px; padding: 4px 20px 8px; container-type: inline-size; }
+/* inside a sheet the groups need no rule above them: the heading and the gap part them */
+.gm-panel .gm-group { border-top: 0; padding-top: 0; margin-top: 0; }
+/* Quick settings: Sound and Game side by side when the sheet is wide, the View row under them the whole width */
+.gm-quick { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.gm-quick .gm-group { min-width: 0; }
+.game-menu .gm-quick .range { grid-template-columns: 92px 1fr 48px; }
+@container (min-width: 720px) {
+  .gm-quick { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-items: start; }
+  .gm-quick > .gm-view, .gmq-foot { grid-column: 1 / -1; }
+}
+/* the View row: all six in one line, full width */
+.gm-view .gm-views { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); width: 100%; }
+.gm-view .gm-views button { padding: 8px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gm-v-short { display: none; }
+@media (max-width: 560px) {
+  .gm-v-long { display: none; }
+  .gm-v-short { display: inline; }
+  .gm-view .gm-views { gap: 2px; }
+  .gm-view .gm-views button { padding: 8px 1px; font-size: 12px; }
+  .gm-actions-end { margin-left: 0; }
+}
+/* hover tips open toward the middle, so a right-hand switch's tip stays inside the panel */
+.gm-panel .gm-switches > .has-tip:nth-child(2n)::after { left: auto; right: 0; }
+@media (max-width: 420px) { .gm-panel .gm-switches > .has-tip:nth-child(2n)::after { left: 0; right: auto; } }
+/* every row of switches reaches the right edge, so its last toggle lines up with the sliders and segmented controls
+   above: a switch left alone on the last row takes the rest of the row */
+.game-menu .gm-switches > .gm-switch:last-child:nth-child(odd) { grid-column: 1 / -1; }

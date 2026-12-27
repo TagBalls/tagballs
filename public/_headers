@@ -1,0 +1,41 @@
+# Cache rules for the Workers static assets (wrangler reads this file; it isn't served).
+# Security headers on every file (security audit M3; the Worker's own answers get the same from
+# src/server/securityHeaders.ts, and security-headers-test checks the two agree): no framing anywhere, no type
+# sniffing, a referrer only to our own pages, https for a year, and the page policy in report-only for now.
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' wss://tagballs.example wss://*.tagballs.example wss://*.tagballs.example:9890 wss://*.tagballs.example:9891 wss://*.tagballs.example:9892 wss://*.tagballs.example:9893 wss://*.tagballs.example:9894 wss://*.tagballs.example:9895 wss://*.tagballs.example:9896 wss://*.tagballs.example:9897 wss://*.tagballs.example:9898 wss://*.tagballs.example:9899 wss://*.tagballs.example:9900 wss://*.tagballs.example:9901 wss://*.tagballs.example:9902 wss://*.tagballs.example:9903 wss://*.tagballs.example:9904 wss://*.tagballs.example:9905 wss://*.tagballs.example:9906 wss://*.tagballs.example:9907 wss://*.tagballs.example:9908 wss://*.tagballs.example:9909 wss://*.tagballs.example:9910 wss://*.tagballs.example:9911 https://accounts.google.com/gsi/; frame-src 'self' https://accounts.google.com/gsi/; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://classicgame.eu; frame-ancestors 'none'
+# Built files have a content hash in their name, so a new build gets new names: cache them for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+# Images, sounds, music, texture packs and emotes keep their names when they change: an hour fresh, then shown from
+# cache while the browser checks for a newer copy.
+/img/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/sounds/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/music/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/packs/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/emotes/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/favicon.svg
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/icons/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+# Map art's fonts (text shapes in the editor and in games)
+/fonts/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+# The offline mode's service worker and manifest (src/client/pwa/sw.js): always checked, so a new build is found on
+# the next load.
+/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /
+/manifest.webmanifest
+  Cache-Control: public, max-age=3600
+  Content-Type: application/manifest+json

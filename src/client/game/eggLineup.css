@@ -1,0 +1,142 @@
+/* The matchup before kickoff (eggLineup.tsx): one centred panel under the countdown's big number, for a casual game's
+   matchup (.egg-lineup) and a ranked match's intro (.match-intro). Plain boxes: no blur, no images but the map's small
+   picture, no motion of its own on Low (.still) or with reduced motion. Takes no clicks but its buttons (a matchup's
+   click closes it). Sized for 1440x900, 1366x768 and 390x844, clear of the corners. */
+.mu {
+  position: absolute; left: 50%; top: calc(22% + 76px); transform: translateX(-50%); z-index: 4; pointer-events: none;
+  width: min(840px, calc(100vw - 32px)); box-sizing: border-box; padding: 22px 22px 16px; border-radius: 16px;
+  display: flex; flex-direction: column; gap: 14px; color: var(--ink);
+  background: rgba(9, 12, 21, .93); border: 1px solid var(--panel-border); box-shadow: var(--shadow);
+}
+.mu:not(.still) { animation: mu-in .22s var(--ease) both; }
+.mu:not(.still).leaving { animation: mu-out .18s ease-in both; }
+@keyframes mu-in { from { opacity: 0; transform: translate(-50%, 8px) scale(.98); } }
+@keyframes mu-out { to { opacity: 0; transform: translate(-50%, 0) scale(.96); } }
+@media (prefers-reduced-motion: reduce) { .mu, .mu * { animation: none !important; } }
+/* the header: the map's picture, its name, one meta line (mode, size, win rule, length) */
+.mu-head { display: flex; align-items: center; justify-content: center; gap: 14px; min-width: 0; }
+.mu-thumb { flex: none; display: flex; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .04); }
+.mu-thumb canvas { display: block; max-width: 84px; height: auto !important; }
+.mu-head-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.mi-map { font: 700 22px/1.15 var(--display); color: var(--ink); letter-spacing: .005em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; font: 600 14px/1.3 var(--body); color: var(--ink2); }
+.mu-meta > * + *::before { content: '·'; margin-right: 8px; color: var(--muted); }
+.mi-kick { color: var(--gold); font-weight: 700; }
+/* the teams side by side, "vs" between; the red side mirrored so both face the middle */
+.mu-band { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: 14px; }
+.mu-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.mu-team { display: flex; align-items: baseline; gap: 10px; padding: 0 10px; height: 18px; font: 800 12px/18px var(--body); letter-spacing: .1em; text-transform: uppercase; }
+.mu-team-nm { color: var(--lu); }
+.mu-avg { font: 700 13px/18px var(--display); letter-spacing: 0; text-transform: none; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.mu-col.red .mu-team { flex-direction: row-reverse; }
+.mi-mid { align-self: center; padding-top: 24px; font: 800 26px/1 var(--display); letter-spacing: .02em; color: var(--muted); text-transform: lowercase; }
+/* a side's own rules name it (:where keeps their weight, so a row's .me ring still wins): a bare .red or .blue is the
+   site's colour words (styles.css) */
+.egg-lu-side { list-style: none; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.egg-lu-row {
+  display: flex; align-items: center; gap: 9px; height: 42px; min-width: 0; padding: 0 12px; box-sizing: border-box; border-radius: 9px;
+  font: 600 16px var(--display); background: color-mix(in srgb, var(--lu) 10%, transparent); box-shadow: inset 3px 0 0 var(--lu);
+}
+:where(.egg-lu-side).red .egg-lu-row { flex-direction: row-reverse; text-align: right; box-shadow: inset -3px 0 0 var(--lu); }
+.egg-lu-row.me { background: color-mix(in srgb, var(--lu) 26%, transparent); box-shadow: inset 0 0 0 1.5px var(--lu); font-weight: 700; }
+.egg-lu-row .look-ball, .egg-lu-row .flair-slot, .egg-lu-row .flair { flex: none; }
+.egg-lu-name { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+:where(.egg-lu-side).blue .egg-lu-name { margin-right: auto; }
+:where(.egg-lu-side).red .egg-lu-name { margin-left: auto; align-items: flex-end; }
+.egg-lu-nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-tag { font-weight: 800; margin-right: 6px; }
+.mi-title { font: 600 11px var(--body); }
+.mu-lvl { flex: none; font: 700 13px var(--body); color: var(--ink2); font-variant-numeric: tabular-nums; }
+.mu .egg-lu-row .bot-tag { flex: none; padding: 0; background: none; font: 600 12px var(--body); letter-spacing: 0; text-transform: none; color: var(--muted); }
+.egg-lu-you { flex: none; font: 800 11px var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--lu); }
+.egg-lu-more { font-size: 12px; color: var(--ink2); padding: 0 12px; }
+:where(.egg-lu-side).red .egg-lu-more { text-align: right; }
+/* an open seat: an empty ball and "Open seat", so the size of the game shows */
+.mi-open { background: transparent !important; box-shadow: none !important; outline: 1px dashed color-mix(in srgb, var(--lu) 40%, transparent); outline-offset: -1px; color: var(--muted); font-weight: 500 !important; }
+.mi-seat { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px dashed color-mix(in srgb, var(--lu) 55%, transparent); box-sizing: border-box; }
+/* ranked: your tier (plain colored word), a person's tier mark and rating or placement game, the last five results */
+.mi-tier { flex: none; font: 800 11px var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--tier); }
+.mi-rk { flex: none; display: inline-flex; align-items: center; gap: 6px; }
+:where(.egg-lu-side).red .mi-rk, :where(.egg-lu-side).red .mi-form { flex-direction: row-reverse; }
+.mi-rating { font: 800 17px var(--display); color: var(--tier, var(--ink)); font-variant-numeric: tabular-nums; }
+.mi-pl { font: 700 11px var(--body); color: var(--ink2); letter-spacing: .02em; white-space: nowrap; }
+.mi-came { flex: none; font: 700 10px var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.mi-form { display: inline-flex; gap: 3px; }
+.mi-dot { width: 7px; height: 7px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid var(--ink2); }
+.mi-dot.w { background: var(--ink2); }
+.mi-dot.t { background: linear-gradient(90deg, var(--ink2) 50%, transparent 50%); }
+/* under the teams: the waiting line (casual), or the edge, your stakes or your rating (ranked) */
+.mu-foot:empty { display: none; }
+.mu-foot { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .07); }
+.mu-wait { pointer-events: auto; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; font: 600 15px var(--body); color: var(--ink2); }
+.mu-wait .btn { height: 34px; padding: 0 16px; font-size: 14px; }
+.mu-wait .pcard-x { border-radius: 50%; }
+.mu-count { font: 600 15px var(--body); color: var(--ink2); font-variant-numeric: tabular-nums; }
+.mu-count b { color: var(--ink); }
+.mi-edge { width: min(480px, 100%); display: flex; flex-direction: column; align-items: center; gap: 6px; font: 700 16px var(--display); }
+.mi-bar { width: 100%; height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--red) var(--share), var(--blue) var(--share)); box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); }
+.mi-stakes { display: inline-flex; align-items: baseline; gap: 12px; font: 800 22px var(--display); color: var(--ink); }
+.mi-win { color: var(--green, #49d17c); }
+.mi-loss { color: var(--red, #ff6b6b); }
+.mi-sep { color: var(--muted); font-weight: 600; }
+.mi-stakes[data-k='capped'] span:first-child, .mi-stakes[data-k='covered'] span:last-child { font-size: 15px; color: var(--ink2); }
+.mi-foot { font: 700 16px var(--display); color: var(--tier, var(--ink)); }
+.mi-foot[data-k='placement'] { color: var(--ink); }
+/* with World's matchup the intro takes a click (closes) */
+.match-intro.has-mu { pointer-events: auto; cursor: pointer; }
+/* 6 to 8 a side: tighter rows */
+.mu.dense { gap: 10px; padding-top: 20px; }
+.mu.dense .egg-lu-side { gap: 3px; }
+.mu.dense .egg-lu-row { height: 30px; font-size: 14px; gap: 7px; }
+.mu.dense .look-ball { width: 22px !important; height: 22px !important; }
+.mu.dense .mi-title { display: none; }
+.mu.dense .mi-seat { width: 20px; height: 20px; }
+/* while it is up: the countdown's tip gives way (the panel says what matters), the mode's name and the rules toast sit
+   on the panel's top edge, over it (ModeBanner may set its own top from the tip: !important) */
+html.mu-up .countdown-tip { display: none !important; }
+html.mu-up .mode-banner, html.mu-up .gr-toast { top: calc(22% + 56px) !important; z-index: 6; }
+html.mu-up .gr-toast.below-mode { top: calc(22% + 100px) !important; }
+/* short windows (1366x768 and under): the panel a little higher, rows a little tighter */
+@media (max-height: 820px) and (min-width: 641px) {
+  .mu { top: calc(22% + 70px); gap: 12px; padding-top: 20px; }
+  .egg-lu-row { height: 38px; }
+  html.mu-up .mode-banner, html.mu-up .gr-toast { top: calc(22% + 50px) !important; }
+}
+/* phones: the teams stacked, "vs" between them */
+@media (max-width: 640px) {
+  .mu { top: calc(22% + 56px); padding: 14px 10px 10px; gap: 8px; border-radius: 14px; }
+  .mu-head { gap: 10px; justify-content: flex-start; }
+  .mu-thumb canvas { max-width: 60px; }
+  .mi-map { font-size: 18px; }
+  .mu-meta { font-size: 12.5px; gap: 0 6px; }
+  .mu-meta > * + *::before { margin-right: 6px; }
+  .mu-band { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .mi-mid { padding: 0; font-size: 16px; justify-self: center; }
+  .mu-col.red .mu-team { flex-direction: row; }
+  :where(.egg-lu-side).red .egg-lu-row { flex-direction: row; text-align: left; box-shadow: inset 3px 0 0 var(--lu); }
+  :where(.egg-lu-side).red .egg-lu-name { margin-left: 0; margin-right: auto; align-items: flex-start; }
+  :where(.egg-lu-side).red .mi-rk, :where(.egg-lu-side).red .mi-form { flex-direction: row; }
+  :where(.egg-lu-side).red .egg-lu-more { text-align: left; }
+  .egg-lu-row { height: 28px; font-size: 14px; padding: 0 8px; gap: 6px; }
+  .egg-lu-row.me { box-shadow: inset 0 0 0 1.5px var(--lu); }
+  .egg-lu-side { gap: 2px; }
+  .mu-col { gap: 4px; }
+  .mu-foot { padding-top: 8px; }
+  .egg-lu-row .look-ball { width: 22px !important; height: 22px !important; }
+  .mi-seat { width: 20px; height: 20px; }
+  .mi-title { display: none; }
+  .mu.dense .egg-lu-row { height: 24px; font-size: 13px; }
+  .mu.dense .look-ball { width: 18px !important; height: 18px !important; }
+  .mi-rating { font-size: 14px; }
+  .mi-rk .flair { display: none; }
+  .mi-edge { font-size: 13px; gap: 4px; }
+  .mi-stakes { font-size: 16px; gap: 8px; }
+  .mu-wait { font-size: 13.5px; gap: 8px; }
+  .mu-wait .btn { height: 30px; padding: 0 12px; font-size: 13px; }
+  html.mu-up .mode-banner, html.mu-up .gr-toast { top: calc(22% + 40px) !important; }
+  html.mu-up .gr-toast { flex-direction: row; border-radius: 999px; padding: 5px 12px; font-size: 12px; white-space: nowrap; }
+  html.mu-up .mode-banner { padding: 5px 14px; font-size: 14px; }
+  html.mu-up .gr-toast.below-mode { top: calc(22% + 72px) !important; }
+}
+/* the touch button to call for a pass (Play.tsx), over the action button's corner */
+.touch-call { position: absolute; right: 18px; bottom: 150px; z-index: 6; padding: 10px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .2); background: var(--over-art); color: var(--ink); font-weight: 800; font-size: 14px; }

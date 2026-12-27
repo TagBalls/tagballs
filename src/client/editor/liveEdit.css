@@ -1,0 +1,55 @@
+/* ---------- Live edit (editor/liveEdit.tsx): the edit overlay over a running playtest ---------- */
+.le-root { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.le-field { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: auto; cursor: crosshair; touch-action: none; }
+.le-field.le-obj, .le-field.le-pick { cursor: default; }
+
+.le-panel {
+  position: absolute; left: 12px; top: 12px; bottom: 12px; width: 248px; display: flex; flex-direction: column; gap: 8px;
+  padding: 10px; border-radius: 14px; border: 1px solid var(--line2); background: rgba(10, 14, 26, 0.9);
+  box-shadow: var(--shadow); backdrop-filter: blur(6px); pointer-events: auto; color: var(--ink); font: 13px/1.35 var(--body);
+  max-height: calc(100% - 24px); overflow: hidden;
+}
+.le-head { display: flex; align-items: center; gap: 4px; }
+.le-head b { font: 700 14px var(--display); }
+.le-floor { margin-left: 4px; }
+.le-grow { flex: 1; }
+.le-ib { width: 30px; height: 30px; display: inline-grid; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--ink2); cursor: pointer; }
+.le-ib:hover:not(:disabled) { background: rgba(255, 255, 255, 0.07); color: var(--ink); }
+.le-ib:disabled { opacity: 0.35; cursor: default; }
+
+.le-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 3px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
+.le-tools button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 0 4px; border: 0; border-radius: 7px; background: none; color: var(--ink2); font: 600 11px var(--body); cursor: pointer; }
+.le-tools button:hover { color: var(--ink); background: rgba(255, 255, 255, 0.05); }
+.le-tools button.on { background: rgba(255, 210, 63, 0.16); color: var(--yellow); }
+
+.le-problem { margin: 0; padding: 6px 8px; border-radius: 8px; background: rgba(255, 77, 109, 0.14); color: #ff9aac; font-size: 12px; }
+.le-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; scrollbar-width: thin; }
+.le-current { display: flex; align-items: center; gap: 10px; }
+.le-current > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.le-current b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.le-ico { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 9px; background: rgba(255, 107, 129, 0.12); color: #ff8fa2; flex: none; }
+
+.le-secs { display: flex; flex-wrap: wrap; gap: 3px; }
+.le-secs button { height: 24px; padding: 0 8px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink2); font: 600 11.5px var(--body); cursor: pointer; }
+.le-secs button.on { border-color: rgba(255, 210, 63, 0.5); color: var(--yellow); background: rgba(255, 210, 63, 0.08); }
+.le-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 4px; }
+.le-tiles button { aspect-ratio: 1; display: grid; place-items: center; padding: 0; border: 1px solid transparent; border-radius: 8px; background: rgba(255, 255, 255, 0.04); cursor: pointer; }
+.le-tiles button:hover { border-color: var(--line2); }
+.le-tiles button.on { border-color: var(--yellow); background: rgba(255, 210, 63, 0.12); }
+.le-recent { padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+
+.le-seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; border: 1px solid var(--line); }
+.le-seg button { min-width: 28px; height: 24px; border: 0; border-radius: 6px; background: none; color: var(--ink2); font: 600 12px var(--body); cursor: pointer; }
+.le-seg button.on { background: rgba(255, 255, 255, 0.1); color: var(--ink); }
+
+/* the editor's own panels, fitted to the column */
+.le-body .cad-panel { position: static; width: auto; max-height: none; margin: 0; padding: 0 2px; border: 0; background: none; box-shadow: none; }
+.le-insp > .tbe-insp { position: static; width: auto; max-height: none; margin: 0; box-shadow: none; }
+.le-hint { margin: 4px 2px; }
+.le-foot { margin: 0; padding-top: 6px; border-top: 1px solid var(--line); font-size: 11.5px; }
+.le-foot kbd { font-size: 10.5px; }
+
+/* the strip's toggle */
+.ph-strip .btn.le-on { border-color: rgba(255, 210, 63, 0.5); color: var(--yellow); }
+/* a custom game's lobby (group playtests in warmup) steps aside while editing; closing the overlay brings it back */
+.play:has(.le-root) .lobby { display: none; }

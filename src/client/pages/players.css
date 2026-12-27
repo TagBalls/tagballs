@@ -1,0 +1,29 @@
+.page.players-page { max-width: 1412px; }
+@media (max-width: 899px) { .page.players-page { max-width: 1200px; } }
+.pl-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; height: 40px; margin: 0 0 18px; }
+/* (one height whatever the font: the panel's top is the same on every place) */
+@media (max-width: 899px) { .pl-top { height: auto; min-height: 40px; } }
+.pl-top h1 { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 26px; line-height: 1.1; letter-spacing: -.01em; }
+.players-search { display: flex; align-items: center; gap: 10px; flex: 0 1 320px; min-width: 0; margin-left: auto; padding: 0 14px; height: 40px; border-radius: 12px; border: 1px solid var(--line2); background: rgba(6, 9, 18, 0.55); color: var(--muted); }
+.players-search input { flex: 1; min-width: 0; border: 0; background: none; color: var(--ink); font: 500 14px var(--body); outline: none; }
+.players-search input[type='search'] { border: 0; box-shadow: none; background: none; height: 100%; padding: 0; outline: none; }
+.players-search:focus-within { border-color: rgba(63, 167, 255, 0.55); }
+.players-list { padding: 6px; display: flex; flex-direction: column; }
+.players-row { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 12px; border-radius: 11px; color: var(--ink); }
+a.players-row:hover { background: rgba(255, 255, 255, 0.04); }
+.players-name { flex: 1; min-width: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; overflow: hidden; }
+.players-name b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.players-name a { color: var(--ink); text-decoration: none; min-width: 0; }
+.players-name a:hover { text-decoration: underline; }
+.players-name .fr-status { flex-basis: 100%; font-size: 12px; }
+/* a row's box before its answer: the same height */
+.skel-row { pointer-events: none; }
+.players-skel { display: block; width: 100%; height: 28px; border-radius: 8px; }
+.players-empty { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 18px 20px; color: var(--ink2); font-size: var(--fs-md); }
+.players-page .pager { margin-top: 20px; }
+
+/* what players have been up to (ui/activity.tsx), under Featured */
+.players-activity { margin-top: 32px; }
+@media (max-width: 520px) {
+  .players-search { flex-basis: 100%; margin-left: 0; }
+}

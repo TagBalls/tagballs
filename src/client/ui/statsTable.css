@@ -1,0 +1,70 @@
+/* The stats table (ui/statsTable.tsx): one dense table, numbers right-aligned in tabular figures, short sortable
+   headers, each row's team on its left edge, your row lit and outlined, a totals row per team. The box scrolls
+   sideways only when the table can't fit (phones); the name column stays put then (styles.css .freeze). */
+.stats-tbl { --st-row: rgba(255, 255, 255, 0.035); --st-me: rgba(255, 255, 255, 0.1); --st-edge: transparent; }
+.stats-tbl .sb-table { width: 100%; min-width: 0; border-collapse: separate; border-spacing: 0 2px; font: 500 13px/1.25 var(--body); font-variant-numeric: tabular-nums; }
+.stats-tbl .sb-table th { padding: 0 0 2px; text-align: right; white-space: nowrap; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: none; vertical-align: bottom; }
+.stats-tbl .sb-table th.sb-who-h { text-align: left; padding-left: 4px; }
+.stats-tbl .st-sort { position: relative; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; border-radius: 5px; padding: 4px 6px; cursor: pointer; white-space: nowrap; }
+.stats-tbl .st-sort:hover { color: var(--ink); background: rgba(255, 255, 255, 0.07); }
+.stats-tbl .st-sort:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: -2px; color: var(--ink); }
+/* the sorted column: its header lit and underlined, a small arrow in the padding (no width change) */
+.stats-tbl th[aria-sort] .st-sort { color: var(--ink); box-shadow: inset 0 -2px 0 currentColor; border-radius: 5px 5px 0 0; }
+.stats-tbl th[aria-sort] .st-sort::after { position: absolute; right: -3px; top: 50%; transform: translateY(-50%); font-size: 8px; line-height: 1; }
+.stats-tbl th[aria-sort='descending'] .st-sort::after { content: '▼'; }
+.stats-tbl th[aria-sort='ascending'] .st-sort::after { content: '▲'; }
+.stats-tbl th.tint-o { color: var(--red-ink); }
+.stats-tbl th.tint-d { color: var(--blue-ink); }
+.stats-tbl th.tint-s { color: var(--green); }
+.stats-tbl th.tint-score { color: var(--ink); }
+
+.stats-tbl .sb-table td { padding: 4px 6px; text-align: right; white-space: nowrap; color: var(--ink2); background: var(--st-row); border: 0; }
+.stats-tbl .sb-table td:last-child { border-radius: 0 6px 6px 0; }
+.stats-tbl .sb-table td.tint-score { color: #fff; font-weight: 800; }
+.stats-tbl .sb-table td.tint-o { background-color: rgba(255, 77, 109, 0.13); }
+.stats-tbl .sb-table td.tint-d { background-color: rgba(63, 167, 255, 0.13); }
+.stats-tbl .sb-table td.tint-s { background-color: rgba(79, 214, 138, 0.1); }
+.stats-tbl .sb-table td.sb-top { color: #ffe29a; font-weight: 800; background-color: rgba(255, 201, 60, 0.14); border-radius: 0; }
+.stats-tbl .sb-table td.sb-top:last-child { border-radius: 0 6px 6px 0; }
+
+/* the name: its team's color on the row's left edge (and the name in its team's ink) */
+.stats-tbl .sb-table td.sb-who { display: table-cell; text-align: left; padding: 3px 8px 3px 11px; max-width: 280px; border-radius: 6px 0 0 6px; box-shadow: inset 3px 0 0 var(--st-edge); }
+.stats-tbl tr.t1 { --st-edge: var(--red); }
+.stats-tbl tr.t2 { --st-edge: var(--blue); }
+.stats-tbl tr.t3 { --st-edge: var(--team3); }
+.stats-tbl tr.t4 { --st-edge: var(--team4); }
+.stats-tbl tr.t1 .sb-name:not(.reserved) { color: var(--red-ink); }
+.stats-tbl tr.t2 .sb-name:not(.reserved) { color: var(--blue-ink); }
+.stats-tbl .sb-who-in { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.stats-tbl .sb-name { max-width: 150px; }
+
+/* your row: brighter, a hairline above and below, your name bold */
+.stats-tbl tbody tr.me td { background-color: var(--st-me); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(255, 255, 255, 0.2); }
+.stats-tbl tbody tr.me td.sb-who { box-shadow: inset 3px 0 0 var(--st-edge), inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(255, 255, 255, 0.2); }
+.stats-tbl tbody tr.me td:last-child { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(255, 255, 255, 0.2), inset -1px 0 0 rgba(255, 255, 255, 0.2); }
+.stats-tbl tbody tr.me td.tint-o { background-color: rgba(255, 77, 109, 0.22); }
+.stats-tbl tbody tr.me td.tint-d { background-color: rgba(63, 167, 255, 0.22); }
+.stats-tbl tbody tr.me td.tint-s { background-color: rgba(79, 214, 138, 0.18); }
+.stats-tbl tbody tr.me .sb-name { font-weight: 800; }
+/* team marks (Settings > Accessibility): your team's rows get a white bar inside the team's edge, a cue that isn't a color */
+.stats-tbl tbody tr.ally td.sb-who { box-shadow: inset 3px 0 0 var(--st-edge), inset 6px 0 0 rgba(255, 255, 255, 0.78); }
+
+/* the frozen name column: the overlay's color under the row's tint */
+.stats-tbl.freeze tbody td:first-child { background-image: linear-gradient(var(--st-row), var(--st-row)); }
+.stats-tbl.freeze tbody tr.me td:first-child { background-image: linear-gradient(var(--st-me), var(--st-me)); }
+
+/* each team's totals */
+.stats-tbl .sb-total td { padding: 3px 6px; background: none; font-size: 12px; font-weight: 700; color: var(--ink2); }
+.stats-tbl .sb-total td:first-child { text-align: left; padding-left: 11px; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; box-shadow: inset 3px 0 0 var(--st-edge); border-radius: 0; }
+.stats-tbl .sb-total.t1 { --st-edge: var(--red); }
+.stats-tbl .sb-total.t2 { --st-edge: var(--blue); }
+.stats-tbl .sb-total.t1 td:first-child { color: var(--red-ink); }
+.stats-tbl .sb-total.t2 td:first-child { color: var(--blue-ink); }
+.stats-tbl tfoot tr:first-child td { border-top: 1px solid var(--line); padding-top: 5px; }
+
+/* phones: the box scrolls sideways inside itself, the name held; a shorter name */
+@media (max-width: 700px) {
+  .stats-tbl { max-width: 100%; overflow-x: auto; }
+  .stats-tbl .sb-table td.sb-who { max-width: 170px; }
+  .stats-tbl .sb-name { max-width: 96px; }
+}

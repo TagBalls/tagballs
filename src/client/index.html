@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0f1a" />
+    <!-- the Worker rewrites title, description and the og/twitter tags per page and adds the canonical address and
+         og:url (src/server/seo.ts); a page it doesn't serve gets them from the app, never the home page's -->
+    <title>TagBalls: Addictive Ball Platformer</title>
+    <meta name="description" content="Tag balls. Grab flags. Make friends. Free multiplayer capture the flag in your browser, no download: play with friends, bots or ranked, and build maps." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- installable, and playable offline (src/client/pwa/sw.js, lib/pwa.ts) -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TagBalls" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="TagBalls: Addictive Ball Platformer" />
+    <meta property="og:description" content="Tag balls. Grab flags. Make friends. Free multiplayer capture the flag in your browser, no download: play with friends, bots or ranked, and build maps." />
+    <meta property="og:image" content="https://tagballs.example/img/plain.svg" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="TagBalls: red and blue balls racing for the flags on a capture the flag map" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TagBalls: Addictive Ball Platformer" />
+    <meta name="twitter:description" content="Tag balls. Grab flags. Make friends. Free multiplayer capture the flag in your browser, no download: play with friends, bots or ranked, and build maps." />
+    <meta name="twitter:image" content="https://tagballs.example/img/plain.svg" />
+    <meta name="twitter:image:alt" content="TagBalls: red and blue balls racing for the flags on a capture the flag map" />
+    <!-- the site's name for search (WebSite, with the two-word spelling people type), the game, and the game as the
+         Organization behind the site (its logo); home page only
+         (server/seo.ts takes it off other pages) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://tagballs.example/#website",
+            "name": "TagBalls",
+            "alternateName": ["Tag Balls", "Tagballs"],
+            "url": "https://tagballs.example/",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "VideoGame",
+            "@id": "https://tagballs.example/#game",
+            "name": "TagBalls",
+            "alternateName": ["Tag Balls", "Tagballs"],
+            "url": "https://tagballs.example/",
+            "description": "Addictive ball platformer. Tag balls. Grab flags. Make friends. Free multiplayer capture the flag in your browser, no download, with ranked games, bots and a map editor.",
+            "image": "https://tagballs.example/img/plain.svg",
+            "genre": ["Capture the flag", "Multiplayer", "Action", "Platformer"],
+            "gamePlatform": "Web browser",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "playMode": ["MultiPlayer", "SinglePlayer"],
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://tagballs.example/#organization",
+            "name": "TagBalls",
+            "url": "https://tagballs.example/",
+            "logo": "https://tagballs.example/icons/icon-512.png"
+          }
+        ]
+      }
+    </script>
+    <!-- without JavaScript: the page's words (below) instead of the loading screen -->
+    <noscript><style>.tbb{display:none}.tb-ns a{color:#7cc4ff}</style></noscript>
+  </head>
+  <body>
+    <!-- shown until the app starts (React replaces it), and in its place if the app can't load: during a deploy, or
+         when the server can't be reached. Tries again on a countdown. (ui/deployNotice.tsx is the same screen in the app.) -->
+    <style>
+      .tbb{position:fixed;inset:0;display:grid;place-items:center;padding:24px 16px;text-align:center;background:#080b14;color:#f1f4fb;font:15px/1.5 system-ui,-apple-system,sans-serif}
+      .tbb-c{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:420px;animation:tbb-in .4s .35s both}
+      html:has(#tbb){background:#080b14}.tbb-bar{position:relative;z-index:21}
+      .tbb-l{display:flex;align-items:center;gap:8px;font:700 30px/1 system-ui,sans-serif;letter-spacing:-.01em;margin-bottom:14px}
+      .tbb-t{position:relative;width:132px;height:46px}.tbb-t:after{content:'';position:absolute;left:0;right:0;bottom:4px;height:2px;background:linear-gradient(90deg,transparent,#2f3c60 20%,#2f3c60 80%,transparent)}
+      .tbb-t i{position:absolute;bottom:7px;left:0;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.55) 0 5px,transparent 6px),#ff4d6d;animation:tbb-roll 2.2s cubic-bezier(.45,0,.55,1) infinite alternate}
+      .tbb h1{margin:0;font:700 26px/1.2 system-ui,sans-serif}.tbb p{margin:0;color:#b8c2d9}.tbb small{color:#7f8ba6;font-size:13px;min-height:18px}
+      .tbb button{margin-top:12px;padding:10px 22px;border:0;border-radius:999px;background:#ff4d6d;color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer}
+      .tbb [hidden]{display:none}
+      @keyframes tbb-roll{to{transform:translateX(102px) rotate(390deg)}}@keyframes tbb-in{from{opacity:0}}
+      @media (prefers-reduced-motion:reduce){.tbb-t i{animation:none;left:51px}}
+    </style>
+    <div id="tb-banner" role="status" hidden></div>
+    <script>
+      try {
+        (function (b, e, h) {
+          if (!b || !b.t) return;
+          var g = /^\/(play|watch)$|^\/(g|h)\/|^\/(tutorial|sandbox|replays\/|clips\/|hc\/|r\/|league\/replay\/|admin\/feedback\/\d)/.test(location.pathname);
+          if (g && b.w === 2) return;
+          e.innerHTML = '<span class="sb-t"></span>';
+          e.firstChild.textContent = b.t;
+          e.className = 'sb-' + (b.w === 2 ? 'sale' : b.w ? 'warn' : 'info') + (g ? ' sb-game' : '');
+          e.hidden = false;
+          h.classList.add('sb-on');
+          if (g) h.classList.add('sb-in-game');
+        })(JSON.parse(sessionStorage.getItem('tb:banner')), document.getElementById('tb-banner'), document.documentElement);
+      } catch (_) {}
+    </script>
+    <div id="root"><header class="nav tbb-bar"><a href="/" class="nav-logo"><span class="logo" style="font-size:22px"><svg width="33" height="22" viewBox="0 0 42 28" aria-hidden="true"><circle cx="12" cy="15" r="10" fill="#ff4d6d"/><circle cx="30" cy="13" r="10" fill="#3fa7ff"/><circle cx="9" cy="11" r="3" fill="#fff" opacity=".35"/><circle cx="27" cy="9" r="3" fill="#fff" opacity=".35"/></svg><span>TagBalls</span></span><span class="beta-wrap"><button type="button" class="beta-tag beta-btn" tabindex="-1">Beta</button></span></a></header><div class="tbb" id="tbb" role="status"><div class="tbb-c">
+      <div class="tbb-l"><svg width="45" height="30" viewBox="0 0 42 28" aria-hidden="true"><circle cx="12" cy="15" r="10" fill="#ff4d6d"/><circle cx="30" cy="13" r="10" fill="#3fa7ff"/><circle cx="9" cy="11" r="3" fill="#fff" opacity=".35"/><circle cx="27" cy="9" r="3" fill="#fff" opacity=".35"/></svg>TagBalls</div>
+      <div class="tbb-t" aria-hidden="true"><i></i></div>
+      <h1 id="tbb-h" hidden></h1><p id="tbb-p" hidden></p><small id="tbb-s"></small>
+      <button id="tbb-r" type="button" hidden>Retry</button>
+    </div></div></div>
+    <script>
+      (function () {
+        var shown = false, left = 10, timer = 0;
+        function $(id) { return document.getElementById(id); }
+        function up() { return !!$('tbb'); }
+        /* a reload that first asks again for the page's own files past the HTTP cache: a copy kept from a deploy's
+           first seconds (the page under a file's name) would fail every normal reload */
+        function again() {
+          var l = document.querySelectorAll('script[src],link[rel=modulepreload],link[rel=stylesheet]'), w = [];
+          for (var i = 0; i < l.length; i++) w.push(fetch(l[i].src || l[i].href, { cache: 'reload' }).catch(function () {}));
+          Promise.race([Promise.all(w), new Promise(function (r) { setTimeout(r, 5000); })]).then(function () { location.reload(); });
+        }
+        function say(h, p) { $('tbb-h').textContent = h; $('tbb-p').textContent = p; $('tbb-h').hidden = $('tbb-p').hidden = false; }
+        function tick() {
+          if (!up()) return clearInterval(timer);
+          left -= 1;
+          $('tbb-s').textContent = left > 0 ? 'Trying again in ' + left + ' s' : 'Trying…';
+          if (left <= 0) { clearInterval(timer); again(); }
+        }
+        function retry() {
+          $('tbb-r').hidden = false;
+          $('tbb-r').onclick = again;
+          $('tbb-s').textContent = 'Trying again in ' + left + ' s';
+          timer = setInterval(tick, 1000);
+        }
+        /* failed: one of the app's files didn't load (a deploy just replaced them, or the server is down); slow: still
+           loading after 8 s, which is only an outage if the server doesn't answer */
+        function show(failed) {
+          if (shown || !up()) return;
+          if (navigator.onLine === false) { shown = true; say('You’re offline', 'TagBalls loads once you’re back.'); return retry(); }
+          fetch('/api/update', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+            if (shown || !up()) return;
+            if (d && d.notice && d.notice.at <= Date.now()) say('Updating now', 'Back in a moment.');
+            else if (!d) say('Can’t reach TagBalls', 'Back in a moment.');
+            else if (failed) say('Updating TagBalls', 'Back in a moment.');
+            else { $('tbb-s').textContent = 'Still loading…'; $('tbb-r').hidden = false; $('tbb-r').onclick = again; return; }
+            shown = true;
+            retry();
+          }, function () {
+            if (shown || !up()) return;
+            shown = true;
+            say('Can’t reach TagBalls', 'Check your connection, or try again in a moment.');
+            retry();
+          });
+        }
+        /* the app's own files failed: say so sooner */
+        window.addEventListener('error', function (e) { var t = e.target; if (t && (t.tagName === 'SCRIPT' || t.tagName === 'LINK')) setTimeout(function () { show(true); }, 1500); }, true);
+        setTimeout(function () { show(false); }, 8000);
+      })();
+    </script>
+    <noscript>
+      <div class="tb-ns" style="max-width: 720px; margin: 48px auto; padding: 0 16px; font: 16px/1.5 system-ui, sans-serif; color: #eef2fa; background: #0b0f1a">
+        <h1>TagBalls: Addictive Ball Platformer</h1>
+        <p>TagBalls, also written Tag Balls, is a free multiplayer capture the flag game with balls that you play in your browser, with nothing to download. Tag balls. Grab flags. Make friends.</p>
+        <p>Turn on JavaScript to play.</p>
+        <ul>
+          <li><a href="/games">Play</a></li>
+          <li><a href="/learn">How to play</a></li>
+          <li><a href="/maps">Maps</a></li>
+          <li><a href="/editor">Map editor</a></li>
+          <li><a href="/leaders">Leaderboards</a></li>
+          <li><a href="/wiki">Wiki</a></li>
+          <li><a href="/updates">What’s new</a></li>
+          <li><a href="/store">Store</a></li>
+          <li><a href="/account">Sign in</a></li>
+        </ul>
+      </div>
+    </noscript>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

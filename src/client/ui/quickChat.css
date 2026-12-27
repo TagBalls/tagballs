@@ -1,0 +1,98 @@
+/* Quick chat: phrase pills in every chat, the in-game menu, and the end screen's buttons (ui/quickChat.tsx). */
+
+/* each group has its own accent; team phrases take the team's color */
+.qc-praise { --qc: var(--gold); --qc-bg: rgba(255, 201, 60, .14); --qc-line: rgba(255, 201, 60, .34); }
+.qc-team, .qc-where { --qc: #c9d4ea; --qc-bg: rgba(201, 212, 234, .1); --qc-line: rgba(201, 212, 234, .26); }
+.qc-react { --qc: #c4b5ff; --qc-bg: rgba(160, 140, 255, .14); --qc-line: rgba(160, 140, 255, .34); }
+.qc-end { --qc: #6fe3b0; --qc-bg: rgba(79, 214, 138, .13); --qc-line: rgba(79, 214, 138, .34); }
+.qc-team.team.t1, .qc-where.team.t1 { --qc: var(--red-ink); --qc-bg: rgba(255, 77, 109, .14); --qc-line: rgba(255, 77, 109, .36); }
+.qc-team.team.t2, .qc-where.team.t2 { --qc: var(--blue-ink); --qc-bg: rgba(63, 167, 255, .14); --qc-line: rgba(63, 167, 255, .36); }
+
+.chat-line.qc-line { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; row-gap: 2px; }
+.qc-pill {
+  display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px 1px 6px; border-radius: 999px;
+  background: var(--qc-bg); box-shadow: inset 0 0 0 1px var(--qc-line); color: var(--qc);
+  font-style: italic; font-weight: 600; font-size: .93em; line-height: 1.45; white-space: nowrap;
+}
+.qc-icon { flex: none; }
+.qc-pill .qc-icon { width: 11px; height: 11px; }
+.qc-who { color: var(--muted); font-size: .93em; }
+.qc-who .chat-name { font-size: 1em; margin-right: 0; }
+.qc-dot { margin-right: 5px; color: var(--muted); }
+.qc-more { color: var(--muted); }
+.chat-line.qc-line .spec-tag { margin-right: 0; }
+
+/* the menu: a small panel at the left, above the chat */
+.qc-menu {
+  position: absolute; left: 14px; bottom: 210px; z-index: 30; width: 214px; padding: 8px;
+  border-radius: 14px; background: rgba(10, 14, 24, .9); border: 1px solid var(--line2, #2b3756);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .8); backdrop-filter: blur(6px); animation: qc-in .12s var(--ease);
+}
+@keyframes qc-in { from { opacity: 0; transform: translateY(4px); } }
+.qc-head { display: flex; align-items: center; gap: 6px; padding: 0 2px 6px 4px; font-size: 13px; }
+.qc-head b { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); }
+.qc-head b.qc-praise, .qc-head b.qc-react, .qc-head b.qc-end, .qc-head b.qc-team, .qc-head b.qc-where { color: var(--qc); }
+.qc-head kbd { font-size: 11px; }
+.qc-note { font-size: 11px; color: var(--muted); }
+.qc-x, .qc-back { margin-left: auto; width: 22px; height: 22px; display: grid; place-items: center; border: 0; border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; }
+.qc-back { margin-left: 0; font-size: 18px; line-height: 1; }
+.qc-back + b { margin-right: auto; }
+.qc-x:hover, .qc-back:hover { background: rgba(255, 255, 255, .07); color: var(--ink); }
+.qc-list { display: flex; flex-direction: column; gap: 2px; }
+.qc-item {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 7px; border: 0; border-radius: 9px;
+  background: transparent; color: var(--ink); font: inherit; font-size: 13px; text-align: left; cursor: pointer;
+}
+.qc-item:hover { background: var(--qc-bg); }
+.qc-item .qc-icon { color: var(--qc); }
+.qc-item kbd { min-width: 20px; text-align: center; font-size: 11px; color: var(--qc); border-color: var(--qc-line); }
+.qc-list .qc-item > span { flex: 1; }
+.qc-go { font-style: normal; color: var(--muted); }
+.qc-item:disabled { opacity: .4; cursor: default; }
+.qc-item:disabled:hover { background: transparent; }
+
+/* end screen */
+/* one row of four, a little smaller when the chat is narrow */
+.qc-end-wrap { container-type: inline-size; flex: none; }
+.qc-end-row { display: grid; grid-template-columns: repeat(4, auto); gap: 5px; }
+.qc-end-row .btn.sm { height: 30px; padding: 0 6px; font-size: 12px; }
+@container (max-width: 340px) {
+  .qc-end-row { gap: 4px; }
+  .qc-end-row .btn.sm { height: 28px; padding: 0 3px; font-size: 11px; border-radius: 9px; }
+}
+@container (max-width: 310px) {
+  .qc-end-row { grid-template-columns: repeat(2, 1fr); }
+}
+/* stacked end screen: room for a few lines above the buttons */
+@media (max-width: 980px) {
+  .end-right .end-chat:has(.qc-end-wrap) { min-height: 160px; }
+}
+
+@media (max-width: 640px) {
+  .qc-menu { bottom: auto; top: 64px; width: 200px; }
+}
+
+/* the grid (shared/chatBits.ts): two columns of six, numbered down the left then the right */
+.qc-menu.qc-grid { width: 388px; max-width: calc(100vw - 28px); }
+.qc-cells { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(6, auto); grid-auto-flow: column; gap: 2px 4px; }
+.qc-cells .qc-item > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qc-foot {
+  display: flex; align-items: center; gap: 7px; width: 100%; margin-top: 6px; padding: 6px 7px 1px; border: 0;
+  border-top: 1px solid rgba(255, 255, 255, .07); background: transparent; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer;
+}
+.qc-foot:hover { color: var(--ink); }
+.qc-foot kbd { font-size: 11px; }
+
+/* Settings > Keys: the first layer */
+.qcs-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(6, auto); grid-auto-flow: column; gap: 8px 18px; margin-top: 10px; }
+.qcs-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.qcs-row kbd { flex: none; min-width: 42px; text-align: center; font-size: 12px; color: var(--qc); border-color: var(--qc-line); }
+.qcs-row .qc-icon { color: var(--qc); }
+.qcs-row select { flex: 1; min-width: 0; height: 36px; padding-top: 0; padding-bottom: 0; font-size: 14px; }
+@media (max-width: 640px) {
+  .qcs-grid { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
+}
+/* the view's name in the grid's head: a click (or Tab) switches it */
+.qc-view { display: inline-flex; align-items: center; gap: 6px; padding: 2px 6px; margin-left: -6px; border: 0; border-radius: 7px; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+.qc-view:hover { background: rgba(255, 255, 255, .07); }
+.qc-view kbd { font-size: 10.5px; opacity: .8; }

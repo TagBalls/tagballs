@@ -1,0 +1,109 @@
+.level-ring {
+  --pct: 0%; width: 116px; height: 116px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: conic-gradient(var(--gold) var(--pct), rgba(255, 255, 255, 0.07) 0); box-shadow: 0 0 44px -10px rgba(255, 201, 60, 0.6);
+}
+.level-ring .inner b { font: 800 38px/1 var(--display); }
+.level-ring .inner span { font-size: 10px; font-weight: 800; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+.career-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.flair-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 12px; }
+.flair-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; padding: 16px; cursor: pointer;
+  color: var(--ink); transition: transform .25s var(--ease), border-color .2s, box-shadow .25s var(--ease); font: inherit;
+}
+.flair-card:disabled { cursor: default; }
+.flair-card:not(:disabled):hover { transform: translateY(-2px); border-color: rgba(140, 165, 220, 0.35); box-shadow: var(--shadow), var(--lift); }
+.flair-medal { width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02)); border: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 4px; position: relative; }
+.flair-card b { font-size: 14px; }
+.flair-card span { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.flair-card.locked { background: rgba(10, 14, 26, 0.55); box-shadow: none; }
+.flair-card.locked .flair-medal img { filter: grayscale(1) brightness(.4); }
+.flair-card.locked b { color: var(--ink2); }
+.flair-card.worn { border-color: var(--yellow); box-shadow: var(--shadow), 0 0 30px -12px rgba(255, 210, 63, 0.8); }
+.flair-card em { position: absolute; top: 14px; right: 14px; font-style: normal; }
+@media (max-width: 640px) {
+  .career-meta { justify-content: center; }
+  .flair-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .flair-card { padding: 12px; }
+  .flair-medal { width: 42px; height: 42px; border-radius: 12px; }
+  .flair-card em { top: 10px; right: 10px; }
+}
+.classicgame-pill { text-decoration: none; }
+.games-go { display: flex; flex-wrap: wrap; gap: 8px; }
+.games-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 4px 0 16px; }
+.games-tools input { flex: 1; min-width: 200px; }
+/* a room's state line (pages/Games.tsx stateLine): "playing, 3:12 left, 5 of 8" */
+.games-quick { font-size: 16px; padding: 10px 20px; }
+.games-quick-mode { margin-left: 8px; font-size: 13px; font-weight: 700; opacity: .85; }
+.games-more-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 18px; }
+.games-more-row .games-quick-mode { margin-left: 4px; font-size: 12.5px; }
+.games-go:empty { display: none; }
+.games-modes-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+
+/* ---------- profile: maps ---------- */
+.profile-maps { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-bottom: 8px; }
+.profile-map { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; color: var(--ink); }
+.profile-map:hover { border-color: rgba(140,165,220,.3); }
+
+/* ---------- rated ---------- */
+.rated-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 8px; }
+/* the three ranked queues and the rolling record: one row of four on desktop */
+.rated-row:has(> :nth-child(4)) { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.rated-tile { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; }
+
+.career.has-banner { position: relative; isolation: isolate; }
+.career.has-banner::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(12, 16, 28, 0.94) 30%, rgba(12, 16, 28, 0.55)), var(--banner) center / cover; }
+
+.page.profile-sided { max-width: 1200px; }
+.profile-sided > .career { padding: 20px 26px; gap: 24px; margin-bottom: 16px; }
+.profile-sided > .career .profile-facts { margin: 8px 0 10px; }
+/* the skeleton while the profile loads (Profile.tsx): the header, the panel and a place at their loaded sizes */
+.profile-skel-head { height: 186px; margin-bottom: 16px; }
+.profile-skel-side { grid-area: side; height: 300px; }
+.profile-skel-card { height: 220px; margin-bottom: 12px; }
+.profile-skel-place { height: 480px; }
+.profile-place .section-head { margin-top: 28px; }
+.profile-place > :first-child, .profile-place > :first-child > .section-head:first-child { margin-top: 0; }
+.profile-place .stat-tiles { margin-bottom: 12px; }
+.profile-ov-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 12px; align-items: start; margin: 12px 0 0; }
+.profile-ov-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.profile-ov-side > .profile-wearing, .profile-ov-side > .profile-ach-line { margin: 0; }
+.profile-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 14px 18px; }
+.profile-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.profile-card-head h3 { margin: 0; font-size: 15px; }
+.profile-card-go { flex: none; color: var(--blue-ink); font-size: 13px; font-weight: 700; text-decoration: none; }
+.profile-card-go:hover { text-decoration: underline; }
+.profile-card-line { flex-direction: row; align-items: center; justify-content: space-between; font-size: 14px; color: var(--ink2); }
+.profile-card-line > span { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.profile-card-line b { color: var(--ink); font-size: 16px; }
+.profile-recent { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.profile-recent li { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 7px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+.profile-recent li:first-child { border-top: 0; padding-top: 0; }
+.profile-recent li b { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; }
+.profile-res { flex: none; min-width: 52px; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.profile-res.w { color: var(--green); }
+.profile-res.l { color: var(--red); }
+/* Member of (ui/profileGroups.tsx): one row a kind, the kind's name in a narrow column, its links wrapping beside it */
+.profile-groups { gap: 8px; margin: 0 0 12px; }
+.profile-groups-list { margin: 0; display: flex; flex-direction: column; }
+.profile-groups-list > div { display: flex; align-items: baseline; gap: 12px; min-width: 0; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+.profile-groups-list > div:first-child { border-top: 0; padding-top: 0; }
+.profile-groups-list dt { flex: none; width: 92px; color: var(--muted); font-weight: 600; }
+.profile-groups-list dd { flex: 1 1 auto; min-width: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.profile-group { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 7px; min-width: 0; max-width: 100%; }
+.profile-group > a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-weight: 650; text-decoration: none; }
+.profile-group > a:hover { text-decoration: underline; }
+.profile-group > .muted { flex: none; font-size: 12.5px; }
+.profile-group-tag { color: var(--blue-ink); font-weight: 700; }
+.profile-group-in { color: inherit; }
+.profile-group-find { color: var(--blue-ink); font-weight: 650; text-decoration: none; }
+.profile-group-find:hover { text-decoration: underline; }
+@media (max-width: 899px) {
+  .profile-ov-grid { grid-template-columns: minmax(0, 1fr); }
+  /* the panel folds to its Places button */
+  .profile-skel-side { grid-area: toggle; width: 120px; height: 32px; margin-bottom: 10px; }
+}
+@media (max-width: 640px) {
+  .profile-groups-list dt { width: 84px; }
+  .profile-sided > .career { padding: 18px 16px; }
+  .profile-skel-head { height: 360px; }
+}

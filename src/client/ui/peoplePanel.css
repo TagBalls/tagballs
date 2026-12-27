@@ -1,0 +1,28 @@
+/* The People sheet in a game (ui/peoplePanel.tsx): the Esc menu's frame, one column of rows, on the body over the game
+   and the lobby panel, under the top bar */
+.game-menu-wrap.ppl-wrap { position: fixed; z-index: 60; padding: var(--nav-h, 64px) 0 0; }
+.game-menu.ppl-sheet { width: min(560px, 94vw); }
+.ppl-body { display: flex; flex-direction: column; gap: 16px; overflow-y: auto; min-height: 0; margin: 0 -6px; padding: 0 6px; }
+.ppl-sec h3 { margin: 0 0 6px; font: 700 13px var(--body); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.ppl-n { color: var(--ink2); }
+.ppl-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.ppl-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 10px; padding: 6px 8px; border-radius: 12px; }
+.ppl-row:hover { background: rgba(255, 255, 255, 0.04); }
+.ppl-face { position: relative; width: 28px; height: 28px; }
+.ppl-face .fr-avatar { width: 28px; height: 28px; }
+.ppl-face > .pdot { position: absolute; right: -3px; bottom: -3px; }
+.ppl-who { display: flex; flex-direction: column; min-width: 0; }
+.ppl-name { all: unset; cursor: pointer; font-weight: 700; font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+span.ppl-name { cursor: default; }
+button.ppl-name:hover, button.ppl-name:focus-visible { text-decoration: underline; }
+.ppl-where { font-size: 13px; color: var(--ink2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ppl-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.ppl-why { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.ppl-acts .invite-group-err, .ppl-err { grid-column: 2 / -1; font-size: 12px; line-height: 1.3; color: var(--red-ink); overflow-wrap: anywhere; }
+.ppl-acts .invite-group-err { flex-basis: 100%; text-align: right; }
+.ppl-note { margin: 2px 8px; font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+.ppl-more { align-self: flex-start; margin: 4px 8px 0; }
+@media (max-width: 520px) {
+  .ppl-row { grid-template-columns: auto minmax(0, 1fr); row-gap: 6px; }
+  .ppl-acts { grid-column: 2; justify-content: flex-start; }
+}

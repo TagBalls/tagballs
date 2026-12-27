@@ -1,0 +1,6 @@
+/* levels (ui/levelMark.tsx): one colour each, the same on the marks and the chips; each 4.5:1 or more on the cards,
+   the course bar and the in-game panel */
+.lv-1 { --lv: #4fd68a; } .lv-2 { --lv: #7cc4ff; } .lv-3 { --lv: #ffa94d; } .lv-4 { --lv: #ff8098; } .lv-5 { --lv: #c9a2ff; }
+.cp-lv { display: inline-flex; align-items: center; gap: 5px; margin-right: 8px; color: var(--lv); font-weight: 650; }
+.cp-lv::before, .cp-lvtab::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--lv); }
+.cp-lvtab { display: inline-flex; align-items: center; gap: 6px; }

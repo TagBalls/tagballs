@@ -1,0 +1,171 @@
+{
+    "info": {
+        "name": "Four Gates",
+        "author": "Anonymous",
+        "gameMode": "normal"
+    },
+    "switches": {
+        "12,13": {
+            "toggle": [
+                {
+                    "pos": {
+                        "x": 14,
+                        "y": 12
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 14,
+                        "y": 13
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 14,
+                        "y": 11
+                    }
+                }
+            ],
+            "timer": 0
+        },
+        "36,13": {
+            "toggle": [
+                {
+                    "pos": {
+                        "x": 34,
+                        "y": 12
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 34,
+                        "y": 13
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 34,
+                        "y": 11
+                    }
+                }
+            ],
+            "timer": 0
+        },
+        "12,15": {
+            "toggle": [
+                {
+                    "pos": {
+                        "x": 14,
+                        "y": 16
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 14,
+                        "y": 17
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 14,
+                        "y": 15
+                    }
+                }
+            ],
+            "timer": 0
+        },
+        "36,15": {
+            "toggle": [
+                {
+                    "pos": {
+                        "x": 34,
+                        "y": 16
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 34,
+                        "y": 17
+                    }
+                },
+                {
+                    "pos": {
+                        "x": 34,
+                        "y": 15
+                    }
+                }
+            ],
+            "timer": 0
+        }
+    },
+    "fields": {
+        "14,11": {
+            "defaultState": "red"
+        },
+        "34,11": {
+            "defaultState": "blue"
+        },
+        "14,12": {
+            "defaultState": "red"
+        },
+        "34,12": {
+            "defaultState": "blue"
+        },
+        "14,13": {
+            "defaultState": "red"
+        },
+        "34,13": {
+            "defaultState": "blue"
+        },
+        "14,15": {
+            "defaultState": "blue"
+        },
+        "34,15": {
+            "defaultState": "red"
+        },
+        "14,16": {
+            "defaultState": "blue"
+        },
+        "34,16": {
+            "defaultState": "red"
+        },
+        "14,17": {
+            "defaultState": "blue"
+        },
+        "34,17": {
+            "defaultState": "red"
+        }
+    },
+    "portals": {},
+    "spawnPoints": {
+        "red": [
+            {
+                "x": 7,
+                "y": 10,
+                "radius": 3,
+                "weight": 1
+            },
+            {
+                "x": 7,
+                "y": 18,
+                "radius": 3,
+                "weight": 1
+            }
+        ],
+        "blue": [
+            {
+                "x": 41,
+                "y": 10,
+                "radius": 3,
+                "weight": 1
+            },
+            {
+                "x": 41,
+                "y": 18,
+                "radius": 3,
+                "weight": 1
+            }
+        ]
+    },
+    "marsballs": []
+}

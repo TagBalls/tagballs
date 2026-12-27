@@ -1,0 +1,35 @@
+/* Race HUD and results (game/modes/raceHud.tsx): a two-row card, the main row readable at a glance */
+.mode-status.race {
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 18px 7px;
+  border-radius: 14px;
+  background: var(--over-art);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.race-main { display: flex; align-items: baseline; gap: 12px; }
+.race-sub { display: flex; gap: 10px; font-size: 13px; color: #9aa3b5; }
+.race-sub span + span::before { content: '·'; margin-right: 10px; opacity: 0.6; }
+.race-place {
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1;
+  color: #ffd65a;
+  min-width: 1.8em;
+  text-align: center;
+}
+.race-lap { font-size: 16px; color: #d6dcea; }
+.race-lap b { font-weight: 700; }
+.race-time { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 4.4em; text-align: left; }
+.race-grace { color: #ff9a7a; }
+.mode-status.race.done .race-place { color: #7be08a; }
+.race-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.race-table th { text-align: left; font-weight: 600; color: #9aa3b5; padding: 2px 6px; font-size: 12px; }
+.race-table td { padding: 3px 6px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.race-table tr.you td { background: rgba(255, 214, 90, 0.08); }
+.race-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.race-pos { font-weight: 700; width: 3.5em; }
+.race-mark { font-style: normal; font-size: 10px; font-weight: 800; margin-left: 6px; padding: 1px 5px; border-radius: 6px; vertical-align: 1px; }
+.race-mark.rec { background: #ffd65a; color: #1b1405; }
+.race-mark.pb { background: rgba(123, 224, 138, 0.25); color: #9ff0aa; }
+.race-end p { margin: 6px 0 0; }

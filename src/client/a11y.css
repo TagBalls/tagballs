@@ -1,0 +1,33 @@
+/* Settings > Accessibility on every page (lib/a11yApply.ts sets the attributes on <html>). */
+
+/* Reduce motion (lib/motion.ts): every animation and transition ends at once, smooth scrolling stops; the same as each
+   component's own prefers-reduced-motion rule, for the switch as well as the device */
+html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after {
+  animation-duration: 1ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+/* Color vision (lib/colorVision.ts): a preset's team inks, only where a team is shown (team classes), so the site's
+   own reds and blues (links, errors, buttons) stay as they are */
+html[data-cv] .t1, html[data-cv] .red, html[data-cv] .lw-red {
+  --red: var(--cv-red);
+  --red-ink: var(--cv-red-ink);
+  --red-deep: var(--cv-red-deep);
+}
+html[data-cv] .t2, html[data-cv] .blue, html[data-cv] .lw-blue {
+  --blue: var(--cv-blue);
+  --blue-ink: var(--cv-blue-ink);
+  --blue-deep: var(--cv-blue-deep);
+}
+/* (callouts name their team on a chip in a fixed color: game.css .callout) */
+html[data-cv] .callout.t1 span { background: var(--cv-red-deep); box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }
+html[data-cv] .callout.t2 span { background: var(--cv-blue-deep); box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }
+
+/* the skip link (App.tsx): off screen until the keyboard reaches it */
+.skip-link { position: fixed; left: 12px; top: -60px; z-index: 1000; padding: 10px 16px; border-radius: 10px; background: #0d1220; color: var(--ink); font-weight: 700; box-shadow: 0 0 0 2px var(--blue-ink), 0 10px 30px rgba(0, 0, 0, .6); text-decoration: none; }
+.skip-link:focus { top: 12px; }
+html[data-motion="reduce"] .skip-link { transition: none; }

@@ -1,0 +1,17 @@
+.upc { display: flex; flex-direction: column; gap: 8px; margin: 0 0 18px; }
+.upc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.upc-head .eyebrow { display: inline-flex; align-items: center; gap: 6px; }
+.upc-remind { display: inline-flex; align-items: center; gap: 6px; font: 600 12.5px/1 var(--body); color: var(--muted); text-decoration: none; padding: 5px 9px; border-radius: 999px; border: 1px solid var(--line); }
+.upc-remind:hover { color: var(--ink); border-color: var(--line2); }
+.upc-remind.on { color: var(--green); border-color: rgba(76, 205, 135, .35); }
+.upc-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.upc-item { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; color: var(--ink); text-decoration: none; min-width: 0; }
+.upc-item:hover { border-color: var(--line2); }
+.upc-item.mine { border-color: rgba(63, 167, 255, .45); box-shadow: inset 3px 0 0 var(--blue); }
+.upc-title { display: flex; align-items: center; justify-content: space-between; gap: 4px 8px; min-width: 0; flex-wrap: wrap; }
+.upc-title b { font: 700 14px/1.2 var(--body); overflow-wrap: anywhere; }
+.upc-tag { flex: none; font: 700 11px/1 var(--body); padding: 3px 7px; border-radius: 6px; background: rgba(63, 167, 255, .14); color: var(--blue-ink); }
+.upc-count { font: 700 22px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.upc-when { font-size: 13px; color: var(--ink2); }
+.upc-sub { font-size: 12.5px; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .upc-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .upc-count { font-size: 19px; } }
